@@ -11,21 +11,23 @@ export default async function handler(req, res) {
   }
 
   try {
-    const categories = await prisma.category.findMany({
-      where: { restaurantId },
+    const restaurant = await prisma.restaurant.findUnique({
+      where: { id: restaurantId },
       include: {
-        dishes: {
+        categories: {
+          include: {
+            dishes: { orderBy: { displayOrder: 'asc' } },
+          },
           orderBy: { displayOrder: 'asc' },
         },
       },
-      orderBy: { displayOrder: 'asc' },
     });
 
-    if (categories.length === 0) {
-      return res.status(404).json({ error: 'Restaurant or menu not found' });
+    if (!restaurant) {
+      return res.status(404).json({ error: 'Restaurant not found' });
     }
 
-    const menu = categories.map((cat) => ({
+    const menu = restaurant.categories.map((cat) => ({
       id: cat.id,
       name: cat.name,
       emoji: cat.emoji,
@@ -40,7 +42,7 @@ export default async function handler(req, res) {
       })),
     }));
 
-    return res.status(200).json(menu);
+    return res.status(200).json({ restaurant: { name: restaurant.name, description: restaurant.description }, menu });
   } catch (error) {
     console.error('Error fetching menu:', error);
     return res.status(500).json({ error: 'Failed to fetch menu' });

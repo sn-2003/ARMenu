@@ -607,7 +607,10 @@ async function fetchMenu() {
     const response = await fetch(`${API_URL}/api/menu/${RESTAURANT_ID}`);
     if (!response.ok) throw new Error('Failed to fetch menu');
     
-    menuData = await response.json();
+    const data = await response.json();
+    menuData = data.menu;
+    document.getElementById('restaurantName').textContent = data.restaurant.name;
+    document.title = `${data.restaurant.name} — AR Menu`;
     document.getElementById('loadingState').style.display = 'none';
     renderMenu();
     generateQRCode();
