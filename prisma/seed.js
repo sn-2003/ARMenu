@@ -48,6 +48,24 @@ async function main() {
               modelUrl: '/models/mpizzal.glb',
               displayOrder: 2,
             },
+            {
+              name: 'Farmhouse Pizza',
+              description: 'Bell peppers, onion, mushroom, mozzarella, oregano, and house tomato sauce',
+              price: 369,
+              sizeVariant: 'Regular',
+              emoji: '🍕',
+              modelUrl: '/models/mpizzar.glb',
+              displayOrder: 3,
+            },
+            {
+              name: 'Farmhouse Pizza',
+              description: 'Bell peppers, onion, mushroom, mozzarella, oregano, and house tomato sauce',
+              price: 529,
+              sizeVariant: 'Large',
+              emoji: '🍕',
+              modelUrl: '/models/mpizzal.glb',
+              displayOrder: 4,
+            },
           ],
         },
       },
@@ -69,6 +87,86 @@ async function main() {
               emoji: '☕',
               modelUrl: '/models/coffee.glb',
               displayOrder: 1,
+            },
+            {
+              name: 'Cappuccino',
+              description: 'Rich espresso with velvety steamed milk and thick foam',
+              price: 170,
+              sizeVariant: 'Regular',
+              emoji: '☕',
+              modelUrl: '/models/coffee.glb',
+              displayOrder: 2,
+            },
+            {
+              name: 'Cold Brew',
+              description: 'Slow-steeped coffee served chilled over ice',
+              price: 190,
+              sizeVariant: 'Regular',
+              emoji: '🧊',
+              modelUrl: '/models/coffee.glb',
+              displayOrder: 3,
+            },
+          ],
+        },
+      },
+    });
+
+    await prisma.category.create({
+      data: {
+        restaurantId: restaurant.id,
+        name: 'Desserts',
+        emoji: '🍰',
+        displayOrder: 3,
+        dishes: {
+          create: [
+            {
+              name: 'Tiramisu Cup',
+              description: 'Mascarpone cream, coffee-soaked sponge, and cocoa dust',
+              price: 220,
+              sizeVariant: 'Standard',
+              emoji: '🍰',
+              modelUrl: '/models/coffee.glb',
+              displayOrder: 1,
+            },
+            {
+              name: 'Baked Cheesecake',
+              description: 'Classic New York style cheesecake with berry compote',
+              price: 240,
+              sizeVariant: 'Standard',
+              emoji: '🍰',
+              modelUrl: '/models/coffee.glb',
+              displayOrder: 2,
+            },
+          ],
+        },
+      },
+    });
+
+    await prisma.category.create({
+      data: {
+        restaurantId: restaurant.id,
+        name: 'Sandwiches',
+        emoji: '🥪',
+        displayOrder: 4,
+        dishes: {
+          create: [
+            {
+              name: 'Pesto Veggie Panini',
+              description: 'Grilled panini with basil pesto, mozzarella, tomato, and zucchini',
+              price: 260,
+              sizeVariant: 'Regular',
+              emoji: '🥪',
+              modelUrl: '/models/mpizzar.glb',
+              displayOrder: 1,
+            },
+            {
+              name: 'Smoked Chicken Melt',
+              description: 'Toasted sourdough, smoked chicken, cheddar, caramelized onion',
+              price: 320,
+              sizeVariant: 'Regular',
+              emoji: '🥪',
+              modelUrl: '/models/mpizzar.glb',
+              displayOrder: 2,
             },
           ],
         },

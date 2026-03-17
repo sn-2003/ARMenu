@@ -466,7 +466,7 @@ model-viewer {
   margin-bottom: 28px;
 }
 
-#qrcode canvas, #qrcode img {
+#qrcode canvas, #qrcode img, #qrcode table {
   border-radius: 8px;
 }
 
@@ -606,18 +606,34 @@ async function fetchMenu() {
   try {
     const response = await fetch(`${API_URL}/api/menu/${RESTAURANT_ID}`);
     if (!response.ok) throw new Error('Failed to fetch menu');
-    
+
     const data = await response.json();
-    menuData = data.menu;
-    document.getElementById('restaurantName').textContent = data.restaurant.name;
-    document.title = `${data.restaurant.name} — AR Menu`;
+
+    // Support both API shapes:
+    // 1) New: { restaurant: {...}, menu: [...] }
+    // 2) Legacy: [ ...menu categories... ]
+    if (Array.isArray(data)) {
+      menuData = data;
+    } else {
+      menuData = Array.isArray(data.menu) ? data.menu : [];
+      if (data.restaurant && data.restaurant.name) {
+        document.getElementById('restaurantName').textContent = data.restaurant.name;
+        document.title = `${data.restaurant.name} — AR Menu`;
+      }
+    }
+
+    // QR should not depend on menu rendering.
+    generateQRCode();
+
     document.getElementById('loadingState').style.display = 'none';
     renderMenu();
-    generateQRCode();
   } catch (error) {
     console.error('Error fetching menu:', error);
     document.getElementById('loadingState').innerHTML = 
       `<div class="error">⚠️ Failed to load menu. Please refresh or check your connection.</div>`;
+
+    // Keep desktop QR available even if API fails.
+    generateQRCode();
   }
 }
 
@@ -751,16 +767,31 @@ function launchAR() {
 
 // ── QR CODE GENERATION ──
 function generateQRCode() {
-  if (window.innerWidth >= 700) {
-    new QRCode(document.getElementById('qrcode'), {
-      text: window.location.href,
-      width: 220,
-      height: 220,
-      colorDark: '#2C1A0E',
-      colorLight: '#ffffff',
-      correctLevel: QRCode.CorrectLevel.H
-    });
+  const qrContainer = document.getElementById('qrcode');
+  if (!qrContainer) return;
+
+  // Desktop-only QR panel.
+  if (window.innerWidth < 700) {
+    qrContainer.innerHTML = '';
+    return;
   }
+
+  // Avoid stacking multiple QR nodes when re-rendering.
+  qrContainer.innerHTML = '';
+
+  if (typeof QRCode !== 'function') {
+    qrContainer.innerHTML = '<div class="error">QR library failed to load. Please refresh.</div>';
+    return;
+  }
+
+  new QRCode(qrContainer, {
+    text: window.location.href,
+    width: 220,
+    height: 220,
+    colorDark: '#2C1A0E',
+    colorLight: '#ffffff',
+    correctLevel: QRCode.CorrectLevel.H,
+  });
 }
 
 // ── SWIPE DOWN TO CLOSE MODAL ──
@@ -773,7 +804,11 @@ document.getElementById('mvSheet').addEventListener('touchend', e => {
 });
 
 // ── INITIALIZE ──
-window.addEventListener('load', fetchMenu);
+window.addEventListener('load', () => {
+  generateQRCode();
+  fetchMenu();
+});
+window.addEventListener('resize', generateQRCode);
 </script>
 
 </body>
