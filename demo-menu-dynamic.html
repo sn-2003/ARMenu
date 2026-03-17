@@ -231,6 +231,14 @@ body {
   font-size: 40px;
   flex-shrink: 0;
   border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.item-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .item-info { flex: 1; min-width: 0; }
@@ -675,9 +683,13 @@ function renderMenu() {
         ? `<span class="item-size-tag ${dish.size_variant.toLowerCase() === 'regular' ? 'size-regular' : 'size-large'}">${dish.size_variant}</span>`
         : '';
 
+      const thumbHtml = dish.image_url
+        ? `<img class="item-thumb" src="${dish.image_url}" alt="${dish.name}" loading="lazy" onerror="this.remove(); this.parentElement.textContent='${dish.emoji || '🍽️'}';">`
+        : (dish.emoji || '🍽️');
+
       card.innerHTML = `
         <div class="item-card-top">
-          <div class="item-emoji-box">${dish.emoji || '🍽️'}</div>
+          <div class="item-emoji-box">${thumbHtml}</div>
           <div class="item-info">
             <div class="item-name">${dish.name}</div>
             <div class="item-desc">${dish.description || 'Delicious item'}</div>

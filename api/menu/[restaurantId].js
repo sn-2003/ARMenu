@@ -38,6 +38,7 @@ export default async function handler(req, res) {
         price: dish.price.toString(),
         size_variant: dish.sizeVariant,
         model_url: dish.modelUrl,
+        image_url: dish.imageUrl,
         emoji: dish.emoji,
       })),
     }));
