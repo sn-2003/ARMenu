@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Bloom Cafe — AR Menu</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.3.0/model-viewer.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root {
+  --cream: #FAF6F0;
+  --paper: #FFF9F2;
+  --brown: #2C1A0E;
+  --mocha: #6B3F1F;
+  --latte: #C49A6C;
+  --sage: #7A9E7E;
+  --blush: #F2C4A0;
+  --border: rgba(44,26,14,0.1);
+  --shadow: 0 4px 24px rgba(44,26,14,0.10);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cream);
+  color: var(--brown);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+/* ── HEADER ── */
+.header {
+  background: var(--paper);
+  border-bottom: 1px solid var(--border);
+  padding: 20px 24px 16px;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 2px 16px rgba(44,26,14,0.06);
+}
+
+.header-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--brown);
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.logo-leaf { font-size: 22px; }
+
+.header-sub {
+  font-size: 11px;
+  color: var(--latte);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 500;
+  margin-top: 3px;
+}
+
+.header-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: linear-gradient(135deg, var(--sage), #5a8a5e);
+  color: white;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-top: 8px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ── LOADING STATE ── */
+.loading {
+  text-align: center;
+  padding: 60px 24px;
+  font-size: 16px;
+  color: var(--latte);
+}
+
+.loader {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  border: 3px solid var(--border);
+  border-top-color: var(--brown);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.error {
+  background: #ffe8cc;
+  color: var(--brown);
+  padding: 16px 24px;
+  border-radius: 12px;
+  margin: 20px;
+  border-left: 4px solid var(--mocha);
+}
+
+/* ── AR BANNER ── */
+.ar-banner {
+  background: linear-gradient(135deg, #2C1A0E, #4a2c14);
+  color: white;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ar-banner-icon {
+  font-size: 28px;
+  flex-shrink: 0;
+}
+
+.ar-banner-text .title {
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.ar-banner-text .sub {
+  font-size: 11px;
+  color: rgba(255,255,255,0.6);
+  margin-top: 1px;
+}
+
+/* ── CATEGORY TABS ── */
+.tabs {
+  display: flex;
+  gap: 8px;
+  padding: 16px 20px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: var(--paper);
+  border-bottom: 1px solid var(--border);
+}
+.tabs::-webkit-scrollbar { display: none; }
+
+.tab {
+  flex-shrink: 0;
+  padding: 7px 18px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1.5px solid var(--border);
+  background: transparent;
+  color: var(--mocha);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tab.active {
+  background: var(--brown);
+  color: white;
+  border-color: var(--brown);
+}
+
+/* ── SECTION LABEL ── */
+.section-label {
+  padding: 20px 20px 10px;
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--brown);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+  margin-left: 8px;
+}
+
+/* ── MENU GRID ── */
+.menu-list {
+  padding: 0 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ── ITEM CARD ── */
+.item-card {
+  background: var(--paper);
+  border-radius: 18px;
+  border: 1.5px solid var(--border);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: none;
+}
+
+.item-card.visible {
+  display: block;
+}
+
+.item-card:active { transform: scale(0.98); }
+
+.item-card-top {
+  display: flex;
+  gap: 14px;
+  padding: 16px;
+  align-items: flex-start;
+}
+
+.item-emoji-box {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, #f5ede0, #ecdcc8);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+}
+
+.item-info { flex: 1; min-width: 0; }
+
+.item-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--brown);
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+
+.item-desc {
+  font-size: 12px;
+  color: var(--latte);
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+
+.item-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.item-price {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--mocha);
+  font-family: 'Playfair Display', serif;
+}
+
+.item-size-tag {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 10px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.size-regular { background: #e8f4ea; color: var(--sage); }
+.size-large   { background: #fff0e6; color: var(--mocha); }
+
+/* ── AR BUTTON ── */
+.ar-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--brown);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 9px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: 'DM Sans', sans-serif;
+  letter-spacing: 0.02em;
+  width: 100%;
+  justify-content: center;
+  margin: 0 16px 16px;
+  width: calc(100% - 32px);
+}
+
+.ar-btn:active { background: var(--mocha); transform: scale(0.97); }
+.ar-btn.disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.ar-btn-icon { font-size: 16px; }
+
+/* ── MODEL VIEWER MODAL ── */
+.mv-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  z-index: 200;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.mv-overlay.open { display: flex; }
+
+.mv-sheet {
+  background: var(--paper);
+  border-radius: 28px 28px 0 0;
+  width: 100%;
+  max-height: 90dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: slideUp 0.35s cubic-bezier(.22,1,.36,1) both;
+}
+
+@keyframes slideUp { from{transform:translateY(100%)} to{transform:translateY(0)} }
+
+.mv-handle {
+  width: 40px; height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  margin: 12px auto 0;
+}
+
+.mv-header {
+  padding: 12px 20px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mv-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--brown);
+}
+
+.mv-close {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--cream);
+  border: 1.5px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  cursor: pointer;
+  color: var(--brown);
+  line-height: 1;
+}
+
+.mv-price {
+  padding: 4px 20px 0;
+  font-size: 15px;
+  color: var(--mocha);
+  font-weight: 600;
+}
+
+model-viewer {
+  width: 100%;
+  height: 380px;
+  background: linear-gradient(180deg, #f5ede0, #ecdcc8);
+  --poster-color: transparent;
+}
+
+.mv-actions {
+  padding: 0 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mv-ar-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(135deg, var(--sage), #5a8a5e);
+  color: white;
+  border: none;
+  border-radius: 14px;
+  padding: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.2s;
+}
+
+.mv-ar-btn:active { opacity: 0.85; transform: scale(0.97); }
+
+.mv-add-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--brown);
+  color: white;
+  border: none;
+  border-radius: 14px;
+  padding: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.2s;
+}
+
+/* ── QR PAGE (desktop / print) ── */
+.qr-page {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100dvh;
+  padding: 48px 32px;
+  text-align: center;
+  background: var(--paper);
+}
+
+@media (min-width: 700px) {
+  .menu-page { display: none; }
+  .qr-page { display: flex; }
+}
+
+.qr-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--brown);
+  margin-bottom: 4px;
+}
+
+.qr-sub {
+  font-size: 13px;
+  color: var(--latte);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 40px;
+}
+
+.qr-box {
+  background: white;
+  border-radius: 24px;
+  padding: 28px;
+  border: 2px solid var(--border);
+  box-shadow: 0 8px 40px rgba(44,26,14,0.12);
+  margin-bottom: 28px;
+}
+
+#qrcode canvas, #qrcode img {
+  border-radius: 8px;
+}
+
+.qr-instruction {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--brown);
+  margin-bottom: 8px;
+}
+
+.qr-hint {
+  font-size: 13px;
+  color: var(--latte);
+  max-width: 320px;
+  line-height: 1.6;
+  margin-bottom: 32px;
+}
+
+.qr-ar-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, var(--sage), #5a8a5e);
+  color: white;
+  padding: 10px 22px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 600;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ══ MOBILE MENU PAGE ══ -->
+<div class="menu-page">
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-logo">
+      <span class="logo-leaf">🌸</span>
+      <span id="restaurantName">Loading...</span>
+    </div>
+    <div class="header-sub">Est. 2024 · Fresh & Artisanal</div>
+    <div class="header-badge">
+      <span>✦</span> AR Menu — Point your camera at the table
+    </div>
+  </header>
+
+  <!-- AR Banner -->
+  <div class="ar-banner">
+    <div class="ar-banner-icon">📱</div>
+    <div class="ar-banner-text">
+      <div class="title">See your food before you order</div>
+      <div class="sub">Tap "View in 3D" on any item · No app needed</div>
+    </div>
+  </div>
+
+  <!-- Category Tabs -->
+  <div class="tabs" id="tabsContainer"></div>
+
+  <!-- Menu Sections -->
+  <div id="menuContainer"></div>
+
+  <!-- Loading/Error States -->
+  <div id="loadingState" class="loading">
+    <div class="loader"></div>
+    <p style="margin-top: 12px;">Loading menu...</p>
+  </div>
+
+</div>
+
+<!-- ══ DESKTOP QR PAGE ══ -->
+<div class="qr-page">
+  <div class="qr-brand">🌸 Bloom Cafe</div>
+  <div class="qr-sub">AR-Powered Menu Experience</div>
+
+  <div class="qr-box">
+    <div id="qrcode"></div>
+  </div>
+
+  <div class="qr-instruction">Scan to open on your phone</div>
+  <div class="qr-hint">Point your phone camera at this QR code to launch the interactive AR menu — no app download needed.</div>
+
+  <div class="qr-ar-badge">📱 Works in any mobile browser · iOS & Android</div>
+</div>
+
+<!-- ══ MODEL VIEWER MODAL ══ -->
+<div class="mv-overlay" id="mvOverlay" onclick="handleOverlayClick(event)">
+  <div class="mv-sheet" id="mvSheet">
+    <div class="mv-handle"></div>
+    <div class="mv-header">
+      <div>
+        <div class="mv-title" id="mvTitle">Loading...</div>
+        <div class="mv-price" id="mvPrice">₹0</div>
+      </div>
+      <button class="mv-close" onclick="closeModel()">✕</button>
+    </div>
+
+    <model-viewer
+      id="mvViewer"
+      src=""
+      alt="3D food model"
+      ar
+      ar-modes="webxr scene-viewer quick-look"
+      camera-controls
+      touch-action="pan-y"
+      auto-rotate
+      auto-rotate-delay="500"
+      rotation-per-second="30deg"
+      shadow-intensity="1"
+      exposure="1.2"
+      loading="eager"
+    ></model-viewer>
+
+    <div class="mv-actions">
+      <button class="mv-ar-btn" onclick="launchAR()">
+        <span>📱</span> Place on Your Table — View in AR
+      </button>
+      <button class="mv-add-btn">
+        <span>+</span> Add to Order
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── CONFIGURATION ──
+const IS_LOCAL = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+const API_URL = IS_LOCAL ? 'http://localhost:3001' : window.location.origin;
+const RESTAURANT_ID = 1; // Bloom Cafe
+
+let menuData = [];
+
+// ── FETCH MENU FROM API ──
+async function fetchMenu() {
+  try {
+    const response = await fetch(`${API_URL}/api/menu/${RESTAURANT_ID}`);
+    if (!response.ok) throw new Error('Failed to fetch menu');
+    
+    menuData = await response.json();
+    document.getElementById('loadingState').style.display = 'none';
+    renderMenu();
+    generateQRCode();
+  } catch (error) {
+    console.error('Error fetching menu:', error);
+    document.getElementById('loadingState').innerHTML = 
+      `<div class="error">⚠️ Failed to load menu. Please refresh or check your connection.</div>`;
+  }
+}
+
+// ── RENDER MENU UI ──
+function renderMenu() {
+  const tabsContainer = document.getElementById('tabsContainer');
+  const menuContainer = document.getElementById('menuContainer');
+
+  // Generate tabs
+  tabsContainer.innerHTML = '<button class="tab active" onclick="filterMenu(\'all\', this)">All</button>';
+  
+  menuData.forEach((category, idx) => {
+    const tab = document.createElement('button');
+    tab.className = 'tab';
+    tab.textContent = `${category.emoji} ${category.name}`;
+    tab.onclick = () => filterMenu(category.id, this);
+    tabsContainer.appendChild(tab);
+  });
+
+  // Generate menu sections and items
+  menuContainer.innerHTML = '';
+  
+  menuData.forEach(category => {
+    const label = document.createElement('div');
+    label.className = 'section-label';
+    label.id = `label-${category.id}`;
+    label.textContent = `${category.emoji} ${category.name}`;
+    menuContainer.appendChild(label);
+
+    const list = document.createElement('div');
+    list.className = 'menu-list';
+
+    category.dishes.forEach(dish => {
+      const card = document.createElement('div');
+      card.className = 'item-card visible';
+      card.dataset.category = category.id;
+
+      const sizeTag = dish.size_variant 
+        ? `<span class="item-size-tag ${dish.size_variant.toLowerCase() === 'regular' ? 'size-regular' : 'size-large'}">${dish.size_variant}</span>`
+        : '';
+
+      card.innerHTML = `
+        <div class="item-card-top">
+          <div class="item-emoji-box">${dish.emoji || '🍽️'}</div>
+          <div class="item-info">
+            <div class="item-name">${dish.name}</div>
+            <div class="item-desc">${dish.description || 'Delicious item'}</div>
+            <div class="item-footer">
+              <div class="item-price">₹${dish.price}</div>
+              ${sizeTag}
+            </div>
+          </div>
+        </div>
+        <button class="ar-btn" onclick="openModel('${dish.name}', '₹${dish.price}', '${dish.model_url}')">
+          <span class="ar-btn-icon">✦</span> View in 3D · AR
+        </button>
+      `;
+
+      list.appendChild(card);
+    });
+
+    menuContainer.appendChild(list);
+  });
+}
+
+// ── FILTER MENU BY CATEGORY ──
+function filterMenu(catId, btn) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+
+  document.querySelectorAll('.item-card').forEach(card => {
+    if (catId === 'all' || card.dataset.category == catId) {
+      card.classList.add('visible');
+    } else {
+      card.classList.remove('visible');
+    }
+  });
+
+  // Show/hide section labels
+  menuData.forEach(cat => {
+    const label = document.getElementById(`label-${cat.id}`);
+    if (label) {
+      label.style.display = (catId === 'all' || catId == cat.id) ? '' : 'none';
+    }
+  });
+}
+
+// ── MODEL VIEWER ──
+function openModel(name, price, modelUrl) {
+  if (!modelUrl) {
+    alert('3D model not available');
+    return;
+  }
+
+  const overlay = document.getElementById('mvOverlay');
+  const viewer = document.getElementById('mvViewer');
+  
+  // Construct full URL if it's a relative path
+  const fullModelUrl = modelUrl.startsWith('http') 
+    ? modelUrl 
+    : `${API_URL}${modelUrl}`;
+
+  document.getElementById('mvTitle').textContent = name;
+  document.getElementById('mvPrice').textContent = price;
+  viewer.setAttribute('src', fullModelUrl);
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModel() {
+  const overlay = document.getElementById('mvOverlay');
+  overlay.classList.remove('open');
+  document.body.style.overflow = '';
+  setTimeout(() => {
+    document.getElementById('mvViewer').setAttribute('src', '');
+  }, 350);
+}
+
+function handleOverlayClick(e) {
+  if (e.target === document.getElementById('mvOverlay')) closeModel();
+}
+
+function launchAR() {
+  const viewer = document.getElementById('mvViewer');
+  if (viewer.canActivateAR) {
+    viewer.activateAR();
+  } else {
+    alert('AR is not supported on this device or browser. Try opening in Safari (iOS) or Chrome (Android).');
+  }
+}
+
+// ── QR CODE GENERATION ──
+function generateQRCode() {
+  if (window.innerWidth >= 700) {
+    new QRCode(document.getElementById('qrcode'), {
+      text: window.location.href,
+      width: 220,
+      height: 220,
+      colorDark: '#2C1A0E',
+      colorLight: '#ffffff',
+      correctLevel: QRCode.CorrectLevel.H
+    });
+  }
+}
+
+// ── SWIPE DOWN TO CLOSE MODAL ──
+let startY = 0;
+document.getElementById('mvSheet').addEventListener('touchstart', e => {
+  startY = e.touches[0].clientY;
+});
+document.getElementById('mvSheet').addEventListener('touchend', e => {
+  if (e.changedTouches[0].clientY - startY > 80) closeModel();
+});
+
+// ── INITIALIZE ──
+window.addEventListener('load', fetchMenu);
+</script>
+
+</body>
+</html>
