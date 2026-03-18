@@ -4,7 +4,7 @@ async function main() {
   try {
     console.log('Seeding root Prisma database...');
 
-    const restaurant = await prisma.restaurant.upsert({
+    const bloomRestaurant = await prisma.restaurant.upsert({
       where: { slug: 'bloom-cafe' },
       update: {
         name: 'Bloom Cafe',
@@ -19,12 +19,12 @@ async function main() {
 
     // Reset menu for deterministic seed runs.
     await prisma.category.deleteMany({
-      where: { restaurantId: restaurant.id },
+      where: { restaurantId: bloomRestaurant.id },
     });
 
     await prisma.category.create({
       data: {
-        restaurantId: restaurant.id,
+        restaurantId: bloomRestaurant.id,
         name: 'Pizza',
         emoji: '🍕',
         displayOrder: 1,
@@ -77,7 +77,7 @@ async function main() {
 
     await prisma.category.create({
       data: {
-        restaurantId: restaurant.id,
+        restaurantId: bloomRestaurant.id,
         name: 'Drinks',
         emoji: '☕',
         displayOrder: 2,
@@ -120,7 +120,7 @@ async function main() {
 
     await prisma.category.create({
       data: {
-        restaurantId: restaurant.id,
+        restaurantId: bloomRestaurant.id,
         name: 'Desserts',
         emoji: '🍰',
         displayOrder: 3,
@@ -153,7 +153,7 @@ async function main() {
 
     await prisma.category.create({
       data: {
-        restaurantId: restaurant.id,
+        restaurantId: bloomRestaurant.id,
         name: 'Sandwiches',
         emoji: '🥪',
         displayOrder: 4,
@@ -184,8 +184,148 @@ async function main() {
       },
     });
 
+    const zocaRestaurant = await prisma.restaurant.upsert({
+      where: { slug: 'zoca-cafe' },
+      update: {
+        name: 'ZOCA Cafe',
+        description: 'Specialty Coffee & All Day Dining',
+      },
+      create: {
+        name: 'ZOCA Cafe',
+        slug: 'zoca-cafe',
+        description: 'Specialty Coffee & All Day Dining',
+      },
+    });
+
+    await prisma.category.deleteMany({
+      where: { restaurantId: zocaRestaurant.id },
+    });
+
+    await prisma.category.create({
+      data: {
+        restaurantId: zocaRestaurant.id,
+        name: 'Pizzas',
+        emoji: '🍕',
+        displayOrder: 1,
+        dishes: {
+          create: [
+            {
+              name: 'Margherita Pizza',
+              description: 'Fresh basil, mozzarella, and roasted tomato sauce on stone-baked crust',
+              price: 329,
+              sizeVariant: 'Regular',
+              emoji: '🍕',
+              imageUrl: 'https://images.unsplash.com/photo-1604382355076-af4b0eb60143?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/mpizzar.glb',
+              displayOrder: 1,
+            },
+            {
+              name: 'Margherita Pizza',
+              description: 'Fresh basil, mozzarella, and roasted tomato sauce on stone-baked crust',
+              price: 489,
+              sizeVariant: 'Large',
+              emoji: '🍕',
+              imageUrl: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/mpizzal.glb',
+              displayOrder: 2,
+            },
+          ],
+        },
+      },
+    });
+
+    await prisma.category.create({
+      data: {
+        restaurantId: zocaRestaurant.id,
+        name: 'Coffee Bar',
+        emoji: '☕',
+        displayOrder: 2,
+        dishes: {
+          create: [
+            {
+              name: 'Latte',
+              description: 'Silky double-shot latte with velvety microfoam',
+              price: 190,
+              sizeVariant: 'Regular',
+              emoji: '☕',
+              imageUrl: 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/coffee.glb',
+              displayOrder: 1,
+            },
+            {
+              name: 'Cappuccino',
+              description: 'Rich espresso finished with dense milk foam and cocoa dust',
+              price: 180,
+              sizeVariant: 'Regular',
+              emoji: '☕',
+              imageUrl: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/coffee.glb',
+              displayOrder: 2,
+            },
+          ],
+        },
+      },
+    });
+
+    await prisma.category.create({
+      data: {
+        restaurantId: zocaRestaurant.id,
+        name: 'Bakery',
+        emoji: '🥐',
+        displayOrder: 3,
+        dishes: {
+          create: [
+            {
+              name: 'Croissant',
+              description: 'Buttery laminated croissant, baked fresh each morning',
+              price: 140,
+              sizeVariant: 'Regular',
+              emoji: '🥐',
+              imageUrl: 'https://images.unsplash.com/photo-1555507036-ab794f4afe5a?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/mpizzar.glb',
+              displayOrder: 1,
+            },
+            {
+              name: 'Chocolate Danish',
+              description: 'Flaky pastry layered with dark chocolate creme',
+              price: 160,
+              sizeVariant: 'Regular',
+              emoji: '🍫',
+              imageUrl: 'https://images.unsplash.com/photo-1608198093002-ad4e005484ec?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/mpizzar.glb',
+              displayOrder: 2,
+            },
+          ],
+        },
+      },
+    });
+
+    await prisma.category.create({
+      data: {
+        restaurantId: zocaRestaurant.id,
+        name: 'Desserts',
+        emoji: '🍰',
+        displayOrder: 4,
+        dishes: {
+          create: [
+            {
+              name: 'Tiramisu',
+              description: 'Mascarpone cream layered with espresso-soaked sponge and cocoa',
+              price: 240,
+              sizeVariant: 'Regular',
+              emoji: '🍰',
+              imageUrl: 'https://images.unsplash.com/photo-1571115764595-644a1f56a55c?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/coffee.glb',
+              displayOrder: 1,
+            },
+          ],
+        },
+      },
+    });
+
     console.log('Seed complete.');
-    console.log(`Restaurant ID: ${restaurant.id}`);
+    console.log(`Bloom Cafe ID: ${bloomRestaurant.id}`);
+    console.log(`ZOCA Cafe ID: ${zocaRestaurant.id}`);
   } catch (error) {
     console.error('Seed failed:', error);
     process.exit(1);
