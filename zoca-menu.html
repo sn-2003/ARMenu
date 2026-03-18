@@ -5,80 +5,92 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <title>ZOCA Cafe — AR Menu</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
 <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
 <style>
 /* ═══════════════════════════════════
    ZOCA CAFE — BRAND TOKENS
-   Mint teal · Blush pink · Gold · Cream
+   Powder facade · Navy signage · Neon pink script · Soft floral pastels
 ═══════════════════════════════════ */
 :root {
-  --mint:        #7ECEC4;
-  --mint-dark:   #4AADA0;
-  --mint-light:  #C8EEEB;
-  --mint-pale:   #EAF8F6;
-  --blush:       #F2A7B0;
-  --blush-light: #FDE8EB;
-  --blush-pale:  #FFF3F5;
-  --gold:        #C9A84C;
-  --gold-light:  #F0D98A;
-  --cream:       #FFFDF9;
+  --mint:        #a8dbe4;
+  --mint-dark:   #87c4d1;
+  --mint-light:  #d8edf2;
+  --mint-pale:   #eef8fb;
+  --blush:       #f06ca7;
+  --blush-light: #ffd7ea;
+  --blush-pale:  #fff3fa;
+  --gold:        #d3ad66;
+  --gold-light:  #ecd4a1;
+  --cream:       #fffefa;
   --white:       #FFFFFF;
-  --ink:         #1A1A1A;
-  --ink-soft:    #3D3530;
-  --muted:       #8A7E79;
-  --border:      rgba(126,206,196,0.25);
+  --ink:         #171a24;
+  --ink-soft:    #232f57;
+  --muted:       #6f7388;
+  --border:      rgba(135,196,209,0.4);
   --border-gold: rgba(201,168,76,0.3);
-  --shadow-mint: 0 8px 32px rgba(126,206,196,0.18);
-  --shadow-soft: 0 4px 20px rgba(26,26,26,0.07);
+  --navy:        #232f57;
+  --navy-soft:   #38447a;
+  --shadow-mint: 0 14px 34px rgba(66, 132, 147, 0.2);
+  --shadow-soft: 0 8px 28px rgba(23, 26, 36, 0.08);
 }
 
 *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color: transparent; }
 html { scroll-behavior: smooth; }
 
 body {
-  background: var(--cream);
+  background: radial-gradient(circle at 20% 0%, #f5fbfd 0%, var(--cream) 48%, #fff8fb 100%);
   color: var(--ink);
   font-family: 'Jost', sans-serif;
   min-height: 100dvh;
   overflow-x: hidden;
 }
 
-/* ── DECORATIVE PETAL SCATTER (CSS only, no images) ── */
+/* ── DECORATIVE TERRAZZO + PETAL SCATTER ── */
 body::before {
   content: '';
   position: fixed;
   inset: 0;
   background-image:
-    radial-gradient(circle 3px at 15% 12%, rgba(242,167,176,0.35) 0%, transparent 100%),
-    radial-gradient(circle 2px at 82% 8%,  rgba(242,167,176,0.25) 0%, transparent 100%),
-    radial-gradient(circle 4px at 6%  45%, rgba(126,206,196,0.2)  0%, transparent 100%),
-    radial-gradient(circle 2px at 93% 35%, rgba(242,167,176,0.3)  0%, transparent 100%),
-    radial-gradient(circle 3px at 55% 5%,  rgba(201,168,76,0.2)   0%, transparent 100%),
-    radial-gradient(circle 2px at 70% 92%, rgba(126,206,196,0.25) 0%, transparent 100%),
-    radial-gradient(circle 3px at 25% 88%, rgba(242,167,176,0.3)  0%, transparent 100%);
+    radial-gradient(circle 2px at 12% 8%, rgba(56,68,122,0.14) 0%, transparent 100%),
+    radial-gradient(circle 3px at 80% 12%, rgba(240,108,167,0.2) 0%, transparent 100%),
+    radial-gradient(circle 2px at 25% 40%, rgba(135,196,209,0.2) 0%, transparent 100%),
+    radial-gradient(circle 3px at 92% 35%, rgba(211,173,102,0.18) 0%, transparent 100%),
+    radial-gradient(circle 2px at 8% 65%, rgba(56,68,122,0.1) 0%, transparent 100%),
+    radial-gradient(circle 3px at 68% 78%, rgba(240,108,167,0.16) 0%, transparent 100%),
+    radial-gradient(circle 2px at 38% 90%, rgba(135,196,209,0.2) 0%, transparent 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: auto 0 0 0;
+  height: 36vh;
+  background: linear-gradient(180deg, transparent 0%, rgba(232,246,250,0.6) 55%, rgba(255,241,249,0.85) 100%);
   pointer-events: none;
   z-index: 0;
 }
 
 /* ══ HEADER ══ */
 .header {
-  background: var(--white);
-  border-bottom: 1.5px solid var(--border);
+  background: linear-gradient(180deg, #ffffff 0%, #f8fcff 100%);
+  border-bottom: 1.5px solid rgba(135,196,209,0.35);
   padding: 0 24px 14px;
   text-align: center;
   position: sticky;
   top: 0;
   z-index: 50;
-  box-shadow: 0 2px 20px rgba(126,206,196,0.12);
+  box-shadow: 0 8px 24px rgba(35,47,87,0.08);
 }
 
 /* Mint top strip — brand colour accent */
 .header-strip {
-  height: 4px;
-  background: linear-gradient(90deg, var(--mint-dark), var(--mint), var(--blush), var(--mint));
+  height: 5px;
+  background: linear-gradient(90deg, var(--navy), var(--navy-soft), var(--blush), var(--mint-dark));
   background-size: 200% 100%;
   animation: stripe-drift 6s linear infinite;
   margin-bottom: 14px;
@@ -103,7 +115,7 @@ body::before {
   flex-shrink: 0;
 }
 .zoca-logo-block span {
-  background: var(--mint-dark);
+  background: var(--navy);
   color: white;
   font-family: 'Jost', sans-serif;
   font-weight: 600;
@@ -117,7 +129,7 @@ body::before {
 
 .header-name {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 28px;
+  font-size: 32px;
   font-weight: 700;
   color: var(--ink-soft);
   letter-spacing: 0.04em;
@@ -125,8 +137,12 @@ body::before {
 }
 
 .header-name em {
-  font-style: italic;
-  color: var(--mint-dark);
+  font-family: 'Great Vibes', cursive;
+  font-style: normal;
+  color: var(--blush);
+  font-size: 37px;
+  font-weight: 400;
+  margin-left: 2px;
 }
 
 .header-sub {
@@ -142,9 +158,9 @@ body::before {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  background: var(--blush-pale);
-  color: var(--blush);
-  border: 1px solid rgba(242,167,176,0.4);
+  background: rgba(240,108,167,0.08);
+  color: #cc4a88;
+  border: 1px solid rgba(240,108,167,0.33);
   font-size: 9.5px;
   font-weight: 600;
   padding: 4px 12px;
@@ -157,7 +173,7 @@ body::before {
 .petal-dot {
   width: 6px; height: 6px;
   border-radius: 50% 0 50% 0;
-  background: var(--blush);
+  background: #d34c91;
   animation: petal-spin 2s ease-in-out infinite;
   transform-origin: center;
 }
@@ -168,7 +184,7 @@ body::before {
 
 /* ══ AR BANNER ══ */
 .ar-banner {
-  background: linear-gradient(135deg, var(--mint-dark) 0%, var(--mint) 100%);
+  background: linear-gradient(120deg, var(--navy) 0%, var(--navy-soft) 52%, #5e6ca8 100%);
   color: white;
   padding: 12px 20px;
   display: flex;
@@ -186,7 +202,7 @@ body::before {
   top: 50%;
   transform: translateY(-50%);
   font-size: 28px;
-  opacity: 0.25;
+  opacity: 0.35;
   pointer-events: none;
 }
 
@@ -220,7 +236,8 @@ body::before {
   padding: 14px 18px;
   overflow-x: auto;
   scrollbar-width: none;
-  background: var(--white);
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(6px);
   border-bottom: 1px solid var(--border);
 }
 .tabs::-webkit-scrollbar { display: none; }
@@ -241,15 +258,15 @@ body::before {
 }
 
 .tab.active {
-  background: var(--mint-dark);
+  background: linear-gradient(135deg, var(--navy), var(--navy-soft));
   color: white;
-  border-color: var(--mint-dark);
-  box-shadow: 0 4px 12px rgba(74,173,160,0.3);
+  border-color: var(--navy);
+  box-shadow: 0 4px 12px rgba(35,47,87,0.28);
 }
 
 .tab:not(.active):hover {
-  border-color: var(--mint);
-  color: var(--mint-dark);
+  border-color: var(--navy-soft);
+  color: var(--navy);
 }
 
 /* ══ SECTION LABEL ══ */
@@ -269,7 +286,7 @@ body::before {
 .section-label-line {
   flex: 1;
   height: 1px;
-  background: linear-gradient(90deg, var(--border-gold), transparent);
+  background: linear-gradient(90deg, rgba(35,47,87,0.25), transparent);
 }
 
 /* ══ MENU LIST ══ */
@@ -282,9 +299,9 @@ body::before {
 
 /* ══ ITEM CARD ══ */
 .item-card {
-  background: var(--white);
+  background: linear-gradient(180deg, #ffffff 0%, #fbfeff 100%);
   border-radius: 20px;
-  border: 1.5px solid var(--border);
+  border: 1.5px solid rgba(135,196,209,0.36);
   overflow: hidden;
   box-shadow: var(--shadow-soft);
   transition: transform 0.18s ease, box-shadow 0.18s ease;
@@ -311,11 +328,11 @@ body::before {
 .item-thumb-box {
   width: 82px;
   height: 82px;
-  border-radius: 16px;
+  border-radius: 16px 16px 40px 40px;
   overflow: hidden;
   flex-shrink: 0;
   border: 1.5px solid var(--border);
-  background: var(--mint-pale);
+  background: linear-gradient(180deg, #ecf9fc 0%, #fff1f8 100%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -338,7 +355,7 @@ body::before {
   width: 0; height: 0;
   border-style: solid;
   border-width: 0 18px 18px 0;
-  border-color: transparent var(--gold-light) transparent transparent;
+  border-color: transparent rgba(240,108,167,0.28) transparent transparent;
   opacity: 0.7;
 }
 
@@ -373,7 +390,7 @@ body::before {
   font-family: 'Cormorant Garamond', serif;
   font-size: 20px;
   font-weight: 700;
-  color: var(--mint-dark);
+  color: var(--navy);
   letter-spacing: 0.01em;
 }
 
@@ -386,7 +403,7 @@ body::before {
   text-transform: uppercase;
 }
 .size-regular { background: var(--mint-pale); color: var(--mint-dark); border: 1px solid var(--border); }
-.size-large   { background: #fff8e6; color: var(--gold); border: 1px solid var(--border-gold); }
+.size-large   { background: #fff0f7; color: #c04e88; border: 1px solid rgba(240,108,167,0.32); }
 
 /* ══ AR BUTTON ══ */
 .ar-btn {
@@ -394,7 +411,7 @@ body::before {
   align-items: center;
   justify-content: center;
   gap: 7px;
-  background: linear-gradient(135deg, var(--mint-dark), var(--mint));
+  background: linear-gradient(135deg, #2a3767, #46558f);
   color: white;
   border: none;
   border-radius: 0 0 18px 18px;
@@ -411,7 +428,7 @@ body::before {
 }
 
 .ar-btn:active {
-  background: linear-gradient(135deg, var(--mint-dark), var(--mint-dark));
+  background: linear-gradient(135deg, #1f2b54, #2e3d74);
   transform: scale(0.98);
 }
 
@@ -460,12 +477,12 @@ body::before {
 }
 
 .loader-petals::before {
-  border-top-color: var(--mint-dark);
+  border-top-color: var(--navy);
   animation: spin 0.9s linear infinite;
 }
 
 .loader-petals::after {
-  border-bottom-color: var(--blush);
+  border-bottom-color: #d34c91;
   animation: spin 1.4s linear infinite reverse;
   inset: 6px;
 }
@@ -504,7 +521,7 @@ body::before {
 .mv-overlay.open { display: flex; }
 
 .mv-sheet {
-  background: var(--cream);
+  background: linear-gradient(180deg, #fafeff 0%, #fff7fb 100%);
   border-radius: 28px 28px 0 0;
   width: 100%;
   max-height: 92dvh;
@@ -522,7 +539,7 @@ body::before {
 /* mint top accent on sheet */
 .mv-sheet-strip {
   height: 3px;
-  background: linear-gradient(90deg, var(--mint-dark), var(--blush), var(--gold-light), var(--mint));
+  background: linear-gradient(90deg, var(--navy), var(--blush), var(--gold-light), var(--mint-dark));
   background-size: 200% 100%;
   animation: stripe-drift 4s linear infinite;
   border-radius: 28px 28px 0 0;
@@ -573,7 +590,7 @@ body::before {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--mint-dark);
+  color: var(--navy);
   flex-shrink: 0;
   font-family: 'Jost', sans-serif;
   transition: all 0.15s;
@@ -623,7 +640,7 @@ model-viewer::part(default-poster) {
   align-items: center;
   justify-content: center;
   gap: 7px;
-  background: linear-gradient(135deg, var(--mint-dark), var(--mint));
+  background: linear-gradient(135deg, #293664, #4b5f9f);
   color: white;
   border: none;
   border-radius: 14px;
@@ -634,14 +651,14 @@ model-viewer::part(default-poster) {
   cursor: pointer;
   transition: all 0.2s;
   letter-spacing: 0.04em;
-  box-shadow: 0 6px 20px rgba(74,173,160,0.3);
+  box-shadow: 0 8px 20px rgba(41,54,100,0.32);
   animation: ar-pulse 2.4s ease-out 1.5s 3;
 }
 
 @keyframes ar-pulse {
-  0%   { box-shadow: 0 6px 20px rgba(74,173,160,0.3); }
-  50%  { box-shadow: 0 6px 28px rgba(74,173,160,0.55); }
-  100% { box-shadow: 0 6px 20px rgba(74,173,160,0.3); }
+  0%   { box-shadow: 0 8px 20px rgba(41,54,100,0.32); }
+  50%  { box-shadow: 0 8px 28px rgba(75,95,159,0.5); }
+  100% { box-shadow: 0 8px 20px rgba(41,54,100,0.32); }
 }
 
 .mv-ar-btn:active { opacity: 0.88; transform: scale(0.97); animation: none; }
@@ -663,7 +680,7 @@ model-viewer::part(default-poster) {
   cursor: pointer;
   transition: all 0.2s;
   white-space: nowrap;
-  color: var(--gold);
+  color: #c04e88;
 }
 .mv-add-btn:active { background: #fffbf0; }
 
@@ -733,7 +750,7 @@ model-viewer::part(default-poster) {
   text-overflow: ellipsis;
 }
 .combo-chip-price { font-size: 11px; color: var(--mint-dark); margin-top: 1px; font-weight: 500; }
-.combo-chip-add { margin-left: auto; font-size: 15px; color: var(--mint-dark); flex-shrink: 0; opacity: 0.7; }
+.combo-chip-add { margin-left: auto; font-size: 15px; color: var(--navy); flex-shrink: 0; opacity: 0.7; }
 
 /* ══ ERROR IN MODAL ══ */
 .mv-error-msg {
@@ -773,7 +790,14 @@ model-viewer::part(default-poster) {
   margin-bottom: 4px;
   letter-spacing: 0.06em;
 }
-.qr-brand em { font-style: italic; color: var(--mint-dark); }
+.qr-brand em {
+  font-family: 'Great Vibes', cursive;
+  font-style: normal;
+  color: var(--blush);
+  font-size: 50px;
+  font-weight: 400;
+  margin-left: 2px;
+}
 
 .qr-sub {
   font-size: 11px;
@@ -810,7 +834,7 @@ model-viewer::part(default-poster) {
   align-items: center;
   gap: 8px;
   background: var(--mint-pale);
-  color: var(--mint-dark);
+  color: var(--navy);
   border: 1px solid var(--border);
   padding: 10px 22px;
   border-radius: 30px;
@@ -839,6 +863,78 @@ model-viewer::part(default-poster) {
 
 /* ══ BOTTOM PADDING ══ */
 .menu-end { height: 32px; }
+
+/* ══ AMBIENCE STRIP (Zoca-specific visual personality) ══ */
+.ambience-strip {
+  margin: 12px 14px 8px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.ambience-tile {
+  border-radius: 16px;
+  border: 1px solid rgba(135,196,209,0.4);
+  overflow: hidden;
+  background: linear-gradient(140deg, #eaf7fb 0%, #fff0f8 100%);
+  box-shadow: 0 6px 18px rgba(35,47,87,0.09);
+  min-height: 92px;
+  position: relative;
+}
+
+.ambience-tile::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  top: 8px;
+  border: 1px dashed rgba(35,47,87,0.18);
+  border-radius: 10px;
+  pointer-events: none;
+}
+
+.ambience-tile-title {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  z-index: 1;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: white;
+  background: rgba(35,47,87,0.75);
+}
+
+.ambience-arch {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.2), rgba(255,255,255,0)),
+    repeating-linear-gradient(
+      90deg,
+      rgba(35,47,87,0.15) 0,
+      rgba(35,47,87,0.15) 2px,
+      transparent 2px,
+      transparent 42px
+    );
+  -webkit-mask-image: radial-gradient(100% 110% at 50% 100%, black 65%, transparent 66%);
+  mask-image: radial-gradient(100% 110% at 50% 100%, black 65%, transparent 66%);
+}
+
+.ambience-floral {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 28% 30%, rgba(240,108,167,0.4) 0 8px, transparent 9px),
+    radial-gradient(circle at 46% 22%, rgba(240,108,167,0.35) 0 10px, transparent 11px),
+    radial-gradient(circle at 66% 34%, rgba(168,219,228,0.6) 0 9px, transparent 10px),
+    radial-gradient(circle at 52% 46%, rgba(211,173,102,0.35) 0 7px, transparent 8px),
+    radial-gradient(circle at 34% 54%, rgba(240,108,167,0.28) 0 6px, transparent 7px);
+}
 </style>
 </head>
 <body>
@@ -867,6 +963,17 @@ model-viewer::part(default-poster) {
     <div>
       <div class="ar-banner-title">See every dish in 3D before you order</div>
       <div class="ar-banner-sub">Tap any item · View on your table · No app needed</div>
+    </div>
+  </div>
+
+  <div class="ambience-strip" aria-hidden="true">
+    <div class="ambience-tile">
+      <div class="ambience-arch"></div>
+      <div class="ambience-tile-title">Facade Arches</div>
+    </div>
+    <div class="ambience-tile">
+      <div class="ambience-floral"></div>
+      <div class="ambience-tile-title">Floral Lounge</div>
     </div>
   </div>
 
