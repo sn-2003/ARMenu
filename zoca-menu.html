@@ -981,11 +981,15 @@ const FALLBACK_RESTAURANT_ID = 2;
 /* Combo map — static pairings keyed by dish name (lowercase).
    Extend this as you add more dishes to Zoca's menu. */
 const COMBO_MAP = {
-  'margherita pizza':   ['Latte', 'Tiramisu'],
-  'latte':              ['Margherita Pizza', 'Croissant'],
-  'cappuccino':         ['Croissant', 'Tiramisu'],
-  'croissant':          ['Latte', 'Cappuccino'],
-  'tiramisu':           ['Latte', 'Cappuccino'],
+  'margherita pizza':   ['Latte', 'Tiramisu Cup'],
+  'farmhouse pizza':    ['Cold Brew', 'Baked Cheesecake'],
+  'latte':              ['Margherita Pizza', 'Tiramisu Cup'],
+  'cappuccino':         ['Pesto Veggie Panini', 'Baked Cheesecake'],
+  'cold brew':          ['Farmhouse Pizza', 'Smoked Chicken Melt'],
+  'tiramisu cup':       ['Latte', 'Cappuccino'],
+  'baked cheesecake':   ['Cold Brew', 'Latte'],
+  'pesto veggie panini':['Cappuccino', 'Cold Brew'],
+  'smoked chicken melt':['Cold Brew', 'Baked Cheesecake'],
 };
 
 /* ── Runtime state ── */
