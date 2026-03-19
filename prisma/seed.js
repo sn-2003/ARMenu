@@ -837,12 +837,192 @@ async function main() {
       },
     });
 
+    const hamoniRestaurant = await prisma.restaurant.upsert({
+      where: { slug: 'hamoni-cafe' },
+      update: {
+        name: 'Hamoni Cafe',
+        description: 'Cafe by the Greens',
+      },
+      create: {
+        name: 'Hamoni Cafe',
+        slug: 'hamoni-cafe',
+        description: 'Cafe by the Greens',
+      },
+    });
+
+    await prisma.category.deleteMany({
+      where: { restaurantId: hamoniRestaurant.id },
+    });
+
+    await prisma.category.create({
+      data: {
+        restaurantId: hamoniRestaurant.id,
+        name: 'Pebble Starters',
+        emoji: '🥗',
+        displayOrder: 1,
+        dishes: {
+          create: [
+            {
+              name: 'Fairway Loaded Nachos',
+              description: 'Crisp nachos stacked with melted cheese, beans, fresh salsa, and smoky jalapeno drizzle',
+              price: 360,
+              sizeVariant: 'Regular',
+              emoji: '🧀',
+              imageUrl: 'https://images.unsplash.com/photo-1513456852971-30c0b8199d4d?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/mpizzar.glb',
+              displayOrder: 1,
+            },
+            {
+              name: 'Teakwood Mezze Platter',
+              description: 'Hummus, herbed dip, marinated olives, and warm pita for a relaxed patio start',
+              price: 410,
+              sizeVariant: 'Regular',
+              emoji: '🥙',
+              imageUrl: 'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/mpizzal.glb',
+              displayOrder: 2,
+            },
+            {
+              name: 'Honey Chilli Potato Basket',
+              description: 'Golden crisp fries tossed in sticky honey-chilli glaze with toasted sesame',
+              price: 320,
+              sizeVariant: 'Regular',
+              emoji: '🍟',
+              imageUrl: 'https://images.unsplash.com/photo-1518013431117-eb1465fa5752?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/mpizzar.glb',
+              displayOrder: 3,
+            },
+          ],
+        },
+      },
+    });
+
+    await prisma.category.create({
+      data: {
+        restaurantId: hamoniRestaurant.id,
+        name: 'Clubhouse Mains',
+        emoji: '🍽️',
+        displayOrder: 2,
+        dishes: {
+          create: [
+            {
+              name: 'Clubhouse Peri Peri Pizza',
+              description: 'Fiery peri-peri sauce, roasted vegetables, and bubbling mozzarella on crisp crust',
+              price: 520,
+              sizeVariant: 'Regular',
+              emoji: '🍕',
+              imageUrl: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/mpizzal.glb',
+              displayOrder: 1,
+            },
+            {
+              name: 'Green Course Pasta',
+              description: 'Creamy garlic pasta with basil, roasted peppers, and a gentle parmesan finish',
+              price: 540,
+              sizeVariant: 'Regular',
+              emoji: '🍝',
+              imageUrl: 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/mpizzar.glb',
+              displayOrder: 2,
+            },
+            {
+              name: 'Greenside Sizzler Bowl',
+              description: 'Char-grilled vegetables, herbed rice, and smoky sauce served sizzling hot',
+              price: 560,
+              sizeVariant: 'Regular',
+              emoji: '🔥',
+              imageUrl: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/mpizzar.glb',
+              displayOrder: 3,
+            },
+          ],
+        },
+      },
+    });
+
+    await prisma.category.create({
+      data: {
+        restaurantId: hamoniRestaurant.id,
+        name: 'Sweet Finishes',
+        emoji: '🍰',
+        displayOrder: 3,
+        dishes: {
+          create: [
+            {
+              name: 'Caramel Brownie Stack',
+              description: 'Warm brownie layered with caramel drizzle and vanilla cream for a cozy finish',
+              price: 320,
+              sizeVariant: 'Regular',
+              emoji: '🍫',
+              imageUrl: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/coffee.glb',
+              displayOrder: 1,
+            },
+            {
+              name: 'Vanilla Waffle Crunch',
+              description: 'Golden waffles, vanilla cream, and nutty crunch made for long evening chats',
+              price: 340,
+              sizeVariant: 'Regular',
+              emoji: '🧇',
+              imageUrl: 'https://images.unsplash.com/photo-1562376552-0d160a2f35f7?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/coffee.glb',
+              displayOrder: 2,
+            },
+          ],
+        },
+      },
+    });
+
+    await prisma.category.create({
+      data: {
+        restaurantId: hamoniRestaurant.id,
+        name: 'Cafe Sips',
+        emoji: '☕',
+        displayOrder: 4,
+        dishes: {
+          create: [
+            {
+              name: 'Iced Hazelnut Latte',
+              description: 'Nutty espresso over ice with silky milk and a smooth roasted finish',
+              price: 260,
+              sizeVariant: 'Regular',
+              emoji: '☕',
+              imageUrl: 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/coffee.glb',
+              displayOrder: 1,
+            },
+            {
+              name: 'Mint Lime Spritzer',
+              description: 'Chilled citrus and mint cooler that pairs perfectly with open-air afternoons',
+              price: 240,
+              sizeVariant: 'Regular',
+              emoji: '🍋',
+              imageUrl: 'https://images.unsplash.com/photo-1551024709-8f23befc6cf7?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/coffee.glb',
+              displayOrder: 2,
+            },
+            {
+              name: 'Cold Coffee Float',
+              description: 'Classic cold coffee with vanilla scoop and cocoa dust for a nostalgic cafe vibe',
+              price: 280,
+              sizeVariant: 'Regular',
+              emoji: '🥤',
+              imageUrl: 'https://images.unsplash.com/photo-1517705008128-361805f42e86?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/coffee.glb',
+              displayOrder: 3,
+            },
+          ],
+        },
+      },
+    });
+
     console.log('Seed complete.');
     console.log(`Bloom Cafe ID: ${bloomRestaurant.id}`);
     console.log(`ZOCA Cafe ID: ${zocaRestaurant.id}`);
     console.log(`Thamel Cafe ID: ${thamelRestaurant.id}`);
     console.log(`Calm Cup Cafe ID: ${calmCupRestaurant.id}`);
     console.log(`Big Tree Cafe ID: ${bigTreeRestaurant.id}`);
+    console.log(`Hamoni Cafe ID: ${hamoniRestaurant.id}`);
   } catch (error) {
     console.error('Seed failed:', error);
     process.exit(1);
