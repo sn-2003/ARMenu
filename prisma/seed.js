@@ -363,9 +363,146 @@ async function main() {
       },
     });
 
+    const thamelRestaurant = await prisma.restaurant.upsert({
+      where: { slug: 'thamel-cafe' },
+      update: {
+        name: 'Thamel Cafe',
+        description: 'Himalayan soul meets global flavours',
+      },
+      create: {
+        name: 'Thamel Cafe',
+        slug: 'thamel-cafe',
+        description: 'Himalayan soul meets global flavours',
+      },
+    });
+
+    await prisma.category.deleteMany({
+      where: { restaurantId: thamelRestaurant.id },
+    });
+
+    await prisma.category.create({
+      data: {
+        restaurantId: thamelRestaurant.id,
+        name: 'Himalayan Comforts',
+        emoji: '🥟',
+        displayOrder: 1,
+        dishes: {
+          create: [
+            {
+              name: 'Thamel Mo:Mo',
+              description: 'Steamed dumplings with savory vegetable filling and house chutneys',
+              price: 259,
+              sizeVariant: 'Regular',
+              emoji: '🥟',
+              imageUrl: 'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/mpizzar.glb',
+              displayOrder: 1,
+            },
+            {
+              name: 'Kothey Mo:Mo',
+              description: 'Pan-seared momo with smoky edges and spicy tomato-sesame dip',
+              price: 289,
+              sizeVariant: 'Regular',
+              emoji: '🥟',
+              imageUrl: 'https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/mpizzal.glb',
+              displayOrder: 2,
+            },
+            {
+              name: 'Thukpa Noodles',
+              description: 'Aromatic noodle soup with vegetables, herbs, and warming mountain spices',
+              price: 329,
+              sizeVariant: 'Regular',
+              emoji: '🍜',
+              imageUrl: 'https://images.unsplash.com/photo-1617093727343-374698b1b08d?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/coffee.glb',
+              displayOrder: 3,
+            },
+          ],
+        },
+      },
+    });
+
+    await prisma.category.create({
+      data: {
+        restaurantId: thamelRestaurant.id,
+        name: 'Street Specials',
+        emoji: '🌶️',
+        displayOrder: 2,
+        dishes: {
+          create: [
+            {
+              name: 'Wai Wai Sadeko',
+              description: 'Crushed wai wai tossed with fresh herbs, chilies, citrus, and crunch',
+              price: 199,
+              sizeVariant: 'Regular',
+              emoji: '🌶️',
+              imageUrl: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/mpizzar.glb',
+              displayOrder: 1,
+            },
+            {
+              name: 'Peanut Sadeko',
+              description: 'Roasted peanuts mixed with onion, herbs, chili, and tangy Himalayan seasoning',
+              price: 189,
+              sizeVariant: 'Regular',
+              emoji: '🥜',
+              imageUrl: 'https://images.unsplash.com/photo-1508747703725-719777637510?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/coffee.glb',
+              displayOrder: 2,
+            },
+            {
+              name: 'Mushroom Choila',
+              description: 'Charred mushroom tossed in mustard oil, garlic, chili, and mountain spices',
+              price: 299,
+              sizeVariant: 'Regular',
+              emoji: '🍄',
+              imageUrl: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/mpizzal.glb',
+              displayOrder: 3,
+            },
+          ],
+        },
+      },
+    });
+
+    await prisma.category.create({
+      data: {
+        restaurantId: thamelRestaurant.id,
+        name: 'Signature Drinks',
+        emoji: '☕',
+        displayOrder: 3,
+        dishes: {
+          create: [
+            {
+              name: 'Himalayan Hot Toddy',
+              description: 'Warm spiced brew with citrus peel, ginger, and local aromatic herbs',
+              price: 249,
+              sizeVariant: 'Regular',
+              emoji: '🍵',
+              imageUrl: 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/coffee.glb',
+              displayOrder: 1,
+            },
+            {
+              name: 'Butter Tea',
+              description: 'Traditional creamy salted tea inspired by high-altitude Himalayan kitchens',
+              price: 179,
+              sizeVariant: 'Regular',
+              emoji: '☕',
+              imageUrl: 'https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/coffee.glb',
+              displayOrder: 2,
+            },
+          ],
+        },
+      },
+    });
+
     console.log('Seed complete.');
     console.log(`Bloom Cafe ID: ${bloomRestaurant.id}`);
     console.log(`ZOCA Cafe ID: ${zocaRestaurant.id}`);
+    console.log(`Thamel Cafe ID: ${thamelRestaurant.id}`);
   } catch (error) {
     console.error('Seed failed:', error);
     process.exit(1);
