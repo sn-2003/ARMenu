@@ -499,10 +499,180 @@ async function main() {
       },
     });
 
+    const calmCupRestaurant = await prisma.restaurant.upsert({
+      where: { slug: 'calm-cup-cafe' },
+      update: {
+        name: 'Calm Cup Cafe',
+        description: 'Slow living in every sip',
+      },
+      create: {
+        name: 'Calm Cup Cafe',
+        slug: 'calm-cup-cafe',
+        description: 'Slow living in every sip',
+      },
+    });
+
+    await prisma.category.deleteMany({
+      where: { restaurantId: calmCupRestaurant.id },
+    });
+
+    await prisma.category.create({
+      data: {
+        restaurantId: calmCupRestaurant.id,
+        name: 'Coffee Rituals',
+        emoji: '☕',
+        displayOrder: 1,
+        dishes: {
+          create: [
+            {
+              name: 'Cold Brewed Calm',
+              description: 'Slow-steeped overnight, smooth and quietly refreshing for deep work hours',
+              price: 230,
+              sizeVariant: 'Regular',
+              emoji: '☕',
+              imageUrl: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/coffee.glb',
+              displayOrder: 1,
+            },
+            {
+              name: 'Almond Cloud Latte',
+              description: 'Velvet espresso and almond milk layered into a soft, nutty finish',
+              price: 260,
+              sizeVariant: 'Regular',
+              emoji: '☕',
+              imageUrl: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/coffee.glb',
+              displayOrder: 2,
+            },
+            {
+              name: 'Forest Matcha Pour',
+              description: 'Ceremonial matcha whisked gently for a clean and grounded lift',
+              price: 275,
+              sizeVariant: 'Regular',
+              emoji: '🍵',
+              imageUrl: 'https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/coffee.glb',
+              displayOrder: 3,
+            },
+          ],
+        },
+      },
+    });
+
+    await prisma.category.create({
+      data: {
+        restaurantId: calmCupRestaurant.id,
+        name: 'Nourishing Plates',
+        emoji: '🥗',
+        displayOrder: 2,
+        dishes: {
+          create: [
+            {
+              name: 'Avocado Garden Tartine',
+              description: 'Sourdough, herbed avocado, citrus salt, and micro greens in every bite',
+              price: 345,
+              sizeVariant: 'Regular',
+              emoji: '🥑',
+              imageUrl: 'https://images.unsplash.com/photo-1541519227354-08fa5d50c44d?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/mpizzar.glb',
+              displayOrder: 1,
+            },
+            {
+              name: 'Chia Hearth Bowl',
+              description: 'Warm grains, roasted vegetables, seeds, and tahini for a balanced pause',
+              price: 390,
+              sizeVariant: 'Regular',
+              emoji: '🥣',
+              imageUrl: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/mpizzal.glb',
+              displayOrder: 2,
+            },
+            {
+              name: 'Honey Thyme Toast',
+              description: 'Ricotta, honey, and thyme on toasted country bread, soft and fragrant',
+              price: 310,
+              sizeVariant: 'Regular',
+              emoji: '🍞',
+              imageUrl: 'https://images.unsplash.com/photo-1513442542250-854d436a73f2?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/mpizzar.glb',
+              displayOrder: 3,
+            },
+          ],
+        },
+      },
+    });
+
+    await prisma.category.create({
+      data: {
+        restaurantId: calmCupRestaurant.id,
+        name: 'Calm Bites',
+        emoji: '🍪',
+        displayOrder: 3,
+        dishes: {
+          create: [
+            {
+              name: 'Date Walnut Slice',
+              description: 'Dense, naturally sweet, and perfect beside a long afternoon coffee',
+              price: 190,
+              sizeVariant: 'Regular',
+              emoji: '🍰',
+              imageUrl: 'https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/coffee.glb',
+              displayOrder: 1,
+            },
+            {
+              name: 'Cacao Hemp Truffle',
+              description: 'Dark cacao and hemp hearts rolled into a soft, energizing bite',
+              price: 210,
+              sizeVariant: 'Regular',
+              emoji: '🍫',
+              imageUrl: 'https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/coffee.glb',
+              displayOrder: 2,
+            },
+          ],
+        },
+      },
+    });
+
+    await prisma.category.create({
+      data: {
+        restaurantId: calmCupRestaurant.id,
+        name: 'Hemp Creations',
+        emoji: '🌿',
+        displayOrder: 4,
+        dishes: {
+          create: [
+            {
+              name: 'Golden Hemp Latte',
+              description: 'Turmeric, hemp milk, and warm spice blended into a gentle evening cup',
+              price: 285,
+              sizeVariant: 'Regular',
+              emoji: '🌿',
+              imageUrl: 'https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/coffee.glb',
+              displayOrder: 1,
+            },
+            {
+              name: 'Hemp Pesto Open Toast',
+              description: 'Fresh basil-hemp pesto on rustic bread with a squeeze of lemon',
+              price: 330,
+              sizeVariant: 'Regular',
+              emoji: '🌿',
+              imageUrl: 'https://images.unsplash.com/photo-1529059997568-3d847b1154f0?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/mpizzar.glb',
+              displayOrder: 2,
+            },
+          ],
+        },
+      },
+    });
+
     console.log('Seed complete.');
     console.log(`Bloom Cafe ID: ${bloomRestaurant.id}`);
     console.log(`ZOCA Cafe ID: ${zocaRestaurant.id}`);
     console.log(`Thamel Cafe ID: ${thamelRestaurant.id}`);
+    console.log(`Calm Cup Cafe ID: ${calmCupRestaurant.id}`);
   } catch (error) {
     console.error('Seed failed:', error);
     process.exit(1);
