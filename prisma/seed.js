@@ -668,11 +668,181 @@ async function main() {
       },
     });
 
+    const bigTreeRestaurant = await prisma.restaurant.upsert({
+      where: { slug: 'big-tree-cafe' },
+      update: {
+        name: 'Big Tree Cafe',
+        description: 'A dreamy garden where evenings glow with fairy lights',
+      },
+      create: {
+        name: 'Big Tree Cafe',
+        slug: 'big-tree-cafe',
+        description: 'A dreamy garden where evenings glow with fairy lights',
+      },
+    });
+
+    await prisma.category.deleteMany({
+      where: { restaurantId: bigTreeRestaurant.id },
+    });
+
+    await prisma.category.create({
+      data: {
+        restaurantId: bigTreeRestaurant.id,
+        name: 'Garden Bites',
+        emoji: '🌿',
+        displayOrder: 1,
+        dishes: {
+          create: [
+            {
+              name: 'Smoked Olive Bruschetta',
+              description: 'Charred bread, olive tapenade, and creamy burrata made for slow sunset starters',
+              price: 345,
+              sizeVariant: 'Regular',
+              emoji: '🍞',
+              imageUrl: 'https://images.unsplash.com/photo-1513442542250-854d436a73f2?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/mpizzar.glb',
+              displayOrder: 1,
+            },
+            {
+              name: 'Garden Mezze Platter',
+              description: 'Silky hummus, whipped feta, roasted peppers, and warm pita in one lush spread',
+              price: 390,
+              sizeVariant: 'Regular',
+              emoji: '🥗',
+              imageUrl: 'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/mpizzal.glb',
+              displayOrder: 2,
+            },
+          ],
+        },
+      },
+    });
+
+    await prisma.category.create({
+      data: {
+        restaurantId: bigTreeRestaurant.id,
+        name: 'Treehouse Specials',
+        emoji: '🌳',
+        displayOrder: 2,
+        dishes: {
+          create: [
+            {
+              name: 'Canopy Truffle Pasta',
+              description: 'Creamy truffle pasta, indulgent and rich, crafted for candlelit conversations',
+              price: 520,
+              sizeVariant: 'Regular',
+              emoji: '🍝',
+              imageUrl: 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/mpizzal.glb',
+              displayOrder: 1,
+            },
+            {
+              name: 'Woodfired Herb Flatbread',
+              description: 'Crisp woodfired crust with herbed butter, roasted garlic, and melted cheese',
+              price: 430,
+              sizeVariant: 'Regular',
+              emoji: '🍕',
+              imageUrl: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/mpizzar.glb',
+              displayOrder: 2,
+            },
+            {
+              name: 'Sunset Sizzler Bowl',
+              description: 'Fire-grilled vegetables and smoky glaze served hot as twilight settles in',
+              price: 480,
+              sizeVariant: 'Regular',
+              emoji: '🔥',
+              imageUrl: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/mpizzar.glb',
+              displayOrder: 3,
+            },
+          ],
+        },
+      },
+    });
+
+    await prisma.category.create({
+      data: {
+        restaurantId: bigTreeRestaurant.id,
+        name: 'Evening Indulgence',
+        emoji: '✨',
+        displayOrder: 3,
+        dishes: {
+          create: [
+            {
+              name: 'Candlelight Fondue Plate',
+              description: 'Molten cheese, toasted bites, and warm spice notes built for date-night sharing',
+              price: 590,
+              sizeVariant: 'Regular',
+              emoji: '🧀',
+              imageUrl: 'https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/coffee.glb',
+              displayOrder: 1,
+            },
+            {
+              name: 'Rose Citrus Cooler',
+              description: 'Floral, bright, and sparkling - the kind of drink that lights up golden hour',
+              price: 260,
+              sizeVariant: 'Regular',
+              emoji: '🍹',
+              imageUrl: 'https://images.unsplash.com/photo-1461823385004-d7660947a7c0?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/coffee.glb',
+              displayOrder: 2,
+            },
+            {
+              name: 'Lavender Lemon Fizz',
+              description: 'Citrus lift with lavender aroma, crisp and romantic under the night lights',
+              price: 250,
+              sizeVariant: 'Regular',
+              emoji: '🍋',
+              imageUrl: 'https://images.unsplash.com/photo-1551024709-8f23befc6cf7?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/coffee.glb',
+              displayOrder: 3,
+            },
+          ],
+        },
+      },
+    });
+
+    await prisma.category.create({
+      data: {
+        restaurantId: bigTreeRestaurant.id,
+        name: 'Sweet Escape',
+        emoji: '🍰',
+        displayOrder: 4,
+        dishes: {
+          create: [
+            {
+              name: 'Caramel Cloud Cheesecake',
+              description: 'Silky caramel cheesecake with airy cream, made for celebratory spoons',
+              price: 320,
+              sizeVariant: 'Regular',
+              emoji: '🍰',
+              imageUrl: 'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/coffee.glb',
+              displayOrder: 1,
+            },
+            {
+              name: 'Ember Chocolate Torte',
+              description: 'Deep dark chocolate with warm ganache, dramatic and indulgent',
+              price: 340,
+              sizeVariant: 'Regular',
+              emoji: '🍫',
+              imageUrl: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/coffee.glb',
+              displayOrder: 2,
+            },
+          ],
+        },
+      },
+    });
+
     console.log('Seed complete.');
     console.log(`Bloom Cafe ID: ${bloomRestaurant.id}`);
     console.log(`ZOCA Cafe ID: ${zocaRestaurant.id}`);
     console.log(`Thamel Cafe ID: ${thamelRestaurant.id}`);
     console.log(`Calm Cup Cafe ID: ${calmCupRestaurant.id}`);
+    console.log(`Big Tree Cafe ID: ${bigTreeRestaurant.id}`);
   } catch (error) {
     console.error('Seed failed:', error);
     process.exit(1);
