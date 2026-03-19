@@ -1016,6 +1016,175 @@ async function main() {
       },
     });
 
+    const guftaguRestaurant = await prisma.restaurant.upsert({
+      where: { slug: 'guftagu-cafe' },
+      update: {
+        name: 'Guftagu Cafe',
+        description: 'Brewed slow, meant for long conversations',
+      },
+      create: {
+        name: 'Guftagu Cafe',
+        slug: 'guftagu-cafe',
+        description: 'Brewed slow, meant for long conversations',
+      },
+    });
+
+    await prisma.category.deleteMany({
+      where: { restaurantId: guftaguRestaurant.id },
+    });
+
+    await prisma.category.create({
+      data: {
+        restaurantId: guftaguRestaurant.id,
+        name: 'Whisper Starters',
+        emoji: '🌙',
+        displayOrder: 1,
+        dishes: {
+          create: [
+            {
+              name: 'Midnight Masala Fries',
+              description: 'Crisp potato fries dusted with smoky masala, fresh herbs, and a squeeze of lime',
+              price: 295,
+              sizeVariant: 'Regular',
+              emoji: '🍟',
+              imageUrl: 'https://images.unsplash.com/photo-1518013431117-eb1465fa5752?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/mpizzar.glb',
+              displayOrder: 1,
+            },
+            {
+              name: 'Smoky Paneer Toast',
+              description: 'Toasted sourdough layered with smoky paneer mash and pickled onion crunch',
+              price: 340,
+              sizeVariant: 'Regular',
+              emoji: '🥪',
+              imageUrl: 'https://images.unsplash.com/photo-1529059997568-3d847b1154f0?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/mpizzar.glb',
+              displayOrder: 2,
+            },
+          ],
+        },
+      },
+    });
+
+    await prisma.category.create({
+      data: {
+        restaurantId: guftaguRestaurant.id,
+        name: 'Conversation Plates',
+        emoji: '🍽️',
+        displayOrder: 2,
+        dishes: {
+          create: [
+            {
+              name: 'Guftagu Tandoori Pizza',
+              description: 'Charred crust with tandoori sauce, roasted peppers, and molten mozzarella',
+              price: 540,
+              sizeVariant: 'Regular',
+              emoji: '🍕',
+              imageUrl: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/mpizzal.glb',
+              displayOrder: 1,
+            },
+            {
+              name: 'Honey Chilli Momo Bowl',
+              description: 'Pan-seared momos glazed in honey chilli with sesame and spring onion',
+              price: 395,
+              sizeVariant: 'Regular',
+              emoji: '🥟',
+              imageUrl: 'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/mpizzar.glb',
+              displayOrder: 2,
+            },
+            {
+              name: 'Kadhai Penne',
+              description: 'Penne tossed in a spicy kadhai tomato reduction with bell peppers and basil',
+              price: 460,
+              sizeVariant: 'Regular',
+              emoji: '🍝',
+              imageUrl: 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/mpizzal.glb',
+              displayOrder: 3,
+            },
+          ],
+        },
+      },
+    });
+
+    await prisma.category.create({
+      data: {
+        restaurantId: guftaguRestaurant.id,
+        name: 'Sweet Notes',
+        emoji: '🍮',
+        displayOrder: 3,
+        dishes: {
+          create: [
+            {
+              name: 'Caramel Bun Maska',
+              description: 'Warm bun-butter with salted caramel glaze and toasted almond crumbs',
+              price: 250,
+              sizeVariant: 'Regular',
+              emoji: '🍮',
+              imageUrl: 'https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/coffee.glb',
+              displayOrder: 1,
+            },
+            {
+              name: 'Dark Choco Lava Cup',
+              description: 'Rich dark chocolate cake with molten center, served warm and aromatic',
+              price: 320,
+              sizeVariant: 'Regular',
+              emoji: '🍫',
+              imageUrl: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/coffee.glb',
+              displayOrder: 2,
+            },
+          ],
+        },
+      },
+    });
+
+    await prisma.category.create({
+      data: {
+        restaurantId: guftaguRestaurant.id,
+        name: 'Night Sips',
+        emoji: '☕',
+        displayOrder: 4,
+        dishes: {
+          create: [
+            {
+              name: 'Conversation Cold Coffee',
+              description: 'Slow-brew coffee shaken with cream and cocoa for a smooth evening lift',
+              price: 280,
+              sizeVariant: 'Regular',
+              emoji: '🥤',
+              imageUrl: 'https://images.unsplash.com/photo-1517705008128-361805f42e86?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/coffee.glb',
+              displayOrder: 1,
+            },
+            {
+              name: 'Burgundy Berry Cooler',
+              description: 'Mixed berries, citrus, and basil with sparkling water and deep ruby notes',
+              price: 270,
+              sizeVariant: 'Regular',
+              emoji: '🍹',
+              imageUrl: 'https://images.unsplash.com/photo-1461823385004-d7660947a7c0?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/coffee.glb',
+              displayOrder: 2,
+            },
+            {
+              name: 'Velvet Mocha',
+              description: 'Dark espresso, cocoa, and steamed milk topped with soft cream foam',
+              price: 295,
+              sizeVariant: 'Regular',
+              emoji: '☕',
+              imageUrl: 'https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/coffee.glb',
+              displayOrder: 3,
+            },
+          ],
+        },
+      },
+    });
+
     console.log('Seed complete.');
     console.log(`Bloom Cafe ID: ${bloomRestaurant.id}`);
     console.log(`ZOCA Cafe ID: ${zocaRestaurant.id}`);
@@ -1023,6 +1192,7 @@ async function main() {
     console.log(`Calm Cup Cafe ID: ${calmCupRestaurant.id}`);
     console.log(`Big Tree Cafe ID: ${bigTreeRestaurant.id}`);
     console.log(`Hamoni Cafe ID: ${hamoniRestaurant.id}`);
+    console.log(`Guftagu Cafe ID: ${guftaguRestaurant.id}`);
   } catch (error) {
     console.error('Seed failed:', error);
     process.exit(1);
