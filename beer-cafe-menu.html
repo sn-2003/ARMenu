@@ -9,6 +9,37 @@
 <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
+<style>
+:root {
+  --bg: #0c1015;
+  --charcoal: #121822;
+  --charcoal-2: #1a2332;
+  --line: rgba(255,255,255,0.12);
+  --text: #edf4ff;
+  --muted: #a8b6cf;
+  --amber: #f0a21f;
+  --yellow: #ffe24f;
+  --neon: #8bff7a;
+  --blue: #4ca2ff;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100dvh;
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  background:
+    radial-gradient(circle at 12% 0%, rgba(76,162,255,0.18), transparent 28%),
+    radial-gradient(circle at 95% 4%, rgba(240,162,31,0.14), transparent 24%),
+    linear-gradient(180deg, var(--bg), #0a0e14 100%);
+  overflow-x: hidden;
+}
+
 body::before {
   content: '';
   position: fixed;
