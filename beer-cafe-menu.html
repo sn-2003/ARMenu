@@ -8,40 +8,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<style>
-:root {
-  --bg: #0c1015;
-  --bg2: #111721;
-  --panel: #171f2c;
-  --panel-2: #1c2635;
-  --line: rgba(255, 255, 255, 0.12);
-  --text: #edf2ff;
-  --muted: #9cabbe;
-  --amber: #f0a21f;
-  --yellow: #ffe24f;
-  --neon: #8bff7a;
-  --blue: #4ca2ff;
-  --danger: #ff6b6b;
-}
-
-*, *::before, *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  -webkit-tap-highlight-color: transparent;
-}
-
-html { scroll-behavior: smooth; }
-
-body {
-  min-height: 100dvh;
-  background:
-    radial-gradient(circle at 10% -10%, rgba(76,162,255,0.25), transparent 28%),
-    radial-gradient(circle at 100% -8%, rgba(255,226,79,0.12), transparent 24%),
-    linear-gradient(180deg, var(--bg) 0%, #0a0e14 100%);
-  font-family: 'DM Sans', sans-serif;
-  color: var(--text);
-}
 
 body::before {
   content: '';
@@ -470,6 +436,7 @@ model-viewer {
 .combo-chip-name {
   font-size: 12px;
   font-weight: 700;
+  color: #f3f7ff;
 }
 
 .combo-chip-price {
@@ -540,11 +507,6 @@ model-viewer {
       </div>
     </div>
   </header>
-
-  <div class="quick-bar">
-    <div class="quick-text" id="sameAgainText">Same again is ready once you view an item.</div>
-    <button class="quick-btn" id="sameAgainBtn" disabled>Same Again</button>
-  </div>
 
   <div class="tabs" id="tabsContainer"></div>
   <div id="menuContainer"></div>
@@ -640,7 +602,6 @@ let activeDishId = null;
 
 window.addEventListener('load', () => {
   bindMoodChips();
-  bindSameAgain();
   generateQRCode();
   fetchMenu();
 });
@@ -656,23 +617,6 @@ function bindMoodChips() {
       applyFilters();
     });
   });
-}
-
-function bindSameAgain() {
-  const btn = document.getElementById('sameAgainBtn');
-  const text = document.getElementById('sameAgainText');
-  const lastId = localStorage.getItem('beerCafeLastDishId');
-
-  if (lastId) {
-    text.textContent = 'Last round saved. Tap Same Again for a quick repeat.';
-    btn.disabled = false;
-    btn.addEventListener('click', () => {
-      const dish = dishes.find((d) => String(d.id) === String(lastId));
-      if (dish && dish.model_url) {
-        openModel(dish.id);
-      }
-    });
-  }
 }
 
 async function fetchMenu() {
@@ -814,9 +758,6 @@ function openModel(dishId) {
   if (!dish || !dish.model_url) return;
 
   activeDishId = dish.id;
-  localStorage.setItem('beerCafeLastDishId', String(dish.id));
-  document.getElementById('sameAgainBtn').disabled = false;
-  document.getElementById('sameAgainText').textContent = `Last round: ${dish.name}`;
 
   document.getElementById('sheetTitle').textContent = dish.name;
   document.getElementById('sheetPrice').textContent = `INR ${dish.price}`;
