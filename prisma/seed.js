@@ -1185,6 +1185,235 @@ async function main() {
       },
     });
 
+    const beerCafeRestaurant = await prisma.restaurant.upsert({
+      where: { slug: 'the-beer-cafe' },
+      update: {
+        name: 'The Beer Cafe',
+        description: 'Corporate chill meets social drinking',
+      },
+      create: {
+        name: 'The Beer Cafe',
+        slug: 'the-beer-cafe',
+        description: 'Corporate chill meets social drinking',
+      },
+    });
+
+    await prisma.category.deleteMany({
+      where: { restaurantId: beerCafeRestaurant.id },
+    });
+
+    await prisma.category.create({
+      data: {
+        restaurantId: beerCafeRestaurant.id,
+        name: 'Chill Beers',
+        emoji: '🍻',
+        displayOrder: 1,
+        dishes: {
+          create: [
+            {
+              name: 'After Work Lager Pitcher',
+              description: 'Easy-drinking lager pitcher built for post-office unwind sessions',
+              price: 790,
+              sizeVariant: 'Pitcher',
+              emoji: '🍺',
+              imageUrl: 'https://images.unsplash.com/photo-1518081461904-9ce7f3e26162?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/coffee.glb',
+              displayOrder: 1,
+            },
+            {
+              name: 'Crisp Belgian Wheat',
+              description: 'Light, citrusy wheat beer that keeps conversations smooth and easy',
+              price: 360,
+              sizeVariant: 'Pint',
+              emoji: '🍺',
+              imageUrl: 'https://images.unsplash.com/photo-1575367439058-6096bb9cf5e2?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/coffee.glb',
+              displayOrder: 2,
+            },
+            {
+              name: 'Strong Malt Tower',
+              description: 'Bold malt-forward beer tower for bigger tables and longer rounds',
+              price: 1490,
+              sizeVariant: 'Tower',
+              emoji: '🍺',
+              imageUrl: 'https://images.unsplash.com/photo-1527169402691-feff5539e52c?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/coffee.glb',
+              displayOrder: 3,
+            },
+            {
+              name: 'Global Beer Flight',
+              description: 'Four pours, global styles, made for social sampling with your group',
+              price: 690,
+              sizeVariant: 'Flight',
+              emoji: '🍺',
+              imageUrl: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/coffee.glb',
+              displayOrder: 4,
+            },
+          ],
+        },
+      },
+    });
+
+    await prisma.category.create({
+      data: {
+        restaurantId: beerCafeRestaurant.id,
+        name: 'Bar Snacks',
+        emoji: '🍟',
+        displayOrder: 2,
+        dishes: {
+          create: [
+            {
+              name: 'Corporate Chilli Garlic Fries',
+              description: 'Crispy fries tossed in garlic-chilli seasoning with a smoky dip',
+              price: 290,
+              sizeVariant: 'Regular',
+              emoji: '🍟',
+              imageUrl: 'https://images.unsplash.com/photo-1518013431117-eb1465fa5752?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/mpizzar.glb',
+              displayOrder: 1,
+            },
+            {
+              name: 'Office Escape Nachos',
+              description: 'Loaded nachos with cheese, jalapenos, salsa, and creamy drizzle',
+              price: 420,
+              sizeVariant: 'Regular',
+              emoji: '🧀',
+              imageUrl: 'https://images.unsplash.com/photo-1513456852971-30c0b8199d4d?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/mpizzar.glb',
+              displayOrder: 2,
+            },
+            {
+              name: 'Paneer Popcorn Basket',
+              description: 'Crunchy paneer bites with peri-peri dust and mustard aioli',
+              price: 390,
+              sizeVariant: 'Regular',
+              emoji: '🥙',
+              imageUrl: 'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/mpizzar.glb',
+              displayOrder: 3,
+            },
+            {
+              name: 'Weekend Wing Bucket',
+              description: 'Tossed wings in hot glaze, ideal for loud tables and repeated rounds',
+              price: 520,
+              sizeVariant: 'Regular',
+              emoji: '🍗',
+              imageUrl: 'https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/mpizzar.glb',
+              displayOrder: 4,
+            },
+          ],
+        },
+      },
+    });
+
+    await prisma.category.create({
+      data: {
+        restaurantId: beerCafeRestaurant.id,
+        name: 'Party Combos',
+        emoji: '🥳',
+        displayOrder: 3,
+        dishes: {
+          create: [
+            {
+              name: 'Pitcher And Platter Combo',
+              description: 'One lager pitcher plus loaded snack platter for quick team ordering',
+              price: 1190,
+              sizeVariant: 'Combo',
+              emoji: '🥳',
+              imageUrl: 'https://images.unsplash.com/photo-1551024709-8f23befc6cf7?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/mpizzal.glb',
+              displayOrder: 1,
+            },
+            {
+              name: 'Loaded Barbecue Pizza',
+              description: 'Smoky barbecue pizza with roasted veg and stretchy mozzarella',
+              price: 560,
+              sizeVariant: 'Large',
+              emoji: '🍕',
+              imageUrl: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/mpizzal.glb',
+              displayOrder: 2,
+            },
+            {
+              name: 'Spicy Tandoori Pizza',
+              description: 'Tandoori-spiced sauce, onions, capsicum, and spicy cheese pull',
+              price: 590,
+              sizeVariant: 'Large',
+              emoji: '🍕',
+              imageUrl: 'https://images.unsplash.com/photo-1601924638867-3ec2b2b0b0b2?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/mpizzal.glb',
+              displayOrder: 3,
+            },
+            {
+              name: 'Music Night Mezze Platter',
+              description: 'Mixed bites and dips crafted for group grazing during long catch-ups',
+              price: 640,
+              sizeVariant: 'Platter',
+              emoji: '🍽️',
+              imageUrl: 'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/mpizzal.glb',
+              displayOrder: 4,
+            },
+          ],
+        },
+      },
+    });
+
+    await prisma.category.create({
+      data: {
+        restaurantId: beerCafeRestaurant.id,
+        name: 'Social Sips',
+        emoji: '🍹',
+        displayOrder: 4,
+        dishes: {
+          create: [
+            {
+              name: 'Electric Ginger Fizz',
+              description: 'Ginger-citrus mocktail with a bright finish and party-lounge attitude',
+              price: 290,
+              sizeVariant: 'Regular',
+              emoji: '🍹',
+              imageUrl: 'https://images.unsplash.com/photo-1461823385004-d7660947a7c0?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/coffee.glb',
+              displayOrder: 1,
+            },
+            {
+              name: 'Citrus Mint Cooler',
+              description: 'Fresh lime and mint cooler that pairs with beer and spicy snacks',
+              price: 250,
+              sizeVariant: 'Regular',
+              emoji: '🍋',
+              imageUrl: 'https://images.unsplash.com/photo-1551024709-8f23befc6cf7?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/coffee.glb',
+              displayOrder: 2,
+            },
+            {
+              name: 'Blackcurrant Spark',
+              description: 'Sweet-tangy blackcurrant highball for easy social sipping',
+              price: 270,
+              sizeVariant: 'Regular',
+              emoji: '🥤',
+              imageUrl: 'https://images.unsplash.com/photo-1517705008128-361805f42e86?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/coffee.glb',
+              displayOrder: 3,
+            },
+            {
+              name: 'Quick Bite Chicken Sliders',
+              description: 'Two mini chicken sliders for quick hunger during round one drinks',
+              price: 360,
+              sizeVariant: 'Regular',
+              emoji: '🍔',
+              imageUrl: 'https://images.unsplash.com/photo-1553909489-cd47e0907980?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/mpizzar.glb',
+              displayOrder: 4,
+            },
+          ],
+        },
+      },
+    });
+
     console.log('Seed complete.');
     console.log(`Bloom Cafe ID: ${bloomRestaurant.id}`);
     console.log(`ZOCA Cafe ID: ${zocaRestaurant.id}`);
@@ -1193,6 +1422,7 @@ async function main() {
     console.log(`Big Tree Cafe ID: ${bigTreeRestaurant.id}`);
     console.log(`Hamoni Cafe ID: ${hamoniRestaurant.id}`);
     console.log(`Guftagu Cafe ID: ${guftaguRestaurant.id}`);
+    console.log(`The Beer Cafe ID: ${beerCafeRestaurant.id}`);
   } catch (error) {
     console.error('Seed failed:', error);
     process.exit(1);

@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>The Beer Cafe - AR Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root {
+  --bg: #0c1015;
+  --bg2: #111721;
+  --panel: #171f2c;
+  --panel-2: #1c2635;
+  --line: rgba(255, 255, 255, 0.12);
+  --text: #edf2ff;
+  --muted: #9cabbe;
+  --amber: #f0a21f;
+  --yellow: #ffe24f;
+  --neon: #8bff7a;
+  --blue: #4ca2ff;
+  --danger: #ff6b6b;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  min-height: 100dvh;
+  background:
+    radial-gradient(circle at 10% -10%, rgba(76,162,255,0.25), transparent 28%),
+    radial-gradient(circle at 100% -8%, rgba(255,226,79,0.12), transparent 24%),
+    linear-gradient(180deg, var(--bg) 0%, #0a0e14 100%);
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.22;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.menu-page,
+.qr-page,
+.modal {
+  position: relative;
+  z-index: 1;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  backdrop-filter: blur(8px);
+  background: rgba(12,16,21,0.84);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-strip {
+  height: 4px;
+  background: linear-gradient(90deg, var(--amber), var(--yellow), var(--amber));
+  background-size: 170% 100%;
+  animation: moveStrip 6s linear infinite;
+}
+
+@keyframes moveStrip { to { background-position: 170% 0; } }
+
+.header-inner {
+  padding: 14px;
+}
+
+.brand-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.brand {
+  font-family: 'Syne', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.brand span {
+  color: var(--amber);
+}
+
+.tagline {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.status-pill {
+  border-radius: 999px;
+  border: 1px solid rgba(139,255,122,0.45);
+  background: rgba(139,255,122,0.1);
+  color: var(--neon);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 7px 10px;
+  white-space: nowrap;
+}
+
+.mood-wrap {
+  margin-top: 12px;
+  display: flex;
+  gap: 8px;
+  overflow: auto;
+  scrollbar-width: none;
+}
+
+.mood-wrap::-webkit-scrollbar { display: none; }
+
+.mood-chip {
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,0.04);
+  color: #d8e5ff;
+  border-radius: 999px;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mood-chip.active {
+  border-color: rgba(255,226,79,0.6);
+  background: linear-gradient(135deg, rgba(240,162,31,0.28), rgba(255,226,79,0.14));
+  color: #fff9d5;
+}
+
+.quick-bar {
+  margin: 12px 14px 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: linear-gradient(145deg, rgba(23,31,44,0.96), rgba(28,38,53,0.94));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+}
+
+.quick-text {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.quick-btn {
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--amber), var(--yellow));
+  color: #2a1c00;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 8px 10px;
+  cursor: pointer;
+}
+
+.quick-btn[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  overflow: auto;
+  scrollbar-width: none;
+  padding: 12px 14px 8px;
+}
+
+.tabs::-webkit-scrollbar { display: none; }
+
+.tab {
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,0.05);
+  color: #dbe7ff;
+  border-radius: 999px;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tab.active {
+  background: linear-gradient(135deg, rgba(76,162,255,0.24), rgba(139,255,122,0.16));
+  border-color: rgba(76,162,255,0.7);
+}
+
+.section-title {
+  padding: 14px 14px 8px;
+  font-family: 'Syne', sans-serif;
+  font-size: 19px;
+  letter-spacing: -0.01em;
+}
+
+.menu-list {
+  padding: 0 14px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.card {
+  display: none;
+  border: 1px solid var(--line);
+  background: linear-gradient(150deg, rgba(23,31,44,0.95), rgba(28,38,53,0.97));
+  border-radius: 14px;
+  overflow: hidden;
+  animation: in 0.32s ease both;
+}
+
+@keyframes in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card.visible { display: block; }
+
+.card-top {
+  padding: 12px;
+  display: grid;
+  grid-template-columns: 74px 1fr;
+  gap: 10px;
+}
+
+.thumb {
+  width: 74px;
+  height: 74px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1.5px solid rgba(255,226,79,0.5);
+  background: #0f151f;
+  display: grid;
+  place-items: center;
+  font-size: 30px;
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.name {
+  font-family: 'Syne', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.desc {
+  margin-top: 5px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.meta {
+  margin-top: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.price {
+  color: var(--yellow);
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.badges {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.badge {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 10px;
+  color: #b8c8e2;
+  padding: 3px 7px;
+}
+
+.badge.pair {
+  border-color: rgba(139,255,122,0.5);
+  color: #b3f5a7;
+}
+
+.view-btn {
+  width: 100%;
+  border: none;
+  padding: 11px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #f6fbff;
+  background: linear-gradient(135deg, #2d5f93, #1f7ca5);
+  cursor: pointer;
+}
+
+.view-btn.disabled {
+  background: #5d6879;
+  cursor: not-allowed;
+}
+
+.loading,
+.error {
+  margin: 20px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.error {
+  border-color: rgba(255,107,107,0.5);
+  color: #ffd6d6;
+  background: rgba(255,107,107,0.08);
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(7,10,14,0.78);
+  z-index: 200;
+}
+
+.modal.open { display: flex; }
+
+.sheet {
+  width: 100%;
+  max-height: 92dvh;
+  overflow: auto;
+  background: #101723;
+  border-radius: 20px 20px 0 0;
+  border-top: 1px solid rgba(255,255,255,0.16);
+  animation: up 0.3s ease both;
+}
+
+@keyframes up {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.sheet-head {
+  padding: 12px 14px 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sheet-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 20px;
+}
+
+.sheet-price {
+  margin-top: 3px;
+  color: var(--yellow);
+  font-weight: 800;
+}
+
+.close {
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,0.04);
+  color: #fff;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+model-viewer {
+  width: 100%;
+  height: 300px;
+  background: linear-gradient(150deg, #1c2738, #121b29);
+}
+
+.sheet-actions {
+  display: flex;
+  gap: 10px;
+  padding: 12px 14px 18px;
+}
+
+.action {
+  flex: 1;
+  border: none;
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.action.ar {
+  background: linear-gradient(135deg, var(--amber), var(--yellow));
+  color: #2a1c00;
+}
+
+.action.add {
+  background: rgba(255,255,255,0.07);
+  color: #ebf2ff;
+  border: 1px solid var(--line);
+}
+
+.combo {
+  padding: 0 14px 18px;
+}
+
+.combo-title {
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+
+.combo-row {
+  display: flex;
+  gap: 8px;
+  overflow: auto;
+  scrollbar-width: none;
+}
+
+.combo-row::-webkit-scrollbar { display: none; }
+
+.combo-chip {
+  flex-shrink: 0;
+  min-width: 140px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,0.04);
+  padding: 8px;
+  cursor: pointer;
+}
+
+.combo-chip-name {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.combo-chip-price {
+  margin-top: 3px;
+  font-size: 11px;
+  color: #d6e3fb;
+}
+
+.qr-page {
+  display: none;
+}
+
+@media (min-width: 760px) {
+  .menu-page { display: none; }
+  .qr-page {
+    display: flex;
+    min-height: 100dvh;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 40px;
+    text-align: center;
+  }
+}
+
+.qr-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 44px;
+}
+
+.qr-sub {
+  margin-top: 4px;
+  color: var(--muted);
+}
+
+.qr-box {
+  margin-top: 24px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(255,255,255,0.03);
+  padding: 22px;
+}
+
+.qr-note {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+</style>
+</head>
+<body>
+<div class="menu-page">
+  <header class="header">
+    <div class="header-strip"></div>
+    <div class="header-inner">
+      <div class="brand-row">
+        <div>
+          <div class="brand">The Beer <span>Cafe</span></div>
+          <div class="tagline" id="restaurantTagline">Corporate chill meets social drinking.</div>
+        </div>
+        <div class="status-pill">Group Mode</div>
+      </div>
+      <div class="mood-wrap" id="moodWrap">
+        <button class="mood-chip active" data-mood="all">All Mood</button>
+        <button class="mood-chip" data-mood="after-work">After Work Quick</button>
+        <button class="mood-chip" data-mood="catch-up">Social Catch-up</button>
+        <button class="mood-chip" data-mood="party">Weekend Light Party</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="quick-bar">
+    <div class="quick-text" id="sameAgainText">Same again is ready once you view an item.</div>
+    <button class="quick-btn" id="sameAgainBtn" disabled>Same Again</button>
+  </div>
+
+  <div class="tabs" id="tabsContainer"></div>
+  <div id="menuContainer"></div>
+
+  <div id="loadingState" class="loading">Loading menu cards...</div>
+</div>
+
+<div class="qr-page">
+  <div class="qr-title">The Beer Cafe</div>
+  <div class="qr-sub">Scan and open on mobile for AR</div>
+  <div class="qr-box"><div id="qrcode"></div></div>
+  <div class="qr-note">Best experience on Android Chrome or iOS Safari.</div>
+</div>
+
+<div class="modal" id="modal">
+  <div class="sheet" id="sheet">
+    <div class="sheet-head">
+      <div>
+        <div class="sheet-title" id="sheetTitle">-</div>
+        <div class="sheet-price" id="sheetPrice">-</div>
+      </div>
+      <button class="close" onclick="closeModel()">X</button>
+    </div>
+
+    <model-viewer
+      id="viewer"
+      src=""
+      alt="3D dish"
+      ar
+      ar-modes="webxr scene-viewer quick-look"
+      ar-scale="fixed"
+      camera-controls
+      auto-rotate
+      exposure="1.08"
+      shadow-intensity="1"
+      environment-image="neutral"
+    ></model-viewer>
+
+    <div class="sheet-actions">
+      <button class="action ar" id="arBtn" onclick="launchAR()">View In AR</button>
+      <button class="action add">Add To Shared Table</button>
+    </div>
+
+    <div class="combo" id="comboBox" style="display:none;">
+      <div class="combo-title">Best with your drink</div>
+      <div class="combo-row" id="comboRow"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const IS_LOCAL = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+const API_URL = IS_LOCAL ? 'http://localhost:3001' : window.location.origin;
+const RESTAURANT_SLUG = 'the-beer-cafe';
+const FALLBACK_RESTAURANT_ID = 1;
+
+const MOOD_MAP = {
+  'after-work': [
+    'After Work Lager Pitcher',
+    'Corporate Chilli Garlic Fries',
+    'Office Escape Nachos',
+    'Quick Bite Chicken Sliders',
+    'Crisp Belgian Wheat'
+  ],
+  'catch-up': [
+    'Global Beer Flight',
+    'Paneer Popcorn Basket',
+    'Loaded Barbecue Pizza',
+    'Music Night Mezze Platter',
+    'Citrus Mint Cooler'
+  ],
+  'party': [
+    'Strong Malt Tower',
+    'Weekend Wing Bucket',
+    'Spicy Tandoori Pizza',
+    'Pitcher And Platter Combo',
+    'Electric Ginger Fizz'
+  ]
+};
+
+const PAIRING_MAP = {
+  'after work lager pitcher': ['Corporate Chilli Garlic Fries', 'Quick Bite Chicken Sliders'],
+  'crisp belgian wheat': ['Paneer Popcorn Basket', 'Music Night Mezze Platter'],
+  'strong malt tower': ['Weekend Wing Bucket', 'Spicy Tandoori Pizza'],
+  'global beer flight': ['Music Night Mezze Platter', 'Loaded Barbecue Pizza'],
+  'electric ginger fizz': ['Corporate Chilli Garlic Fries', 'Office Escape Nachos']
+};
+
+let menuData = [];
+let dishes = [];
+let activeMood = 'all';
+let activeDishId = null;
+
+window.addEventListener('load', () => {
+  bindMoodChips();
+  bindSameAgain();
+  generateQRCode();
+  fetchMenu();
+});
+
+window.addEventListener('resize', generateQRCode);
+
+function bindMoodChips() {
+  document.querySelectorAll('.mood-chip').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('.mood-chip').forEach((c) => c.classList.remove('active'));
+      chip.classList.add('active');
+      activeMood = chip.dataset.mood;
+      applyFilters();
+    });
+  });
+}
+
+function bindSameAgain() {
+  const btn = document.getElementById('sameAgainBtn');
+  const text = document.getElementById('sameAgainText');
+  const lastId = localStorage.getItem('beerCafeLastDishId');
+
+  if (lastId) {
+    text.textContent = 'Last round saved. Tap Same Again for a quick repeat.';
+    btn.disabled = false;
+    btn.addEventListener('click', () => {
+      const dish = dishes.find((d) => String(d.id) === String(lastId));
+      if (dish && dish.model_url) {
+        openModel(dish.id);
+      }
+    });
+  }
+}
+
+async function fetchMenu() {
+  try {
+    const restaurantId = await resolveRestaurantId();
+    const response = await fetch(`${API_URL}/api/menu/${restaurantId}`);
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+    const data = await response.json();
+    menuData = Array.isArray(data) ? data : Array.isArray(data.menu) ? data.menu : [];
+
+    if (data.restaurant && data.restaurant.description) {
+      document.getElementById('restaurantTagline').textContent = data.restaurant.description;
+      document.title = `${data.restaurant.name} - AR Menu`;
+    }
+
+    dishes = menuData.flatMap((cat) =>
+      (cat.dishes || []).map((dish) => ({ ...dish, categoryId: cat.id, categoryName: cat.name }))
+    );
+
+    buildTabs();
+    buildMenu();
+    applyFilters();
+    document.getElementById('loadingState').style.display = 'none';
+  } catch (error) {
+    console.error(error);
+    document.getElementById('loadingState').className = 'error';
+    document.getElementById('loadingState').textContent = 'Could not load menu right now. Please retry.';
+  }
+}
+
+function buildTabs() {
+  const bar = document.getElementById('tabsContainer');
+  bar.innerHTML = '<button class="tab active" data-id="all">All</button>';
+
+  menuData.forEach((cat) => {
+    const btn = document.createElement('button');
+    btn.className = 'tab';
+    btn.dataset.id = String(cat.id);
+    btn.textContent = `${cat.emoji || ''} ${cat.name}`.trim();
+    bar.appendChild(btn);
+  });
+
+  bar.querySelectorAll('.tab').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      bar.querySelectorAll('.tab').forEach((t) => t.classList.remove('active'));
+      tab.classList.add('active');
+      applyFilters();
+    });
+  });
+}
+
+function buildMenu() {
+  const container = document.getElementById('menuContainer');
+  container.innerHTML = '';
+
+  menuData.forEach((category) => {
+    const sectionTitle = document.createElement('div');
+    sectionTitle.className = 'section-title';
+    sectionTitle.id = `section-${category.id}`;
+    sectionTitle.textContent = `${category.emoji || ''} ${category.name}`.trim();
+
+    const list = document.createElement('div');
+    list.className = 'menu-list';
+
+    (category.dishes || []).forEach((dish) => {
+      const card = createDishCard(dish, category.id);
+      list.appendChild(card);
+    });
+
+    container.appendChild(sectionTitle);
+    container.appendChild(list);
+  });
+}
+
+function createDishCard(dish, categoryId) {
+  const card = document.createElement('article');
+  card.className = 'card visible';
+  card.dataset.id = dish.id;
+  card.dataset.category = categoryId;
+
+  const hasModel = !!dish.model_url;
+  const thumb = dish.image_url
+    ? `<img src="${dish.image_url}" alt="${escapeHtml(dish.name)}" loading="lazy" onerror="this.replaceWith(document.createTextNode('${escapeHtml(dish.emoji || '[]')}'))">`
+    : escapeHtml(dish.emoji || '[]');
+
+  const moodBadges = Object.keys(MOOD_MAP)
+    .filter((mood) => MOOD_MAP[mood].some((name) => name.toLowerCase() === (dish.name || '').toLowerCase()))
+    .map((mood) => `<span class="badge pair">${formatMood(mood)}</span>`)
+    .join('');
+
+  card.innerHTML = `
+    <div class="card-top">
+      <div class="thumb">${thumb}</div>
+      <div>
+        <div class="name">${escapeHtml(dish.name)}</div>
+        <div class="desc">${escapeHtml(dish.description || 'Great with friends and easy to order.')}</div>
+        <div class="meta">
+          <div class="price">INR ${escapeHtml(String(dish.price || '-'))}</div>
+          <div class="badges">
+            <span class="badge">${escapeHtml(dish.size_variant || 'Regular')}</span>
+            ${moodBadges}
+          </div>
+        </div>
+      </div>
+    </div>
+    <button class="view-btn ${hasModel ? '' : 'disabled'}" ${hasModel ? '' : 'disabled'} onclick="${hasModel ? `openModel(${JSON.stringify(dish.id)})` : 'void(0)'}">
+      ${hasModel ? 'View 3D And AR' : '3D Coming Soon'}
+    </button>
+  `;
+
+  return card;
+}
+
+function applyFilters() {
+  const activeTab = document.querySelector('.tab.active');
+  const tabId = activeTab ? activeTab.dataset.id : 'all';
+
+  document.querySelectorAll('.card').forEach((card) => {
+    const id = Number(card.dataset.id);
+    const dish = dishes.find((d) => Number(d.id) === id);
+    if (!dish) return;
+
+    const categoryMatch = tabId === 'all' || String(card.dataset.category) === tabId;
+    const moodMatch = activeMood === 'all' || MOOD_MAP[activeMood].some((name) => name.toLowerCase() === (dish.name || '').toLowerCase());
+
+    card.classList.toggle('visible', categoryMatch && moodMatch);
+  });
+
+  menuData.forEach((category) => {
+    const section = document.getElementById(`section-${category.id}`);
+    const visibleCards = document.querySelectorAll(`.card.visible[data-category="${category.id}"]`).length;
+    if (section) section.style.display = visibleCards ? '' : 'none';
+  });
+}
+
+function openModel(dishId) {
+  const dish = dishes.find((d) => Number(d.id) === Number(dishId));
+  if (!dish || !dish.model_url) return;
+
+  activeDishId = dish.id;
+  localStorage.setItem('beerCafeLastDishId', String(dish.id));
+  document.getElementById('sameAgainBtn').disabled = false;
+  document.getElementById('sameAgainText').textContent = `Last round: ${dish.name}`;
+
+  document.getElementById('sheetTitle').textContent = dish.name;
+  document.getElementById('sheetPrice').textContent = `INR ${dish.price}`;
+
+  const viewer = document.getElementById('viewer');
+  viewer.setAttribute('src', resolveUrl(dish.model_url));
+
+  renderPairings(dish);
+
+  const modal = document.getElementById('modal');
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModel() {
+  document.getElementById('modal').classList.remove('open');
+  document.body.style.overflow = '';
+  setTimeout(() => {
+    document.getElementById('viewer').setAttribute('src', '');
+  }, 260);
+}
+
+document.getElementById('modal').addEventListener('click', (e) => {
+  if (e.target.id === 'modal') closeModel();
+});
+
+function launchAR() {
+  const viewer = document.getElementById('viewer');
+  if (viewer.canActivateAR) {
+    viewer.activateAR();
+    return;
+  }
+
+  alert('AR works on supported mobile browsers. Use Android Chrome or iOS Safari.');
+}
+
+function renderPairings(dish) {
+  const lower = (dish.name || '').toLowerCase();
+  const pairNames = PAIRING_MAP[lower] || [];
+  const pairItems = pairNames
+    .map((name) => dishes.find((d) => (d.name || '').toLowerCase() === name.toLowerCase()))
+    .filter(Boolean);
+
+  const box = document.getElementById('comboBox');
+  const row = document.getElementById('comboRow');
+
+  if (!pairItems.length) {
+    box.style.display = 'none';
+    return;
+  }
+
+  row.innerHTML = pairItems.map((item) => `
+    <button class="combo-chip" onclick="openModel(${item.id})">
+      <div class="combo-chip-name">${escapeHtml(item.name)}</div>
+      <div class="combo-chip-price">INR ${escapeHtml(String(item.price))}</div>
+    </button>
+  `).join('');
+  box.style.display = '';
+}
+
+function generateQRCode() {
+  if (window.innerWidth < 760) return;
+
+  const qr = document.getElementById('qrcode');
+  if (!qr || typeof QRCode !== 'function') return;
+
+  qr.innerHTML = '';
+  new QRCode(qr, {
+    text: window.location.href,
+    width: 220,
+    height: 220,
+    colorDark: '#ffe24f',
+    colorLight: '#111721',
+    correctLevel: QRCode.CorrectLevel.H,
+  });
+}
+
+function resolveUrl(path) {
+  if (!path) return '';
+  return path.startsWith('http') ? path : `${API_URL}${path}`;
+}
+
+function formatMood(mood) {
+  if (mood === 'after-work') return 'After Work';
+  if (mood === 'catch-up') return 'Catch-up';
+  if (mood === 'party') return 'Party';
+  return mood;
+}
+
+function escapeHtml(input) {
+  return String(input)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+}
+
+async function resolveRestaurantId() {
+  try {
+    const response = await fetch(`${API_URL}/api/restaurants`);
+    if (!response.ok) return FALLBACK_RESTAURANT_ID;
+
+    const restaurants = await response.json();
+    if (!Array.isArray(restaurants)) return FALLBACK_RESTAURANT_ID;
+
+    const found = restaurants.find((r) => r.slug === RESTAURANT_SLUG);
+    return found && found.id ? found.id : FALLBACK_RESTAURANT_ID;
+  } catch (error) {
+    console.warn('Restaurant lookup failed', error);
+    return FALLBACK_RESTAURANT_ID;
+  }
+}
+</script>
+</body>
+</html>
