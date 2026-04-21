@@ -202,6 +202,128 @@ body::before {
   color: #fff9d5;
 }
 
+.rails {
+  padding: 10px 0 6px;
+}
+
+.rail {
+  padding: 10px 14px 14px;
+}
+
+.rail-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.rail-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.rail-sub {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.rail-row {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 6px;
+}
+
+.rail-row::-webkit-scrollbar { display: none; }
+
+.rail-card {
+  flex-shrink: 0;
+  width: 168px;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: linear-gradient(150deg, rgba(23,31,44,0.92), rgba(28,38,53,0.92));
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.rail-card:active { transform: scale(0.98); }
+
+.rail-thumb {
+  height: 92px;
+  background: radial-gradient(circle at 20% 20%, rgba(255,226,79,0.18), transparent 44%),
+    radial-gradient(circle at 90% 10%, rgba(76,162,255,0.14), transparent 40%),
+    linear-gradient(160deg, rgba(16,21,31,0.94), rgba(26,34,49,0.92));
+  display: grid;
+  place-items: center;
+  border-bottom: 1px solid rgba(255,255,255,0.10);
+  position: relative;
+}
+
+.rail-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.rail-emoji {
+  font-size: 40px;
+  filter: drop-shadow(0 12px 18px rgba(0,0,0,0.40));
+}
+
+.rail-body {
+  padding: 10px 10px 12px;
+}
+
+.rail-name {
+  font-weight: 900;
+  font-size: 12px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.rail-meta {
+  margin-top: 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.rail-price {
+  color: var(--yellow);
+  font-weight: 900;
+  font-size: 12px;
+}
+
+.rail-pill {
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 999px;
+  padding: 3px 8px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #dbe7ff;
+  background: rgba(255,255,255,0.04);
+}
+
+.sticky-tabs {
+  position: sticky;
+  top: 0;
+  z-index: 55;
+  background: rgba(11,13,16,0.72);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255,255,255,0.10);
+}
+
 .tabs {
   display: flex;
   gap: 8px;
@@ -253,6 +375,28 @@ body::before {
   display: flex;
   flex-direction: column;
   gap: 10px;
+}
+
+.show-more {
+  margin-top: 10px;
+  width: 100%;
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 14px;
+  padding: 12px;
+  background: rgba(255,255,255,0.04);
+  color: #f3f6ff;
+  cursor: pointer;
+  font-weight: 900;
+  font-size: 11px;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+}
+
+.show-more:active { transform: scale(0.99); }
+
+.card.pulse {
+  outline: 2px solid rgba(255,226,79,0.55);
+  box-shadow: 0 0 0 6px rgba(255,226,79,0.10);
 }
 
 .card {
@@ -600,7 +744,11 @@ model-viewer {
     </div>
   </header>
 
-  <div class="tabs" id="tabsContainer"></div>
+  <div class="rails" id="rails" style="display:none;"></div>
+
+  <div class="sticky-tabs">
+    <div class="tabs" id="tabsContainer"></div>
+  </div>
   <div id="menuContainer"></div>
 
   <div id="loadingState" class="loading">Loading menu cards...</div>
@@ -729,6 +877,7 @@ async function fetchMenu() {
       (cat.dishes || []).map((dish) => ({ ...dish, categoryId: cat.id, categoryName: cat.name }))
     );
 
+    buildRails();
     buildTabs();
     buildMenu();
     applyFilters();
@@ -738,6 +887,79 @@ async function fetchMenu() {
     document.getElementById('loadingState').className = 'error';
     document.getElementById('loadingState').textContent = 'Could not load menu right now. Please retry.';
   }
+}
+
+function pickRailItems(filterFn, limit = 10) {
+  const items = dishes.filter(filterFn);
+  const seen = new Set();
+  const out = [];
+  for (const d of items) {
+    const key = String(d.id);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(d);
+    if (out.length >= limit) break;
+  }
+  return out;
+}
+
+function buildRails() {
+  const rails = document.getElementById('rails');
+  if (!rails) return;
+
+  const isSharing = (d) => /platter|bucket|combo|tower|pitcher|flight/i.test(`${d.name || ''} ${d.size_variant || ''} ${d.categoryName || ''}`);
+  const isSnacky = (d) => /fries|nachos|wings|sliders|paneer|popcorn|platter/i.test(`${d.name || ''} ${d.categoryName || ''}`);
+  const isBeerish = (d) => /beer|lager|wheat|malt|pint|pitcher|tower|flight/i.test(`${d.name || ''} ${d.categoryName || ''} ${d.size_variant || ''}`);
+  const hasModel = (d) => !!d.model_url;
+
+  const likedNames = new Set(
+    Object.values(MOOD_MAP).flatMap((arr) => arr.map((n) => n.toLowerCase()))
+  );
+
+  const mostLoved = pickRailItems((d) => likedNames.has((d.name || '').toLowerCase()), 12);
+  const perfectWithBeer = pickRailItems((d) => !isBeerish(d) && (isSnacky(d) || isSharing(d)), 12);
+  const sharingPlates = pickRailItems((d) => isSharing(d), 12);
+
+  const sections = [
+    { title: 'Most Loved Tonight', sub: 'Crowd picks', items: mostLoved },
+    { title: 'Perfect With Beer', sub: 'Pair it up', items: perfectWithBeer },
+    { title: 'Big Sharing Plates', sub: 'For the table', items: sharingPlates },
+  ].filter((s) => s.items.length);
+
+  if (!sections.length) {
+    rails.style.display = 'none';
+    return;
+  }
+
+  rails.style.display = '';
+  rails.innerHTML = sections.map((s) => `
+    <section class="rail" aria-label="${escapeHtml(s.title)}">
+      <div class="rail-head">
+        <div class="rail-title">${escapeHtml(s.title)}</div>
+        <div class="rail-sub">${escapeHtml(s.sub)}</div>
+      </div>
+      <div class="rail-row">
+        ${s.items.map((d) => {
+          const pill = hasModel(d) ? 'AR' : 'Menu';
+          const thumb = d.image_url
+            ? `<img src="${d.image_url}" alt="${escapeHtml(d.name)}" loading="lazy">`
+            : `<div class="rail-emoji">${escapeHtml(d.emoji || '🍽️')}</div>`;
+          return `
+            <article class="rail-card" onclick="jumpToDish(${JSON.stringify(d.id)})" title="${escapeHtml(d.name)}">
+              <div class="rail-thumb">${thumb}</div>
+              <div class="rail-body">
+                <div class="rail-name">${escapeHtml(d.name || '')}</div>
+                <div class="rail-meta">
+                  <div class="rail-price">₹${escapeHtml(String(d.price || '—'))}</div>
+                  <div class="rail-pill">${pill}</div>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('')}
+      </div>
+    </section>
+  `).join('');
 }
 
 function buildTabs() {
@@ -757,8 +979,56 @@ function buildTabs() {
       bar.querySelectorAll('.tab').forEach((t) => t.classList.remove('active'));
       tab.classList.add('active');
       applyFilters();
+
+      const id = tab.dataset.id;
+      if (id && id !== 'all') {
+        const section = document.getElementById(`section-${id}`);
+        if (section) {
+          section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     });
   });
+
+  setupSectionObserver();
+}
+
+let sectionObserver = null;
+
+function setupSectionObserver() {
+  if (sectionObserver) {
+    try { sectionObserver.disconnect(); } catch (_) {}
+    sectionObserver = null;
+  }
+
+  const sections = menuData.map((c) => document.getElementById(`section-${c.id}`)).filter(Boolean);
+  if (!sections.length) return;
+
+  const bar = document.getElementById('tabsContainer');
+  const setActive = (id) => {
+    const tabs = bar.querySelectorAll('.tab');
+    tabs.forEach((t) => t.classList.toggle('active', t.dataset.id === String(id)));
+  };
+
+  sectionObserver = new IntersectionObserver(
+    (entries) => {
+      const visible = entries
+        .filter((e) => e.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+      if (!visible.length) return;
+      const id = String(visible[0].target.id || '').replace('section-', '');
+      if (id) setActive(id);
+    },
+    {
+      root: null,
+      threshold: [0.25, 0.4, 0.6],
+      rootMargin: '-110px 0px -70% 0px',
+    }
+  );
+
+  sections.forEach((s) => sectionObserver.observe(s));
 }
 
 function buildMenu() {
@@ -776,15 +1046,58 @@ function buildMenu() {
 
     const list = document.createElement('div');
     list.className = 'menu-list';
+    list.dataset.category = String(category.id);
+    list.dataset.total = String((category.dishes || []).length);
+    list.dataset.shown = '0';
 
-    (category.dishes || []).forEach((dish) => {
-      const card = createDishCard(dish, category.id, category.name);
-      list.appendChild(card);
-    });
+    // progressive reveal: keep huge menus fast & readable
+    renderMoreForCategory(category, list, 8);
+
+    const btn = document.createElement('button');
+    btn.className = 'show-more';
+    btn.type = 'button';
+    btn.id = `more-${category.id}`;
+    btn.addEventListener('click', () => renderMoreForCategory(category, list, 10));
+    updateShowMoreButton(category, list, btn);
 
     container.appendChild(sectionTitle);
     container.appendChild(list);
+    container.appendChild(btn);
   });
+}
+
+function updateShowMoreButton(category, listEl, btnEl) {
+  const total = Number(listEl.dataset.total || '0');
+  const shown = Number(listEl.dataset.shown || '0');
+  const remaining = Math.max(0, total - shown);
+  if (remaining <= 0) {
+    btnEl.style.display = 'none';
+    return;
+  }
+  btnEl.style.display = '';
+  btnEl.textContent = `Show ${Math.min(remaining, 10)} more (${remaining} left)`;
+}
+
+function renderMoreForCategory(category, listEl, count) {
+  const all = category.dishes || [];
+  const shown = Number(listEl.dataset.shown || '0');
+  const next = all.slice(shown, shown + count);
+  next.forEach((dish) => {
+    const card = createDishCard(dish, category.id, category.name);
+    listEl.appendChild(card);
+  });
+  listEl.dataset.shown = String(shown + next.length);
+
+  const counter = document.getElementById(`count-${category.id}`);
+  if (counter) {
+    const total = all.length;
+    const now = Number(listEl.dataset.shown || '0');
+    counter.textContent = `${now}/${total} shown`;
+  }
+
+  const btn = document.getElementById(`more-${category.id}`);
+  if (btn) updateShowMoreButton(category, listEl, btn);
+  applyFilters();
 }
 
 function createDishCard(dish, categoryId, categoryName) {
@@ -887,6 +1200,39 @@ function closeModel() {
   setTimeout(() => {
     document.getElementById('viewer').setAttribute('src', '');
   }, 260);
+}
+
+function jumpToDish(dishId) {
+  const id = Number(dishId);
+  const dish = dishes.find((d) => Number(d.id) === id);
+  if (!dish) return;
+
+  // Ensure the card exists (it may be hidden behind progressive reveal).
+  const list = document.querySelector(`.menu-list[data-category="${dish.categoryId}"]`);
+  if (list) {
+    const already = list.querySelector(`.card[data-id="${id}"]`);
+    if (!already) {
+      // reveal chunks until found or exhausted
+      const cat = menuData.find((c) => Number(c.id) === Number(dish.categoryId));
+      if (cat) {
+        for (let i = 0; i < 20; i += 1) {
+          const total = Number(list.dataset.total || '0');
+          const shown = Number(list.dataset.shown || '0');
+          if (shown >= total) break;
+          renderMoreForCategory(cat, list, 10);
+          const now = list.querySelector(`.card[data-id="${id}"]`);
+          if (now) break;
+        }
+      }
+    }
+  }
+
+  const el = document.querySelector(`.card[data-id="${id}"]`);
+  if (!el) return;
+
+  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  el.classList.add('pulse');
+  setTimeout(() => el.classList.remove('pulse'), 700);
 }
 
 document.getElementById('modal').addEventListener('click', (e) => {
