@@ -712,6 +712,241 @@ model-viewer {
   font-size: 13px;
 }
 
+.cart-fab {
+  position: fixed;
+  left: 16px;
+  bottom: 18px;
+  z-index: 260;
+  border: 1px solid rgba(255,255,255,0.18);
+  background: linear-gradient(135deg, rgba(255,226,79,0.95), rgba(242,169,0,0.95));
+  color: #281b00;
+  border-radius: 999px;
+  min-width: 56px;
+  height: 56px;
+  padding: 0 16px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cart-count {
+  min-width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: #0f1520;
+  color: #ffe24f;
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5px;
+}
+
+.cart-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 280;
+  background: rgba(3,7,12,0.68);
+  display: none;
+  align-items: flex-end;
+}
+
+.cart-drawer.open { display: flex; }
+
+.cart-sheet {
+  width: 100%;
+  max-height: 88dvh;
+  overflow: auto;
+  background: #0b121d;
+  border-top: 1px solid rgba(255,255,255,0.18);
+  border-radius: 20px 20px 0 0;
+  animation: up 0.22s ease both;
+}
+
+.cart-head {
+  padding: 12px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.cart-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 18px;
+}
+
+.cart-clear {
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,0.05);
+  color: #e9f2ff;
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.cart-list {
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cart-item {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(255,255,255,0.04);
+  padding: 10px;
+}
+
+.cart-item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.cart-item-name {
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.cart-item-meta {
+  margin-top: 3px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.cart-item-price {
+  color: var(--yellow);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.cart-qty {
+  margin-top: 8px;
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.cart-qty button {
+  border: none;
+  background: rgba(255,255,255,0.05);
+  color: #f3f7ff;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+  font-weight: 900;
+}
+
+.cart-qty span {
+  width: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.cart-summary {
+  margin: 0 14px 14px;
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 12px;
+  padding: 10px;
+  background: rgba(255,255,255,0.04);
+}
+
+.cart-summary-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+}
+
+.cart-summary-total {
+  margin-top: 6px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 900;
+  color: var(--yellow);
+}
+
+.cart-reco {
+  padding: 0 14px 16px;
+}
+
+.cart-reco-title {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.cart-reco-row {
+  display: flex;
+  gap: 8px;
+  overflow: auto;
+  scrollbar-width: none;
+}
+
+.cart-reco-row::-webkit-scrollbar { display: none; }
+
+.cart-reco-card {
+  flex-shrink: 0;
+  width: 170px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(255,255,255,0.04);
+  padding: 10px;
+}
+
+.cart-reco-name {
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.cart-reco-price {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--yellow);
+  font-weight: 800;
+}
+
+.cart-reco-add {
+  margin-top: 8px;
+  width: 100%;
+  border: 1px solid var(--line);
+  background: rgba(76,162,255,0.16);
+  color: #dff1ff;
+  border-radius: 8px;
+  padding: 7px;
+  font-size: 10px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  cursor: pointer;
+}
+
+.cart-empty {
+  color: var(--muted);
+  padding: 14px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  text-align: center;
+  font-size: 12px;
+}
+
 @media (max-width: 420px) {
   .brand { font-size: 26px; }
 }
@@ -788,13 +1023,34 @@ model-viewer {
 
     <div class="sheet-actions">
       <button class="action ar" id="arBtn" onclick="launchAR()">View In AR</button>
-      <button class="action add" onclick="addActiveToCart()">Add To Shared Table</button>
+      <button class="action add" onclick="addActiveToCart()">Add To Cart</button>
     </div>
 
     <div class="combo" id="comboBox" style="display:none;">
       <div class="combo-title">Best with your drink</div>
       <div class="combo-row" id="comboRow"></div>
     </div>
+  </div>
+</div>
+
+<button class="cart-fab" id="cartFab" type="button" aria-label="Open cart">
+  Cart
+  <span class="cart-count" id="cartCount">0</span>
+</button>
+
+<div class="cart-drawer" id="cartDrawer" aria-hidden="true">
+  <div class="cart-sheet" role="dialog" aria-label="Cart">
+    <div class="handle"></div>
+    <div class="cart-head">
+      <div class="cart-title">Your Cart</div>
+      <button class="cart-clear" type="button" id="clearCartBtn">Clear All</button>
+    </div>
+    <div class="cart-list" id="cartList"></div>
+    <div class="cart-summary" id="cartSummary">
+      <div class="cart-summary-row"><span>Items</span><span id="cartItemsCount">0</span></div>
+      <div class="cart-summary-total"><span>Total</span><span id="cartTotal">INR 0</span></div>
+    </div>
+    <div class="cart-reco" id="cartReco"></div>
   </div>
 </div>
 
@@ -840,8 +1096,12 @@ let menuData = [];
 let dishes = [];
 let activeMood = 'all';
 let activeDishId = null;
+const CART_KEY = 'beerCafeCart';
+let cart = [];
 window.addEventListener('load', () => {
+  initCartState();
   bindMoodChips();
+  bindCartUI();
   generateQRCode();
   fetchMenu();
 });
@@ -877,16 +1137,244 @@ async function fetchMenu() {
       (cat.dishes || []).map((dish) => ({ ...dish, categoryId: cat.id, categoryName: cat.name }))
     );
 
+    // Inject a "Trending" category (based on localStorage view counts)
+    try {
+      const trending = getTrendingDishesObjects(3);
+      if (trending && trending.length) {
+        menuData.unshift({ id: 'trending', name: 'Trending', emoji: '🔥', dishes: trending });
+      }
+    } catch (e) { /* ignore if localStorage isn't available */ }
+
     buildRails();
     buildTabs();
     buildMenu();
     applyFilters();
+    renderCartDrawer();
     document.getElementById('loadingState').style.display = 'none';
   } catch (error) {
     console.error(error);
     document.getElementById('loadingState').className = 'error';
     document.getElementById('loadingState').textContent = 'Could not load menu right now. Please retry.';
   }
+}
+
+function parsePrice(value) {
+  const n = Number(String(value ?? '').replace(/[^\d.]/g, ''));
+  return Number.isFinite(n) ? n : 0;
+}
+
+function formatInr(value) {
+  return `INR ${Math.round(Number(value) || 0)}`;
+}
+
+function initCartState() {
+  try {
+    const raw = localStorage.getItem(CART_KEY) || '[]';
+    const parsed = JSON.parse(raw);
+    cart = Array.isArray(parsed) ? parsed : [];
+  } catch (_) {
+    cart = [];
+  }
+  updateCartBadge();
+}
+
+function saveCartState() {
+  try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (_) {}
+}
+
+function getCartItemCount() {
+  return cart.reduce((acc, item) => acc + (Number(item.qty) || 0), 0);
+}
+
+function getCartTotal() {
+  return cart.reduce((acc, item) => acc + (parsePrice(item.price) * (Number(item.qty) || 0)), 0);
+}
+
+function updateCartBadge() {
+  const el = document.getElementById('cartCount');
+  if (!el) return;
+  el.textContent = String(getCartItemCount());
+}
+
+function bindCartUI() {
+  const fab = document.getElementById('cartFab');
+  const drawer = document.getElementById('cartDrawer');
+  const clearBtn = document.getElementById('clearCartBtn');
+  if (fab) fab.addEventListener('click', toggleCartDrawer);
+  if (clearBtn) clearBtn.addEventListener('click', clearCart);
+  if (drawer) {
+    drawer.addEventListener('click', (e) => {
+      if (e.target.id === 'cartDrawer') closeCartDrawer();
+    });
+  }
+}
+
+function toggleCartDrawer() {
+  const drawer = document.getElementById('cartDrawer');
+  if (!drawer) return;
+  const next = !drawer.classList.contains('open');
+  drawer.classList.toggle('open', next);
+  drawer.setAttribute('aria-hidden', String(!next));
+  if (next) renderCartDrawer();
+}
+
+function closeCartDrawer() {
+  const drawer = document.getElementById('cartDrawer');
+  if (!drawer) return;
+  drawer.classList.remove('open');
+  drawer.setAttribute('aria-hidden', 'true');
+}
+
+function addDishToCart(dishId) {
+  const dish = dishes.find((d) => Number(d.id) === Number(dishId));
+  if (!dish) return;
+
+  const key = `${dish.id}::${dish.size_variant || 'Regular'}`;
+  const existing = cart.find((item) => item.key === key);
+  if (existing) {
+    existing.qty += 1;
+  } else {
+    cart.push({
+      key,
+      dishId: dish.id,
+      name: dish.name,
+      size_variant: dish.size_variant || 'Regular',
+      price: parsePrice(dish.price),
+      emoji: dish.emoji || '🍽️',
+      categoryId: dish.categoryId,
+      categoryName: dish.categoryName || '',
+      qty: 1
+    });
+  }
+
+  saveCartState();
+  updateCartBadge();
+  renderCartDrawer();
+}
+
+function addActiveToCart() {
+  if (!activeDishId) return;
+  addDishToCart(activeDishId);
+}
+
+function incrementCartItem(key) {
+  const item = cart.find((c) => c.key === key);
+  if (!item) return;
+  item.qty += 1;
+  saveCartState();
+  updateCartBadge();
+  renderCartDrawer();
+}
+
+function decrementCartItem(key) {
+  const item = cart.find((c) => c.key === key);
+  if (!item) return;
+  item.qty -= 1;
+  cart = cart.filter((c) => c.qty > 0);
+  saveCartState();
+  updateCartBadge();
+  renderCartDrawer();
+}
+
+function clearCart() {
+  cart = [];
+  saveCartState();
+  updateCartBadge();
+  renderCartDrawer();
+}
+
+function getCartRecommendations(limit = 4) {
+  const inCart = new Set(cart.map((i) => Number(i.dishId)));
+  const picked = [];
+  const pickedIds = new Set();
+
+  const addCandidate = (dish) => {
+    if (!dish) return;
+    const id = Number(dish.id);
+    if (inCart.has(id) || pickedIds.has(id)) return;
+    picked.push(dish);
+    pickedIds.add(id);
+  };
+
+  // Priority 1: known pairing suggestions based on current cart items.
+  cart.forEach((item) => {
+    const key = String(item.name || '').toLowerCase();
+    const names = PAIRING_MAP[key] || [];
+    names.forEach((name) => {
+      const dish = dishes.find((d) => String(d.name || '').toLowerCase() === String(name).toLowerCase());
+      addCandidate(dish);
+    });
+  });
+
+  // Priority 2: same category complements.
+  if (picked.length < limit) {
+    cart.forEach((item) => {
+      dishes
+        .filter((d) => Number(d.categoryId) === Number(item.categoryId))
+        .slice(0, 4)
+        .forEach(addCandidate);
+    });
+  }
+
+  // Priority 3: trending fallback.
+  if (picked.length < limit) {
+    getTrendingDishesObjects(limit * 2).forEach(addCandidate);
+  }
+
+  // Final fallback: any menu item not in cart.
+  if (picked.length < limit) {
+    dishes.forEach(addCandidate);
+  }
+
+  return picked.slice(0, limit);
+}
+
+function renderCartDrawer() {
+  const list = document.getElementById('cartList');
+  const itemsCount = document.getElementById('cartItemsCount');
+  const total = document.getElementById('cartTotal');
+  const reco = document.getElementById('cartReco');
+  if (!list || !itemsCount || !total || !reco) return;
+
+  if (!cart.length) {
+    list.innerHTML = '<div class="cart-empty">Your cart is empty. Open any dish and tap "Add To Cart".</div>';
+    reco.innerHTML = '';
+  } else {
+    list.innerHTML = cart.map((item) => `
+      <article class="cart-item">
+        <div class="cart-item-row">
+          <div>
+            <div class="cart-item-name">${escapeHtml(item.emoji || '🍽️')} ${escapeHtml(item.name)}</div>
+            <div class="cart-item-meta">${escapeHtml(item.size_variant || 'Regular')} • ${escapeHtml(item.categoryName || 'Menu')}</div>
+          </div>
+          <div class="cart-item-price">${formatInr(parsePrice(item.price) * (Number(item.qty) || 0))}</div>
+        </div>
+        <div class="cart-qty">
+          <button type="button" onclick="decrementCartItem(${JSON.stringify(item.key)})">-</button>
+          <span>${Number(item.qty) || 0}</span>
+          <button type="button" onclick="incrementCartItem(${JSON.stringify(item.key)})">+</button>
+        </div>
+      </article>
+    `).join('');
+
+    const recos = getCartRecommendations(4);
+    reco.innerHTML = recos.length ? `
+      <div class="cart-reco-title">You may also like</div>
+      <div class="cart-reco-row">
+        ${recos.map((dish) => `
+          <article class="cart-reco-card">
+            <div class="cart-reco-name">${escapeHtml(dish.emoji || '🍽️')} ${escapeHtml(dish.name)}</div>
+            <div class="cart-reco-price">${formatInr(parsePrice(dish.price))}</div>
+            <button type="button" class="cart-reco-add" onclick="addDishToCart(${JSON.stringify(dish.id)})">Add to cart</button>
+          </article>
+        `).join('')}
+      </div>
+    ` : '';
+  }
+
+  itemsCount.textContent = String(getCartItemCount());
+  total.textContent = formatInr(getCartTotal());
+  updateCartBadge();
 }
 
 function pickRailItems(filterFn, limit = 10) {
@@ -1180,6 +1668,8 @@ function openModel(dishId) {
   if (!dish || !dish.model_url) return;
 
   activeDishId = dish.id;
+  // Track that the dish was viewed/opened (for recommendations)
+  try { trackDishView(dish.id); } catch (e) { /* ignore */ }
 
   document.getElementById('sheetTitle').textContent = dish.name;
   document.getElementById('sheetPrice').textContent = `INR ${dish.price}`;
@@ -1310,6 +1800,185 @@ function escapeHtml(input) {
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#039;');
 }
+
+// ------------------------- Recommendation Engine -------------------------
+function trackDishView(dishId) {
+  try {
+    const key = 'dishViews';
+    const raw = localStorage.getItem(key) || '{}';
+    const obj = JSON.parse(raw);
+    obj[dishId] = (obj[dishId] || 0) + 1;
+    localStorage.setItem(key, JSON.stringify(obj));
+  } catch (e) {
+    // ignore localStorage errors (private mode, etc.)
+  }
+}
+
+function getDishViews() {
+  try {
+    return JSON.parse(localStorage.getItem('dishViews') || '{}');
+  } catch (e) {
+    return {};
+  }
+}
+
+function getTrendingDishesObjects(limit = 3) {
+  const views = getDishViews();
+  const ids = Object.keys(views).sort((a, b) => views[b] - views[a]).slice(0, limit);
+  const out = [];
+  for (const id of ids) {
+    const d = dishes.find((x) => String(x.id) === String(id));
+    if (d) out.push(d);
+  }
+  return out;
+}
+
+// ------------------------- Chatbot (Gemini via backend) -------------------------
+// Chat UI state and helpers
+let chatOpen = false;
+function initChatWidget() {
+  // render the floating chat button and panel
+  const html = `
+    <div id="chat-floating" style="position:fixed;right:18px;bottom:18px;z-index:300">
+      <button id="chatBtn" style="width:56px;height:56px;border-radius:999px;background:linear-gradient(135deg,#4ca2ff,#8bff7a);border:none;box-shadow:0 8px 28px rgba(0,0,0,0.36);cursor:pointer">💬</button>
+      <div id="chatPanel" style="display:none;width:340px;height:420px;background:#08101a;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,0.6);overflow:hidden;margin-top:12px;color:#e6f2ff;font-family:DM Sans,font-size:13px">
+        <div style="padding:10px;border-bottom:1px solid rgba(255,255,255,0.04);display:flex;align-items:center;justify-content:space-between">
+          <div style="font-weight:800">Menu Assistant</div>
+          <button id="closeChat" style="background:transparent;border:none;color:#cfe8ff;cursor:pointer">✕</button>
+        </div>
+        <div id="chatMessages" style="padding:10px;height:300px;overflow:auto"></div>
+        <div style="padding:8px;border-top:1px solid rgba(255,255,255,0.04);display:flex;gap:8px">
+          <input id="chatInput" placeholder="Ask about the menu, e.g. 'Best for spicy'" style="flex:1;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:#051019;color:#eaf6ff" />
+          <button id="sendChat" style="background:#4ca2ff;border:none;padding:8px 10px;border-radius:8px;color:#04202a;font-weight:800;cursor:pointer">Send</button>
+        </div>
+      </div>
+    </div>
+  `;
+  document.body.insertAdjacentHTML('beforeend', html);
+
+  const chatBtn = document.getElementById('chatBtn');
+  const chatPanel = document.getElementById('chatPanel');
+  const closeChat = document.getElementById('closeChat');
+  const sendChat = document.getElementById('sendChat');
+  const chatInput = document.getElementById('chatInput');
+
+  function toggle() {
+    chatOpen = !chatOpen;
+    chatPanel.style.display = chatOpen ? 'block' : 'none';
+    if (chatOpen) loadChatHistory();
+  }
+
+  chatBtn.addEventListener('click', toggle);
+  closeChat.addEventListener('click', () => { toggle(); });
+  sendChat.addEventListener('click', () => { const v = chatInput.value.trim(); if (!v) return; sendChatMessage(v); chatInput.value = ''; });
+  chatInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); sendChat.click(); } });
+}
+
+function renderChatMessage(role, text) {
+  const container = document.getElementById('chatMessages');
+  if (!container) return;
+  const el = document.createElement('div');
+  el.style.marginBottom = '8px';
+  el.innerHTML = `<div style="font-size:11px;color:rgba(200,220,255,0.8);font-weight:700">${role}</div><div style="margin-top:4px;padding:8px;border-radius:8px;background:${role==='user'?'rgba(255,255,255,0.03)':'rgba(76,162,255,0.08)'}">${escapeHtml(text)}</div>`;
+  container.appendChild(el);
+  container.scrollTop = container.scrollHeight;
+}
+
+function saveChatHistory(history) {
+  try { localStorage.setItem('menuChatHistory', JSON.stringify(history)); } catch (e) {}
+}
+
+function loadChatHistory() {
+  try {
+    const raw = localStorage.getItem('menuChatHistory') || '[]';
+    const history = JSON.parse(raw);
+    const container = document.getElementById('chatMessages');
+    container.innerHTML = '';
+    history.forEach(h => renderChatMessage(h.role, h.text));
+  } catch (e) { /* ignore */ }
+}
+
+function buildGeminiMenuContext() {
+  // Include full menu details so answers can reference real dish names, prices, and categories.
+  const payload = menuData.map((category) => ({
+    category: category.name,
+    emoji: category.emoji || '',
+    dishes: (category.dishes || []).map((dish) => ({
+      id: dish.id,
+      name: dish.name,
+      description: dish.description || '',
+      price: dish.price,
+      size_variant: dish.size_variant || '',
+      has_ar_model: !!dish.model_url
+    }))
+  }));
+
+  const views = getDishViews();
+  const trending = Object.keys(views)
+    .sort((a, b) => (views[b] || 0) - (views[a] || 0))
+    .slice(0, 5)
+    .map((id) => {
+      const dish = dishes.find((d) => String(d.id) === String(id));
+      if (!dish) return null;
+      return { id: dish.id, name: dish.name, views: views[id] || 0, price: dish.price };
+    })
+    .filter(Boolean);
+
+  const contextObj = {
+    restaurant: 'The Beer Cafe',
+    generated_at: new Date().toISOString(),
+    menu: payload,
+    trending
+  };
+
+  const context = JSON.stringify(contextObj);
+  // Keep payload within practical size while still comprehensive.
+  return context.length > 16000 ? context.slice(0, 16000) : context;
+}
+
+async function sendChatMessage(text) {
+  renderChatMessage('user', text);
+  // append to history
+  try {
+    const raw = localStorage.getItem('menuChatHistory') || '[]';
+    const history = JSON.parse(raw);
+    history.push({ role: 'user', text });
+    saveChatHistory(history);
+  } catch (e) {}
+
+  const context = buildGeminiMenuContext();
+
+  try {
+    const res = await fetch(`${API_URL}/api/chat`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ messages: [{ role: 'user', content: text }], context })
+    });
+    const json = await res.json();
+    if (!res.ok) {
+      throw new Error(json.error || json.details || `HTTP ${res.status}`);
+    }
+    const reply = json.reply || json.raw || 'Sorry, no reply.';
+    renderChatMessage('assistant', String(reply));
+
+    // save assistant reply
+    try {
+      const raw2 = localStorage.getItem('menuChatHistory') || '[]';
+      const hist2 = JSON.parse(raw2);
+      hist2.push({ role: 'assistant', text: String(reply) });
+      saveChatHistory(hist2);
+    } catch (e) {}
+  } catch (e) {
+    console.error('Chat error', e);
+    renderChatMessage('assistant', 'Chat failed — please try again later.');
+  }
+}
+
+// Initialize widget on load
+window.addEventListener('load', () => {
+  try { initChatWidget(); } catch (e) { console.warn('Chat init failed', e); }
+});
+
 
 async function resolveRestaurantId() {
   try {
