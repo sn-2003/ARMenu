@@ -46,6 +46,7 @@ model Dish {
   price           Decimal @db.Decimal(10, 2)
   sizeVariant     String?
   emoji           String?
+  imageUrl        String?
   modelUrl        String?
   displayOrder    Int     @default(0)
   createdAt       DateTime @default(now())
