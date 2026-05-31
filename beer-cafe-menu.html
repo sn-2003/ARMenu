@@ -654,6 +654,41 @@ body::before {
   padding: 12px 14px 18px;
 }
 
+.sheet-actions .action {
+  min-height: 44px;
+}
+
+.cart-stepper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-radius: 10px;
+  padding: 8px 10px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid var(--line);
+}
+
+.cart-stepper button {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.10);
+  color: #ebf2ff;
+  font-size: 18px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.cart-stepper-count {
+  min-width: 28px;
+  text-align: center;
+  font-weight: 900;
+  color: #fff;
+}
+
 .action {
   flex: 1;
   border: none;
@@ -787,6 +822,14 @@ body::before {
     flex-direction: column;
     padding: 40px;
     text-align: center;
+  }
+
+  .cart-fab {
+    display: none;
+  }
+
+  .qr-page ~ .cart-fab {
+    display: none !important;
   }
 }
 
@@ -1113,7 +1156,7 @@ body::before {
 
     <div class="sheet-actions">
       <button class="action ar" id="arBtn" onclick="launchAR()">View In AR</button>
-      <button class="action add" onclick="addActiveToCart()">Add To Cart</button>
+      <div id="activeCartAction"></div>
     </div>
 
     <div class="combo" id="comboBox" style="display:none;">
@@ -1369,6 +1412,7 @@ function addDishToCart(dishId) {
   saveCartState();
   updateCartBadge();
   renderCartDrawer();
+  renderActiveCartAction();
 }
 
 function addActiveToCart() {
@@ -1383,6 +1427,7 @@ function incrementCartItem(key) {
   saveCartState();
   updateCartBadge();
   renderCartDrawer();
+  renderActiveCartAction();
 }
 
 function decrementCartItem(key) {
@@ -1393,6 +1438,7 @@ function decrementCartItem(key) {
   saveCartState();
   updateCartBadge();
   renderCartDrawer();
+  renderActiveCartAction();
 }
 
 function clearCart() {
@@ -1400,6 +1446,38 @@ function clearCart() {
   saveCartState();
   updateCartBadge();
   renderCartDrawer();
+  renderActiveCartAction();
+}
+
+function getActiveCartItem() {
+  if (!activeDishId) return null;
+  const dish = dishes.find((d) => Number(d.id) === Number(activeDishId));
+  if (!dish) return null;
+  const key = `${dish.id}::${dish.size_variant || 'Regular'}`;
+  return cart.find((item) => item.key === key) || null;
+}
+
+function renderActiveCartAction() {
+  const mount = document.getElementById('activeCartAction');
+  if (!mount) return;
+
+  const activeItem = getActiveCartItem();
+  if (!activeItem) {
+    mount.innerHTML = '<button class="action add" type="button" onclick="addActiveToCart()">Add To Cart</button>';
+    return;
+  }
+
+  const safeKey = String(activeItem.key)
+    .replace(/\\/g, '\\\\')
+    .replace(/'/g, "\\'");
+
+  mount.innerHTML = `
+    <div class="cart-stepper" aria-label="Dish quantity controls">
+      <button type="button" aria-label="Decrease quantity" onclick="decrementCartItem('${safeKey}')">-</button>
+      <div class="cart-stepper-count">${escapeHtml(String(activeItem.qty))}</div>
+      <button type="button" aria-label="Increase quantity" onclick="incrementCartItem('${safeKey}')">+</button>
+    </div>
+  `;
 }
 
 function getCartRecommendations(limit = 4) {
@@ -1459,6 +1537,10 @@ function renderCartDrawer() {
     list.innerHTML = '<div class="cart-empty">Your cart is empty. Open any dish and tap "Add To Cart".</div>';
     reco.innerHTML = '';
   } else {
+    const itemKeyHtml = (key) => String(key)
+      .replace(/\\/g, '\\\\')
+      .replace(/'/g, "\\'");
+
     list.innerHTML = cart.map((item) => `
       <article class="cart-item">
         <div class="cart-item-row">
@@ -1469,9 +1551,9 @@ function renderCartDrawer() {
           <div class="cart-item-price">${formatInr(parsePrice(item.price) * (Number(item.qty) || 0))}</div>
         </div>
         <div class="cart-qty">
-          <button type="button" onclick="decrementCartItem(${JSON.stringify(item.key)})">-</button>
+          <button type="button" onclick="decrementCartItem('${itemKeyHtml(item.key)}')">-</button>
           <span>${Number(item.qty) || 0}</span>
-          <button type="button" onclick="incrementCartItem(${JSON.stringify(item.key)})">+</button>
+          <button type="button" onclick="incrementCartItem('${itemKeyHtml(item.key)}')">+</button>
         </div>
       </article>
     `).join('');
@@ -1819,6 +1901,7 @@ function openModel(dishId) {
   }
 
   renderPairings(dish);
+  renderActiveCartAction();
 
   const modal = document.getElementById('modal');
   modal.classList.add('open');
@@ -1839,6 +1922,10 @@ function closeModel() {
       fallback.style.display = 'grid';
     }
   }, 260);
+  const mount = document.getElementById('activeCartAction');
+  if (mount) {
+    mount.innerHTML = '';
+  }
 }
 
 function getDishPreviewImage(dish) {
