@@ -249,6 +249,124 @@ body::before {
   background: linear-gradient(90deg, transparent, var(--terracotta), transparent);
 }
 
+/* —— Recommendations Rail —— */
+.recos-section {
+  padding: 20px 16px 24px;
+}
+
+.recos-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 0 4px;
+}
+
+.recos-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--espresso);
+  letter-spacing: 0.01em;
+  font-style: italic;
+}
+
+.recos-sub {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+  font-weight: 500;
+}
+
+.recos-rail {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 4px 4px 12px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.recos-rail::-webkit-scrollbar { display: none; }
+
+.reco-card {
+  flex: 0 0 auto;
+  width: 140px;
+  border-radius: var(--radius-sm);
+  background: var(--milk);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.reco-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lift);
+}
+
+.reco-card:active { transform: translateY(-2px) scale(0.98); }
+
+.reco-thumb {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: var(--foam);
+  overflow: hidden;
+}
+
+.reco-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.reco-card:hover .reco-thumb img { transform: scale(1.08); }
+
+.reco-body {
+  padding: 10px 10px 12px;
+}
+
+.reco-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--espresso);
+  line-height: 1.2;
+  margin-bottom: 6px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.reco-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.reco-price {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--terracotta-deep);
+}
+
+.reco-badge {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(184, 90, 62, 0.12);
+  color: var(--terracotta-deep);
+}
+
 /* —— Sections —— */
 .menu-section {
   padding: 28px 16px 8px;
@@ -722,11 +840,24 @@ body.modal-open { overflow: hidden; }
     width: 140px;
     height: 140px;
   }
+
+  .recos-section {
+    padding: 24px 24px 28px;
+  }
+
+  .recos-rail {
+    gap: 16px;
+    padding: 4px 4px 16px;
+  }
+
+  .reco-card {
+    width: 160px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .dish-card, .modal, .modal-backdrop, .dish-media img { transition: none; animation: none; }
+  .dish-card, .modal, .modal-backdrop, .dish-media img, .reco-card, .reco-thumb img { transition: none; animation: none; }
 }
 </style>
 </head>
@@ -760,6 +891,14 @@ body.modal-open { overflow: hidden; }
     <h2>A quiet corner for coffee &amp; conversation.</h2>
     <p>Warm terracotta walls, muddy clay tones, and plates made for unhurried evenings on Junwani Road.</p>
     <div class="intro-rule" aria-hidden="true"></div>
+  </section>
+
+  <section class="recos-section" id="sec-picks" aria-label="Today's recommendations">
+    <div class="recos-head">
+      <h2 class="recos-title">Today's Picks</h2>
+      <span class="recos-sub">Curated by our chefs</span>
+    </div>
+    <div class="recos-rail" id="recosRail"></div>
   </section>
 
   <main id="menuRoot"></main>
@@ -812,6 +951,7 @@ body.modal-open { overflow: hidden; }
 
 <script>
 const CATEGORIES = [
+  { id: 'picks', label: "Today's Picks" },
   { id: 'coffee', label: 'Coffee' },
   { id: 'tea', label: 'Tea' },
   { id: 'mocktails', label: 'Mocktails' },
@@ -906,6 +1046,7 @@ const bestFilter = document.getElementById('bestFilter');
 const modal = document.getElementById('itemModal');
 const backdrop = document.getElementById('modalBackdrop');
 const modalScroll = document.getElementById('modalScroll');
+const recosRail = document.getElementById('recosRail');
 
 function formatPrice(n) {
   return `₹${n}`;
@@ -922,13 +1063,36 @@ function buildNav() {
   ).join('');
 }
 
+function buildRecos() {
+  // Select featured dishes: bestsellers and chef's picks
+  const featured = MENU.filter(d => d.bestseller || d.chef).slice(0, 8);
+  
+  recosRail.innerHTML = featured.map(d => `
+    <article class="reco-card" data-id="${d.id}" role="button" tabindex="0" aria-label="${d.name}, ${formatPrice(d.price)}">
+      <div class="reco-thumb">
+        <img src="${d.image}" alt="${d.name}" loading="lazy" width="140" height="105">
+      </div>
+      <div class="reco-body">
+        <h3 class="reco-name">${d.name}</h3>
+        <div class="reco-meta">
+          <span class="reco-price">${formatPrice(d.price)}</span>
+          <span class="reco-badge">${d.bestseller ? '★ Top' : 'Chef'}</span>
+        </div>
+      </div>
+    </article>
+  `).join('');
+}
+
 function buildMenu() {
   menuRoot.innerHTML = CATEGORIES.map((cat, i) => {
+    // Skip the 'picks' category as it's handled separately as a rail
+    if (cat.id === 'picks') return '';
+    
     const items = MENU.filter((d) => d.cat === cat.id);
     const cards = items.map((d, idx) => {
       const badges = [
         d.bestseller ? '<span class="badge badge-best">★ Bestseller</span>' : '',
-        d.chef ? '<span class="badge badge-chef">Chef’s pick</span>' : ''
+        d.chef ? '<span class="badge badge-chef">Chef\'s pick</span>' : ''
       ].join('');
       return `
         <article class="dish-card" data-id="${d.id}" data-veg="${d.veg}" data-best="${d.bestseller}" style="animation-delay:${Math.min(idx, 8) * 40}ms" role="button" tabindex="0" aria-label="${d.name}, ${formatPrice(d.price)}">
@@ -1129,6 +1293,20 @@ function bind() {
     openModal(card.dataset.id);
   });
 
+  recosRail.addEventListener('click', (e) => {
+    const card = e.target.closest('.reco-card');
+    if (!card) return;
+    openModal(card.dataset.id);
+  });
+
+  recosRail.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const card = e.target.closest('.reco-card');
+    if (!card) return;
+    e.preventDefault();
+    openModal(card.dataset.id);
+  });
+
   document.getElementById('modalClose').addEventListener('click', closeModal);
   backdrop.addEventListener('click', closeModal);
 
@@ -1144,6 +1322,7 @@ function bind() {
 }
 
 buildNav();
+buildRecos();
 buildMenu();
 applyFilters();
 bind();
