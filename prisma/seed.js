@@ -837,6 +837,165 @@ async function main() {
       },
     });
 
+    const qissaRestaurant = await prisma.restaurant.upsert({
+      where: { slug: 'qissa-cafe' },
+      update: {
+        name: 'Qissa Cafe',
+        description: 'Stories, slow sips & plates worth lingering over',
+      },
+      create: {
+        name: 'Qissa Cafe',
+        slug: 'qissa-cafe',
+        description: 'Stories, slow sips & plates worth lingering over',
+      },
+    });
+
+    await prisma.category.deleteMany({
+      where: { restaurantId: qissaRestaurant.id },
+    });
+
+    await prisma.category.create({
+      data: {
+        restaurantId: qissaRestaurant.id,
+        name: 'Coffee',
+        emoji: '☕',
+        displayOrder: 1,
+        dishes: {
+          create: [
+            {
+              name: 'Qissa House Brew',
+              description: 'Our signature pour — chocolatey, rounded, and made for long conversations',
+              price: 149,
+              sizeVariant: 'Regular',
+              emoji: '☕',
+              imageUrl: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/coffee.glb',
+              displayOrder: 1,
+            },
+            {
+              name: 'Orange Cold Brew',
+              description: 'Bright citrus oils steeped overnight into a silky cold brew — a Bhilai favourite',
+              price: 189,
+              sizeVariant: 'Regular',
+              emoji: '🧊',
+              imageUrl: 'https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/coffee.glb',
+              displayOrder: 2,
+            },
+            {
+              name: 'Terracotta Cappuccino',
+              description: 'Velvety microfoam over a double shot — named after our clay-toned walls',
+              price: 169,
+              sizeVariant: 'Regular',
+              emoji: '☕',
+              imageUrl: 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/coffee.glb',
+              displayOrder: 3,
+            },
+          ],
+        },
+      },
+    });
+
+    await prisma.category.create({
+      data: {
+        restaurantId: qissaRestaurant.id,
+        name: 'Pizza',
+        emoji: '🍕',
+        displayOrder: 2,
+        dishes: {
+          create: [
+            {
+              name: 'Vero Margherita',
+              description: 'San Marzano-style sauce, fior di latte, and torn basil on a blistered crust',
+              price: 299,
+              sizeVariant: 'Regular',
+              emoji: '🍕',
+              imageUrl: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/mpizzar.glb',
+              displayOrder: 1,
+            },
+            {
+              name: 'Qissa Special',
+              description: 'Our house pie — roasted peppers, olives, corn, and smoked gouda',
+              price: 349,
+              sizeVariant: 'Regular',
+              emoji: '🍕',
+              imageUrl: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/mpizzar.glb',
+              displayOrder: 2,
+            },
+          ],
+        },
+      },
+    });
+
+    await prisma.category.create({
+      data: {
+        restaurantId: qissaRestaurant.id,
+        name: 'Burgers',
+        emoji: '🍔',
+        displayOrder: 3,
+        dishes: {
+          create: [
+            {
+              name: 'Junwani Veg Stack',
+              description: 'Crisp potato-chickpea patty, house aioli, lettuce, and pickled onion',
+              price: 249,
+              sizeVariant: 'Regular',
+              emoji: '🍔',
+              imageUrl: 'https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/mpizzar.glb',
+              displayOrder: 1,
+            },
+            {
+              name: 'Smoked Chicken Burger',
+              description: 'Slow-smoked chicken, cheddar, and chipotle mayo in a toasted brioche',
+              price: 299,
+              sizeVariant: 'Regular',
+              emoji: '🍔',
+              imageUrl: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/mpizzar.glb',
+              displayOrder: 2,
+            },
+          ],
+        },
+      },
+    });
+
+    await prisma.category.create({
+      data: {
+        restaurantId: qissaRestaurant.id,
+        name: 'Desserts',
+        emoji: '🍰',
+        displayOrder: 4,
+        dishes: {
+          create: [
+            {
+              name: 'Warm Chocolate Lava',
+              description: 'Molten centre, vanilla dust, and a scoop of gelato',
+              price: 219,
+              sizeVariant: 'Regular',
+              emoji: '🍫',
+              imageUrl: 'https://images.unsplash.com/photo-1624353365286-3f8d62daad51?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/coffee.glb',
+              displayOrder: 1,
+            },
+            {
+              name: 'Basque Cheesecake Slice',
+              description: 'Burnished top, creamy middle — quiet luxury on a plate',
+              price: 199,
+              sizeVariant: 'Regular',
+              emoji: '🍰',
+              imageUrl: 'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=300&q=80',
+              modelUrl: '/models/coffee.glb',
+              displayOrder: 2,
+            },
+          ],
+        },
+      },
+    });
+
     const hamoniRestaurant = await prisma.restaurant.upsert({
       where: { slug: 'hamoni-cafe' },
       update: {
@@ -1423,6 +1582,7 @@ async function main() {
     console.log(`Hamoni Cafe ID: ${hamoniRestaurant.id}`);
     console.log(`Guftagu Cafe ID: ${guftaguRestaurant.id}`);
     console.log(`The Beer Cafe ID: ${beerCafeRestaurant.id}`);
+    console.log(`Qissa Cafe ID: ${qissaRestaurant.id}`);
   } catch (error) {
     console.error('Seed failed:', error);
     process.exit(1);
