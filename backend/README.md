@@ -43,7 +43,7 @@ npm run migrate
 ```
 
 This will:
-- Create tables based on `prisma/schema.prisma`
+- Create tables based on `../prisma/schema.prisma` (shared schema)
 - Set up the database schema
 
 ### 4. Seed Sample Data
@@ -147,11 +147,10 @@ GET /health
 ```
 backend/
 ├── server.js                    # Express server
-├── db.js                        # Prisma client
+├── db.js                        # Prisma client (uses ../lib/prisma.ts)
 ├── routes/
 │   └── api.js                  # API endpoints
 ├── prisma/
-│   ├── schema.prisma           # Database schema
 │   └── seed.js                 # Seed script
 ├── package.json                # Dependencies + scripts
 ├── .env.example                # Environment template

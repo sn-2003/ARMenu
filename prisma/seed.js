@@ -1,8 +1,11 @@
-import { prisma } from '../lib/prisma.js';
+import { prisma } from '../src/lib/prisma.ts';
+import { randomUUID } from 'crypto';
 
 async function main() {
   try {
     console.log('Seeding root Prisma database...');
+
+    const tenantId = randomUUID();
 
     const bloomRestaurant = await prisma.restaurant.upsert({
       where: { slug: 'bloom-cafe' },
@@ -11,9 +14,19 @@ async function main() {
         description: 'A cozy cafe with artisanal pastries and specialty coffee',
       },
       create: {
+        id: tenantId,
+        tenantId,
         name: 'Bloom Cafe',
         slug: 'bloom-cafe',
         description: 'A cozy cafe with artisanal pastries and specialty coffee',
+        theme: {
+          create: {
+            primaryColor: '#3dd6a0',
+            secondaryColor: '#54a8ff',
+            backgroundColor: '#0f131a',
+            textColor: '#edf2ff',
+          },
+        },
       },
     });
 
@@ -184,6 +197,8 @@ async function main() {
       },
     });
 
+    const zocaTenantId = randomUUID();
+
     const zocaRestaurant = await prisma.restaurant.upsert({
       where: { slug: 'zoca-cafe' },
       update: {
@@ -191,9 +206,19 @@ async function main() {
         description: 'Specialty Coffee & All Day Dining',
       },
       create: {
+        id: zocaTenantId,
+        tenantId: zocaTenantId,
         name: 'ZOCA Cafe',
         slug: 'zoca-cafe',
         description: 'Specialty Coffee & All Day Dining',
+        theme: {
+          create: {
+            primaryColor: '#ff6b6b',
+            secondaryColor: '#ffd93d',
+            backgroundColor: '#1a1a2e',
+            textColor: '#ffffff',
+          },
+        },
       },
     });
 
@@ -363,6 +388,8 @@ async function main() {
       },
     });
 
+    const thamelTenantId = randomUUID();
+
     const thamelRestaurant = await prisma.restaurant.upsert({
       where: { slug: 'thamel-cafe' },
       update: {
@@ -370,9 +397,19 @@ async function main() {
         description: 'Himalayan soul meets global flavours',
       },
       create: {
+        id: thamelTenantId,
+        tenantId: thamelTenantId,
         name: 'Thamel Cafe',
         slug: 'thamel-cafe',
         description: 'Himalayan soul meets global flavours',
+        theme: {
+          create: {
+            primaryColor: '#e63946',
+            secondaryColor: '#457b9d',
+            backgroundColor: '#1d3557',
+            textColor: '#f1faee',
+          },
+        },
       },
     });
 
@@ -499,6 +536,8 @@ async function main() {
       },
     });
 
+    const calmCupTenantId = randomUUID();
+
     const calmCupRestaurant = await prisma.restaurant.upsert({
       where: { slug: 'calm-cup-cafe' },
       update: {
@@ -506,9 +545,19 @@ async function main() {
         description: 'Slow living in every sip',
       },
       create: {
+        id: calmCupTenantId,
+        tenantId: calmCupTenantId,
         name: 'Calm Cup Cafe',
         slug: 'calm-cup-cafe',
         description: 'Slow living in every sip',
+        theme: {
+          create: {
+            primaryColor: '#a8dadc',
+            secondaryColor: '#457b9d',
+            backgroundColor: '#1d3557',
+            textColor: '#f1faee',
+          },
+        },
       },
     });
 
@@ -668,6 +717,8 @@ async function main() {
       },
     });
 
+    const bigTreeTenantId = randomUUID();
+
     const bigTreeRestaurant = await prisma.restaurant.upsert({
       where: { slug: 'big-tree-cafe' },
       update: {
@@ -675,9 +726,19 @@ async function main() {
         description: 'A dreamy garden where evenings glow with fairy lights',
       },
       create: {
+        id: bigTreeTenantId,
+        tenantId: bigTreeTenantId,
         name: 'Big Tree Cafe',
         slug: 'big-tree-cafe',
         description: 'A dreamy garden where evenings glow with fairy lights',
+        theme: {
+          create: {
+            primaryColor: '#2d6a4f',
+            secondaryColor: '#40916c',
+            backgroundColor: '#1b4332',
+            textColor: '#d8f3dc',
+          },
+        },
       },
     });
 
@@ -837,6 +898,8 @@ async function main() {
       },
     });
 
+    const qissaTenantId = randomUUID();
+
     const qissaRestaurant = await prisma.restaurant.upsert({
       where: { slug: 'qissa-cafe' },
       update: {
@@ -844,9 +907,19 @@ async function main() {
         description: 'Stories, slow sips & plates worth lingering over',
       },
       create: {
+        id: qissaTenantId,
+        tenantId: qissaTenantId,
         name: 'Qissa Cafe',
         slug: 'qissa-cafe',
         description: 'Stories, slow sips & plates worth lingering over',
+        theme: {
+          create: {
+            primaryColor: '#f4a261',
+            secondaryColor: '#e76f51',
+            backgroundColor: '#264653',
+            textColor: '#e9c46a',
+          },
+        },
       },
     });
 
@@ -996,6 +1069,8 @@ async function main() {
       },
     });
 
+    const hamoniTenantId = randomUUID();
+
     const hamoniRestaurant = await prisma.restaurant.upsert({
       where: { slug: 'hamoni-cafe' },
       update: {
@@ -1003,9 +1078,19 @@ async function main() {
         description: 'Cafe by the Greens',
       },
       create: {
+        id: hamoniTenantId,
+        tenantId: hamoniTenantId,
         name: 'Hamoni Cafe',
         slug: 'hamoni-cafe',
         description: 'Cafe by the Greens',
+        theme: {
+          create: {
+            primaryColor: '#cdb4db',
+            secondaryColor: '#ffc8dd',
+            backgroundColor: '#5c4d7d',
+            textColor: '#fff0f3',
+          },
+        },
       },
     });
 
@@ -1175,6 +1260,8 @@ async function main() {
       },
     });
 
+    const guftaguTenantId = randomUUID();
+
     const guftaguRestaurant = await prisma.restaurant.upsert({
       where: { slug: 'guftagu-cafe' },
       update: {
@@ -1182,9 +1269,19 @@ async function main() {
         description: 'Brewed slow, meant for long conversations',
       },
       create: {
+        id: guftaguTenantId,
+        tenantId: guftaguTenantId,
         name: 'Guftagu Cafe',
         slug: 'guftagu-cafe',
         description: 'Brewed slow, meant for long conversations',
+        theme: {
+          create: {
+            primaryColor: '#e9c46a',
+            secondaryColor: '#f4a261',
+            backgroundColor: '#2a9d8f',
+            textColor: '#264653',
+          },
+        },
       },
     });
 
@@ -1344,6 +1441,8 @@ async function main() {
       },
     });
 
+    const beerCafeTenantId = randomUUID();
+
     const beerCafeRestaurant = await prisma.restaurant.upsert({
       where: { slug: 'the-beer-cafe' },
       update: {
@@ -1351,9 +1450,19 @@ async function main() {
         description: 'Corporate chill meets social drinking',
       },
       create: {
+        id: beerCafeTenantId,
+        tenantId: beerCafeTenantId,
         name: 'The Beer Cafe',
         slug: 'the-beer-cafe',
         description: 'Corporate chill meets social drinking',
+        theme: {
+          create: {
+            primaryColor: '#fca311',
+            secondaryColor: '#14213d',
+            backgroundColor: '#000000',
+            textColor: '#ffffff',
+          },
+        },
       },
     });
 
