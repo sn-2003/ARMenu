@@ -170,7 +170,7 @@ model MenuView {
   restaurantId String
   restaurant   Restaurant  @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
   sessionId    String
-  viewDuration Int         // seconds spent on menu
+  viewDuration Int         @default(0) // seconds spent on menu
   deviceType   String?     // mobile, tablet, desktop
   referrer     String?
   viewedAt     DateTime    @default(now())
@@ -188,7 +188,7 @@ model DishView {
   categoryId   Int?
   categoryName String?
   sessionId    String
-  viewDuration Int         // seconds spent viewing dish
+  viewDuration Int         @default(0) // seconds spent viewing dish
   addedToCart  Boolean     @default(false)
   viewedAt     DateTime    @default(now())
   
