@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { publicProcedure, protectedProcedure } from '../trpc';
+import { publicProcedure } from '../trpc';
 
 export const restaurantRouter = {
   getAll: publicProcedure.query(async ({ ctx }) => {
@@ -15,29 +15,6 @@ export const restaurantRouter = {
         where: { slug: input.slug },
         include: {
           theme: true,
-        },
-      });
-    }),
-
-  create: protectedProcedure
-    .input(
-      z.object({
-        name: z.string(),
-        slug: z.string(),
-        description: z.string().optional(),
-        logoUrl: z.string().optional(),
-      })
-    )
-    .mutation(async ({ ctx, input }) => {
-      const tenantId = crypto.randomUUID();
-      
-      return ctx.prisma.restaurant.create({
-        data: {
-          ...input,
-          tenantId,
-          theme: {
-            create: {},
-          },
         },
       });
     }),

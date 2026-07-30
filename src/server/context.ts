@@ -1,12 +1,9 @@
 import { prisma } from '@/lib/prisma';
-import type * as trpcNext from '@trpc/server/adapters/next';
 
-export async function createContext(opts?: trpcNext.CreateNextContextOptions) {
-  const session = opts?.req;
-
+export async function createContext() {
   return {
     prisma,
-    session,
+    session: null,
   };
 }
 

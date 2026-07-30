@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { publicProcedure, protectedProcedure } from '../trpc';
+import { publicProcedure } from '../trpc';
 
 export const menuRouter = {
   getByRestaurantId: publicProcedure
@@ -40,8 +40,23 @@ export const menuRouter = {
       };
     }),
 
+  getCategoriesByRestaurant: publicProcedure
+    .input(z.object({ restaurantId: z.string() }))
+    .query(async ({ ctx, input }) => {
+      return ctx.prisma.category.findMany({
+        where: { restaurantId: input.restaurantId },
+        include: {
+          children: true,
+          dishes: {
+            orderBy: { displayOrder: 'asc' },
+          },
+        },
+        orderBy: { displayOrder: 'asc' },
+      });
+    }),
+
   // Category CRUD Operations
-  createCategory: protectedProcedure
+  createCategory: publicProcedure
     .input(z.object({
       restaurantId: z.string(),
       name: z.string().min(1),
@@ -61,7 +76,7 @@ export const menuRouter = {
       });
     }),
 
-  updateCategory: protectedProcedure
+  updateCategory: publicProcedure
     .input(z.object({
       id: z.number(),
       name: z.string().min(1).optional(),
@@ -81,7 +96,7 @@ export const menuRouter = {
       });
     }),
 
-  deleteCategory: protectedProcedure
+  deleteCategory: publicProcedure
     .input(z.object({ id: z.number() }))
     .mutation(async ({ ctx, input }) => {
       return ctx.prisma.category.delete({
@@ -90,7 +105,7 @@ export const menuRouter = {
     }),
 
   // Dish CRUD Operations
-  createDish: protectedProcedure
+  createDish: publicProcedure
     .input(z.object({
       categoryId: z.number(),
       name: z.string().min(1),
@@ -118,7 +133,7 @@ export const menuRouter = {
       });
     }),
 
-  updateDish: protectedProcedure
+  updateDish: publicProcedure
     .input(z.object({
       id: z.number(),
       categoryId: z.number().optional(),
@@ -148,27 +163,11 @@ export const menuRouter = {
       });
     }),
 
-  deleteDish: protectedProcedure
+  deleteDish: publicProcedure
     .input(z.object({ id: z.number() }))
     .mutation(async ({ ctx, input }) => {
       return ctx.prisma.dish.delete({
         where: { id: input.id },
-      });
-    }),
-
-  // Get categories with subcategories for a restaurant
-  getCategoriesByRestaurant: protectedProcedure
-    .input(z.object({ restaurantId: z.string() }))
-    .query(async ({ ctx, input }) => {
-      return ctx.prisma.category.findMany({
-        where: { restaurantId: input.restaurantId },
-        include: {
-          children: true,
-          dishes: {
-            orderBy: { displayOrder: 'asc' },
-          },
-        },
-        orderBy: { displayOrder: 'asc' },
       });
     }),
 };
