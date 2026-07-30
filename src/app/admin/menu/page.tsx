@@ -154,7 +154,7 @@ export default function MenuManagement() {
                 <div className="p-4 border-b border-gray-200 flex justify-between items-center">
                   <div>
                     <h2 className="font-semibold text-gray-900">{selectedCategory.name}</h2>
-                    <p className="text-sm text-gray-500">{selectedCategory.dishes.length} dishes</p>
+                    <p className="text-sm text-gray-500">{selectedCategory.dishes?.length || 0} dishes</p>
                   </div>
                   <button
                     onClick={() => setShowDishModal(true)}
