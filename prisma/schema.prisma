@@ -12,19 +12,21 @@ datasource db {
 model Restaurant {
   id          String     @id @default(cuid())
   tenantId    String     @unique // Row-level isolation
-  name        String
-  slug        String     @unique
-  description String?
-  logoUrl     String?
-  theme       Theme?
-  categories  Category[]
-  moods       Mood[]
-  pairings    Pairing[]
-  users       User[]
-  orders      Order[]
-  analytics   Analytics[]
-  createdAt   DateTime   @default(now())
-  updatedAt   DateTime   @updatedAt
+  name         String
+  slug         String     @unique
+  description  String?
+  logoUrl      String?
+  theme        Theme?
+  categories   Category[]
+  moods        Mood[]
+  pairings     Pairing[]
+  users        User[]
+  orders       Order[]
+  menuViews    MenuView[]
+  dishViews    DishView[]
+  categoryViews CategoryView[]
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
 
   @@map("restaurants")
 }
@@ -163,18 +165,48 @@ enum OrderStatus {
   CANCELLED
 }
 
-model Analytics {
-  id           String     @id @default(cuid())
+model MenuView {
+  id           String      @id @default(cuid())
   restaurantId String
-  restaurant   Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
-  date         DateTime   @default(now())
-  menuViews    Int        @default(0)
-  dishViews    Json       // { dishId: viewCount }
-  popularItems Json       // [{ dishId, dishName, viewCount }]
-  totalOrders  Int        @default(0)
-  revenue      Decimal    @default(0) @db.Decimal(10, 2)
-  createdAt    DateTime   @default(now())
-  updatedAt    DateTime   @updatedAt
+  restaurant   Restaurant  @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  sessionId    String
+  viewDuration Int         // seconds spent on menu
+  deviceType   String?     // mobile, tablet, desktop
+  referrer     String?
+  viewedAt     DateTime    @default(now())
+  
+  @@index([restaurantId, viewedAt])
+  @@map("menu_views")
+}
 
-  @@map("analytics")
+model DishView {
+  id           String      @id @default(cuid())
+  restaurantId String
+  restaurant   Restaurant  @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  dishId       Int
+  dishName     String
+  categoryId   Int?
+  categoryName String?
+  sessionId    String
+  viewDuration Int         // seconds spent viewing dish
+  addedToCart  Boolean     @default(false)
+  viewedAt     DateTime    @default(now())
+  
+  @@index([restaurantId, dishId])
+  @@index([restaurantId, viewedAt])
+  @@map("dish_views")
+}
+
+model CategoryView {
+  id           String      @id @default(cuid())
+  restaurantId String
+  restaurant   Restaurant  @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  categoryId   Int
+  categoryName String
+  viewCount    Int         @default(1)
+  viewedAt     DateTime    @default(now())
+  
+  @@unique([restaurantId, categoryId, viewedAt])
+  @@index([restaurantId, viewedAt])
+  @@map("category_views")
 }
