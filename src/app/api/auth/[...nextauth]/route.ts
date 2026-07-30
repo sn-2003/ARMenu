@@ -1,6 +1,7 @@
 import NextAuth from 'next-auth';
 import CredentialsProvider from 'next-auth/providers/credentials';
 import { prisma } from '@/lib/prisma';
+import bcrypt from 'bcryptjs';
 
 const handler = NextAuth({
   providers: [
@@ -11,20 +12,24 @@ const handler = NextAuth({
         password: { label: 'Password', type: 'password' },
       },
       async authorize(credentials) {
-        if (!credentials?.email) return null;
+        if (!credentials?.email || !credentials?.password) return null;
         
         const user = await prisma.user.findUnique({
           where: { email: credentials.email },
           include: { restaurant: true },
         });
         
-        if (user) {
-          return {
-            id: user.id,
-            email: user.email,
-            name: user.name,
-            restaurantId: user.restaurantId,
-          };
+        if (user && user.password) {
+          const isPasswordValid = await bcrypt.compare(credentials.password, user.password);
+          
+          if (isPasswordValid) {
+            return {
+              id: user.id,
+              email: user.email,
+              name: user.name,
+              restaurantId: user.restaurantId,
+            };
+          }
         }
         return null;
       },
@@ -34,7 +39,7 @@ const handler = NextAuth({
     strategy: 'jwt',
   },
   pages: {
-    signIn: '/auth/signin',
+    signIn: '/admin/login',
   },
   callbacks: {
     async jwt({ token, user }) {

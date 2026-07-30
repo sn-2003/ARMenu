@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Guftagu Cafe - AR Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="shared-menu.js"></script>
+
+<style>
+:root {
+  --espresso: #3B2F2F;
+  --charcoal: #1F1F1F;
+  --beige: #E6D3B3;
+  --orange: #C46A2D;
+  --mustard: #D9A441;
+  --wine: #7A1E2C;
+  --paper-dark: #2a2424;
+  --paper-mid: #332b2b;
+  --ink: #f3e9d8;
+  --muted: #b79e84;
+  --line: rgba(230, 211, 179, 0.2);
+  --line-soft: rgba(230, 211, 179, 0.12);
+}
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  min-height: 100dvh;
+  background:
+    radial-gradient(circle at 14% 9%, rgba(196,106,45,0.2) 0, transparent 24%),
+    radial-gradient(circle at 84% 86%, rgba(122,30,44,0.18) 0, transparent 26%),
+    linear-gradient(180deg, #1f1b1b 0%, #1a1717 100%);
+  color: var(--ink);
+  font-family: 'Open Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.28;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(230,211,179,0.028) 0,
+      rgba(230,211,179,0.028) 1px,
+      transparent 1px,
+      transparent 18px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(230,211,179,0.02) 0,
+      rgba(230,211,179,0.02) 1px,
+      transparent 1px,
+      transparent 22px
+    );
+}
+
+.menu-page,
+.qr-page,
+.mv-overlay {
+  position: relative;
+  z-index: 1;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  border-bottom: 1px solid var(--line-soft);
+  backdrop-filter: blur(6px);
+  background: rgba(31,31,31,0.82);
+}
+
+.header-strip {
+  height: 5px;
+  background: linear-gradient(90deg, var(--wine), var(--orange), var(--mustard), var(--wine));
+  background-size: 210% 100%;
+  animation: stripShift 8s linear infinite;
+}
+
+@keyframes stripShift {
+  to { background-position: 210% 0; }
+}
+
+.header-inner {
+  text-align: center;
+  padding: 18px 18px 14px;
+}
+
+.brand-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 34px;
+  color: var(--beige);
+  letter-spacing: 0.03em;
+}
+
+.brand-sub {
+  margin-top: 4px;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(230,211,179,0.6);
+}
+
+.quote-bar {
+  margin-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(196,106,45,0.35);
+  background: rgba(122,30,44,0.14);
+  color: #e6c69a;
+  padding: 6px 13px;
+  font-size: 10px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.intro {
+  margin: 14px 14px 0;
+  border-radius: 16px;
+  border: 1px solid rgba(230,211,179,0.15);
+  background: linear-gradient(140deg, rgba(58,47,47,0.82), rgba(42,36,36,0.92));
+  padding: 16px;
+}
+
+.intro h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  line-height: 1.26;
+  color: #f3e3c8;
+}
+
+.intro p {
+  margin-top: 7px;
+  font-size: 12px;
+  line-height: 1.8;
+  color: rgba(230,211,179,0.7);
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  padding: 12px 14px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tabs::-webkit-scrollbar { display: none; }
+
+.tab {
+  flex-shrink: 0;
+  border-radius: 999px;
+  border: 1px solid rgba(230,211,179,0.24);
+  background: rgba(59,47,47,0.48);
+  color: rgba(230,211,179,0.76);
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+}
+
+.tab.active {
+  background: linear-gradient(135deg, var(--wine), #9a3040);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(122,30,44,0.4);
+}
+
+.section-label {
+  padding: 24px 16px 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  color: #e7d1b0;
+}
+
+.section-label-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(230,211,179,0.3), transparent);
+}
+
+.menu-list {
+  padding: 0 14px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.item-card {
+  display: none;
+  border-radius: 14px;
+  border: 1px solid var(--line-soft);
+  background:
+    linear-gradient(140deg, rgba(51,43,43,0.9), rgba(42,36,36,0.95));
+  box-shadow: 0 12px 24px rgba(0,0,0,0.26);
+  overflow: hidden;
+  animation: rise 0.42s ease both;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.item-card.visible { display: block; }
+
+.item-card-top {
+  display: flex;
+  gap: 12px;
+  padding: 14px 14px 0;
+}
+
+.item-thumb-box {
+  width: 82px;
+  height: 82px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1.5px solid rgba(217,164,65,0.38);
+  background: #2c2525;
+  display: grid;
+  place-items: center;
+  font-size: 32px;
+  flex-shrink: 0;
+}
+
+.item-thumb-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.item-info { flex: 1; min-width: 0; }
+
+.item-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 21px;
+  color: #f3dfc2;
+  line-height: 1.22;
+}
+
+.item-desc {
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.75;
+  color: rgba(230,211,179,0.74);
+}
+
+.item-footer {
+  margin-top: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.item-price {
+  font-family: 'Playfair Display', serif;
+  font-size: 19px;
+  color: #e5bf83;
+}
+
+.item-size-tag {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 10px;
+  padding: 4px 8px;
+  border: 1px solid;
+}
+
+.size-regular {
+  color: #d9a441;
+  border-color: rgba(217,164,65,0.34);
+  background: rgba(217,164,65,0.12);
+}
+
+.size-large {
+  color: #df8f6f;
+  border-color: rgba(201,123,99,0.34);
+  background: rgba(201,123,99,0.12);
+}
+
+.ar-btn {
+  margin-top: 12px;
+  width: 100%;
+  border: none;
+  border-radius: 0 0 14px 14px;
+  cursor: pointer;
+  padding: 11px 14px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--wine), #9a3040);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.ar-btn.disabled {
+  background: #6f6762;
+  cursor: not-allowed;
+}
+
+.ar-btn.loading {
+  opacity: 0.82;
+  pointer-events: none;
+}
+
+.ar-btn.loading::after {
+  content: '';
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.4);
+  border-top-color: #fff;
+  animation: spin 0.62s linear infinite;
+}
+
+.loading-state {
+  text-align: center;
+  padding: 66px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.loader {
+  width: 34px;
+  height: 34px;
+  border: 3px solid rgba(230,211,179,0.15);
+  border-top-color: var(--orange);
+  border-bottom-color: var(--mustard);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  color: rgba(230,211,179,0.66);
+}
+
+.error-card {
+  margin: 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(196,106,45,0.34);
+  background: rgba(59,47,47,0.7);
+  color: #e4c8a2;
+  font-size: 13px;
+  line-height: 1.7;
+  padding: 14px 16px;
+}
+
+.menu-end { height: 34px; }
+
+.mv-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(18,17,17,0.78);
+  backdrop-filter: blur(4px);
+}
+
+.mv-overlay.open { display: flex; }
+
+.mv-sheet {
+  width: 100%;
+  max-height: 92dvh;
+  overflow-y: auto;
+  border-radius: 24px 24px 0 0;
+  background: #2b2525;
+  display: flex;
+  flex-direction: column;
+  animation: sheetUp 0.36s cubic-bezier(.22,1,.36,1) both;
+}
+
+@keyframes sheetUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.mv-strip {
+  height: 4px;
+  background: linear-gradient(90deg, var(--wine), var(--orange), var(--mustard));
+}
+
+.mv-handle {
+  width: 42px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(230,211,179,0.24);
+  margin: 10px auto 0;
+}
+
+.mv-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 12px 18px 0;
+}
+
+.mv-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  color: #f2dcc0;
+  line-height: 1.25;
+}
+
+.mv-price {
+  margin-top: 3px;
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  color: #e5bf83;
+}
+
+.mv-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(230,211,179,0.18);
+  background: rgba(255,255,255,0.08);
+  color: #f1dfc6;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+model-viewer {
+  width: 100%;
+  height: 320px;
+  background: linear-gradient(145deg, #2f2828, #3a3232);
+  --poster-color: #2f2828;
+}
+
+.mv-hint {
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(230,211,179,0.55);
+  padding-top: 7px;
+}
+
+.mv-actions {
+  display: flex;
+  gap: 10px;
+  padding: 12px 14px 0;
+}
+
+.mv-ar-btn,
+.mv-add-btn {
+  border-radius: 12px;
+  padding: 13px 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.mv-ar-btn {
+  flex: 1;
+  border: none;
+  color: #fff;
+  background: linear-gradient(135deg, var(--wine), #9a3040);
+}
+
+.mv-ar-btn.ar-unavailable { background: #6f6762; }
+
+.mv-add-btn {
+  border: 1px solid rgba(230,211,179,0.2);
+  color: #f0dfc7;
+  background: rgba(255,255,255,0.08);
+}
+
+.combo-section {
+  padding: 14px 14px 20px;
+}
+
+.combo-title {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(230,211,179,0.58);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.combo-title::before {
+  content: '';
+  width: 16px;
+  height: 1px;
+  background: rgba(230,211,179,0.32);
+}
+
+.combo-chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.combo-chips::-webkit-scrollbar { display: none; }
+
+.combo-chip {
+  min-width: 136px;
+  border-radius: 13px;
+  border: 1px solid rgba(230,211,179,0.12);
+  background: rgba(59,47,47,0.76);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.combo-chip-emoji {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(217,164,65,0.14);
+  font-size: 15px;
+}
+
+.combo-chip-info { min-width: 0; }
+
+.combo-chip-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 11px;
+  color: #f0dcc2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.combo-chip-price {
+  font-size: 11px;
+  color: #ddb67f;
+}
+
+.combo-chip-add {
+  margin-left: auto;
+  color: #d9a441;
+  font-size: 16px;
+}
+
+.mv-error-msg {
+  display: none;
+  text-align: center;
+  padding: 34px 20px;
+  color: rgba(230,211,179,0.62);
+  font-size: 13px;
+}
+
+.mv-error-msg.visible { display: block; }
+
+.menu-page { display: block; }
+.qr-page { display: none; }
+
+@media (min-width: 700px) {
+  .menu-page { display: none; }
+  .qr-page {
+    display: flex;
+    min-height: 100dvh;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 56px 30px;
+  }
+}
+
+.qr-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 44px;
+  color: #e7d1b0;
+}
+
+.qr-sub {
+  margin-top: 4px;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(230,211,179,0.6);
+}
+
+.qr-box {
+  margin-top: 28px;
+  border-radius: 24px;
+  border: 1px solid rgba(230,211,179,0.18);
+  background: rgba(59,47,47,0.78);
+  box-shadow: 0 14px 26px rgba(0,0,0,0.28);
+  padding: 25px;
+}
+
+#qrcode canvas,
+#qrcode img {
+  border-radius: 8px;
+}
+
+.qr-help {
+  margin-top: 18px;
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  color: #f0dcc2;
+}
+
+.qr-note {
+  margin-top: 6px;
+  max-width: 360px;
+  font-size: 13px;
+  line-height: 1.75;
+  color: rgba(230,211,179,0.6);
+}
+
+.qr-pill {
+  margin-top: 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(196,106,45,0.35);
+  background: rgba(122,30,44,0.18);
+  color: #e9c392;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  font-weight: 600;
+  padding: 10px 18px;
+}
+</style>
+</head>
+<body>
+<div class="menu-page">
+  <header class="header">
+    <div class="header-strip"></div>
+    <div class="header-inner">
+      <h1 class="brand-title">Guftagu Cafe</h1>
+      <p class="brand-sub" id="restaurantTagline">Brewed slow, meant for long conversations</p>
+      <div class="quote-bar">Stay a little longer</div>
+    </div>
+  </header>
+
+  <section class="intro">
+    <h2>"A warm corner for stories, music, and midnight cravings."</h2>
+    <p>Curated plates and brews designed for conversations that begin at dusk and linger deep into the night.</p>
+  </section>
+
+  <div class="tabs" id="tabsContainer"></div>
+  <div id="menuContainer"></div>
+
+  <div id="loadingState" class="loading-state">
+    <div class="loader"></div>
+    <p class="loading-text">Preparing your Guftagu menu...</p>
+  </div>
+
+  <div class="menu-end"></div>
+</div>
+
+<div class="qr-page">
+  <h1 class="qr-brand">Guftagu Cafe</h1>
+  <p class="qr-sub">AR Menu</p>
+  <div class="qr-box"><div id="qrcode"></div></div>
+  <p class="qr-help">Scan to open on your phone</p>
+  <p class="qr-note">Open the menu in AR and explore each dish in 3D. No app needed.</p>
+  <div class="qr-pill">No app needed - iOS Safari and Android Chrome</div>
+</div>
+
+<div class="mv-overlay" id="mvOverlay">
+  <div class="mv-sheet" id="mvSheet">
+    <div class="mv-strip"></div>
+    <div class="mv-handle"></div>
+
+    <div class="mv-header">
+      <div>
+        <div class="mv-title" id="mvTitle">-</div>
+        <div class="mv-price" id="mvPrice">-</div>
+      </div>
+      <button class="mv-close" onclick="closeModel()" aria-label="Close">X</button>
+    </div>
+
+    <model-viewer
+      id="mvViewer"
+      src=""
+      alt="3D dish model"
+      ar
+      ar-modes="webxr scene-viewer quick-look"
+      ar-scale="fixed"
+      xr-environment
+      camera-controls
+      touch-action="pan-y"
+      auto-rotate
+      auto-rotate-delay="600"
+      rotation-per-second="20deg"
+      shadow-intensity="1"
+      shadow-softness="0.85"
+      exposure="1.08"
+      environment-image="neutral"
+      tone-mapping="commerce"
+      interpolation-decay="200"
+      loading="lazy"
+      reveal="auto"
+    ></model-viewer>
+
+    <div class="mv-error-msg" id="mvErrorMsg">This model could not be loaded right now. Please try again.</div>
+
+    <div class="mv-hint">drag to rotate - pinch to zoom</div>
+
+    <div class="mv-actions">
+      <button class="mv-ar-btn" id="mvArBtn" onclick="launchAR()">Place on table - AR</button>
+      <button class="mv-add-btn" id="mvAddBtn">Add</button>
+    </div>
+
+    <div class="combo-section" id="comboSection" style="display:none">
+      <div class="combo-title">Pairs well with</div>
+      <div class="combo-chips" id="comboChips"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const API_URL = window.location.origin;
+const RESTAURANT_SLUG = 'guftagu-cafe';
+const FALLBACK_RESTAURANT_ID = 1;
+
+const COMBO_MAP = {
+  'midnight masala fries': ['Conversation Cold Coffee', 'Caramel Bun Maska'],
+  'smoky paneer toast': ['Burgundy Berry Cooler', 'Velvet Mocha'],
+  'guftagu tandoori pizza': ['Conversation Cold Coffee', 'Honey Chilli Momo Bowl'],
+  'honey chilli momo bowl': ['Burgundy Berry Cooler', 'Smoky Paneer Toast'],
+  'kadhai penne': ['Velvet Mocha', 'Caramel Bun Maska'],
+  'caramel bun maska': ['Conversation Cold Coffee', 'Velvet Mocha'],
+  'dark choco lava cup': ['Burgundy Berry Cooler', 'Velvet Mocha'],
+  'conversation cold coffee': ['Midnight Masala Fries', 'Dark Choco Lava Cup'],
+  'burgundy berry cooler': ['Honey Chilli Momo Bowl', 'Caramel Bun Maska'],
+  'velvet mocha': ['Kadhai Penne', 'Dark Choco Lava Cup']
+};
+
+let menuData = [];
+let flatDishes = [];
+let currentDishId = null;
+
+window.addEventListener('load', () => {
+  generateQRCode();
+  fetchMenu();
+});
+
+window.addEventListener('resize', generateQRCode);
+
+async function fetchMenu() {
+  try {
+    const restaurantId = await resolveRestaurantId();
+    const response = await fetch(`${API_URL}/api/menu/${restaurantId}`);
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+    const data = await response.json();
+
+    if (Array.isArray(data)) {
+      menuData = data;
+    } else {
+      menuData = Array.isArray(data.menu) ? data.menu : [];
+      if (data.restaurant && data.restaurant.name) {
+        document.title = `${data.restaurant.name} - AR Menu`;
+      }
+      if (data.restaurant && data.restaurant.description) {
+        const tagline = document.getElementById('restaurantTagline');
+        if (tagline) tagline.textContent = data.restaurant.description;
+      }
+    }
+
+    flatDishes = menuData.flatMap(category =>
+      (category.dishes || []).map(dish => ({ ...dish, categoryId: category.id }))
+    );
+
+    document.getElementById('loadingState').style.display = 'none';
+    buildTabs();
+    buildMenu();
+  } catch (error) {
+    console.error('Menu fetch failed:', error);
+    document.getElementById('loadingState').innerHTML =
+      '<div class="error-card">Could not load the menu right now. Please refresh or check your connection.</div>';
+    generateQRCode();
+  }
+}
+
+function buildTabs() {
+  const bar = document.getElementById('tabsContainer');
+  bar.innerHTML = '<button class="tab active" onclick="filterMenu(\'all\', this)">All</button>';
+
+  menuData.forEach(category => {
+    const btn = document.createElement('button');
+    btn.className = 'tab';
+    btn.textContent = `${category.emoji || ''} ${category.name}`.trim();
+    btn.onclick = function () { filterMenu(category.id, this); };
+    bar.appendChild(btn);
+  });
+}
+
+function buildMenu() {
+  const container = document.getElementById('menuContainer');
+  container.innerHTML = '';
+
+  menuData.forEach((category, catIdx) => {
+    const label = document.createElement('div');
+    label.className = 'section-label';
+    label.id = `label-${category.id}`;
+    label.innerHTML = `${category.emoji || ''} ${category.name}<div class="section-label-line"></div>`;
+    container.appendChild(label);
+
+    const list = document.createElement('div');
+    list.className = 'menu-list';
+
+    (category.dishes || []).forEach((dish, dishIdx) => {
+      const card = createDishCard(dish, category.id, catIdx * 100 + dishIdx);
+      list.appendChild(card);
+      card.addEventListener('touchstart', () => preloadModel(dish), { passive: true });
+      card.addEventListener('mouseenter', () => preloadModel(dish));
+    });
+
+    container.appendChild(list);
+  });
+}
+
+function createDishCard(dish, categoryId, idx) {
+  const card = document.createElement('div');
+  card.className = 'item-card visible';
+  card.dataset.category = categoryId;
+  card.dataset.dishId = dish.id;
+  card.style.animationDelay = `${idx * 0.035}s`;
+
+  const sizeTag = dish.size_variant
+    ? `<span class="item-size-tag ${dish.size_variant.toLowerCase() === 'regular' ? 'size-regular' : 'size-large'}">${dish.size_variant}</span>`
+    : '';
+
+  const thumb = dish.image_url
+    ? `<img src="${dish.image_url}" alt="${dish.name}" loading="lazy" onerror="this.replaceWith(document.createTextNode('${dish.emoji || '[]'}'))">`
+    : (dish.emoji || '[]');
+
+  const hasModel = !!dish.model_url;
+
+  card.innerHTML = `
+    <div class="item-card-top">
+      <div class="item-thumb-box">${thumb}</div>
+      <div class="item-info">
+        <div class="item-name">${dish.name}</div>
+        <div class="item-desc">${dish.description || 'A Guftagu favorite.'}</div>
+        <div class="item-footer">
+          <div class="item-price">INR ${dish.price}</div>
+          ${sizeTag}
+        </div>
+      </div>
+    </div>
+    <button class="ar-btn ${hasModel ? '' : 'disabled'}" onclick="${hasModel ? `openModel(${JSON.stringify(dish.id)}, this)` : 'void(0)'}">
+      <span>*</span> ${hasModel ? 'View in 3D and AR' : '3D Coming Soon'}
+    </button>
+  `;
+
+  return card;
+}
+
+function filterMenu(categoryId, btn) {
+  document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+  btn.classList.add('active');
+
+  document.querySelectorAll('.item-card').forEach(card => {
+    const visible = categoryId === 'all' || card.dataset.category == categoryId;
+    card.classList.toggle('visible', visible);
+  });
+
+  menuData.forEach(category => {
+    const label = document.getElementById(`label-${category.id}`);
+    if (label) label.style.display = (categoryId === 'all' || categoryId == category.id) ? '' : 'none';
+  });
+}
+
+function preloadModel(dish) {
+  if (!dish.model_url) return;
+  const viewer = document.getElementById('mvViewer');
+  const overlay = document.getElementById('mvOverlay');
+  if (overlay.classList.contains('open')) return;
+
+  const url = resolveUrl(dish.model_url);
+  if (viewer.getAttribute('src') !== url) {
+    viewer.setAttribute('src', url);
+    if (dish.usdz_url) viewer.setAttribute('ios-src', resolveUrl(dish.usdz_url));
+  }
+}
+
+function openModel(dishId, triggerBtn) {
+  const dish = flatDishes.find(item => item.id == dishId);
+  if (!dish || !dish.model_url) return;
+
+  currentDishId = dishId;
+  if (triggerBtn) triggerBtn.classList.add('loading');
+
+  const viewer = document.getElementById('mvViewer');
+  const arBtn = document.getElementById('mvArBtn');
+  const errorMsg = document.getElementById('mvErrorMsg');
+
+  errorMsg.classList.remove('visible');
+  viewer.style.display = '';
+  arBtn.classList.remove('ar-unavailable');
+  arBtn.textContent = 'Place on table - AR';
+
+  document.getElementById('mvTitle').textContent = dish.name + (dish.size_variant ? ` - ${dish.size_variant}` : '');
+  document.getElementById('mvPrice').textContent = `INR ${dish.price}`;
+
+  const glbUrl = resolveUrl(dish.model_url);
+  const usdzUrl = dish.usdz_url ? resolveUrl(dish.usdz_url) : null;
+
+  if (usdzUrl) viewer.setAttribute('ios-src', usdzUrl);
+  else viewer.removeAttribute('ios-src');
+
+  if (viewer.getAttribute('src') !== glbUrl) {
+    viewer.setAttribute('src', glbUrl);
+  }
+
+  viewer.addEventListener('progress', () => {
+    if (triggerBtn) triggerBtn.classList.remove('loading');
+  }, { once: true });
+
+  setTimeout(() => {
+    if (triggerBtn) triggerBtn.classList.remove('loading');
+  }, 550);
+
+  viewer.addEventListener('load', () => {
+    if (!viewer.canActivateAR) {
+      arBtn.classList.add('ar-unavailable');
+      arBtn.textContent = 'AR not available on this device';
+    }
+  }, { once: true });
+
+  viewer.addEventListener('error', () => {
+    viewer.style.display = 'none';
+    errorMsg.classList.add('visible');
+    if (triggerBtn) triggerBtn.classList.remove('loading');
+  }, { once: true });
+
+  document.getElementById('mvOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+
+  renderCombos(dish);
+}
+
+function closeModel() {
+  document.getElementById('mvOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+  currentDishId = null;
+  setTimeout(() => {
+    document.getElementById('mvViewer').setAttribute('src', '');
+  }, 360);
+}
+
+document.getElementById('mvOverlay').addEventListener('click', function (e) {
+  if (e.target === this) closeModel();
+});
+
+function launchAR() {
+  const viewer = document.getElementById('mvViewer');
+  if (viewer.canActivateAR) {
+    viewer.activateAR();
+    return;
+  }
+
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const isAndroid = /android/i.test(navigator.userAgent);
+
+  if (isIOS) {
+    alert('Open this page in Safari to use AR Quick Look.');
+  } else if (isAndroid) {
+    alert('Open this page in Chrome on Android to use ARCore.');
+  } else {
+    alert('AR works on supported mobile devices. Scan the QR code to continue on your phone.');
+  }
+}
+
+function renderCombos(dish) {
+  const section = document.getElementById('comboSection');
+  const chips = document.getElementById('comboChips');
+
+  const comboNames = COMBO_MAP[(dish.name || '').toLowerCase()] || [];
+  const comboItems = comboNames
+    .map(name => flatDishes.find(item => (item.name || '').toLowerCase() === name.toLowerCase()))
+    .filter(Boolean);
+
+  if (comboItems.length === 0) {
+    section.style.display = 'none';
+    return;
+  }
+
+  chips.innerHTML = comboItems.map(item => `
+    <div class="combo-chip" onclick="switchToCombo(${item.id})">
+      <span class="combo-chip-emoji">${item.emoji || '*'}</span>
+      <div class="combo-chip-info">
+        <div class="combo-chip-name">${item.name}</div>
+        <div class="combo-chip-price">INR ${item.price}</div>
+      </div>
+      <span class="combo-chip-add">+</span>
+    </div>
+  `).join('');
+
+  section.style.display = 'block';
+}
+
+function switchToCombo(dishId) {
+  const dish = flatDishes.find(item => item.id == dishId);
+  if (!dish || !dish.model_url) return;
+
+  currentDishId = dishId;
+
+  document.getElementById('mvTitle').textContent = dish.name + (dish.size_variant ? ` - ${dish.size_variant}` : '');
+  document.getElementById('mvPrice').textContent = `INR ${dish.price}`;
+
+  const viewer = document.getElementById('mvViewer');
+  if (dish.usdz_url) viewer.setAttribute('ios-src', resolveUrl(dish.usdz_url));
+  else viewer.removeAttribute('ios-src');
+  viewer.setAttribute('src', resolveUrl(dish.model_url));
+
+  renderCombos(dish);
+  document.getElementById('mvSheet').scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+let touchStartY = 0;
+const mvSheet = document.getElementById('mvSheet');
+
+mvSheet.addEventListener('touchstart', e => {
+  touchStartY = e.touches[0].clientY;
+}, { passive: true });
+
+mvSheet.addEventListener('touchend', e => {
+  if (e.changedTouches[0].clientY - touchStartY > 90) closeModel();
+}, { passive: true });
+
+function generateQRCode() {
+  const target = document.getElementById('qrcode');
+  if (!target || window.innerWidth < 700) return;
+
+  target.innerHTML = '';
+  if (typeof QRCode !== 'function') return;
+
+  new QRCode(target, {
+    text: window.location.href,
+    width: 220,
+    height: 220,
+    colorDark: '#e6d3b3',
+    colorLight: '#2a2424',
+    correctLevel: QRCode.CorrectLevel.H
+  });
+}
+
+function resolveUrl(path) {
+  if (!path) return '';
+  return path.startsWith('http') ? path : `${API_URL}${path}`;
+}
+
+async function resolveRestaurantId() {
+  try {
+    const response = await fetch(`${API_URL}/api/restaurants`);
+    if (!response.ok) return FALLBACK_RESTAURANT_ID;
+
+    const restaurants = await response.json();
+    if (!Array.isArray(restaurants)) return FALLBACK_RESTAURANT_ID;
+
+    const guftagu = restaurants.find(r => r.slug === RESTAURANT_SLUG);
+    return guftagu && guftagu.id ? guftagu.id : FALLBACK_RESTAURANT_ID;
+  } catch (error) {
+    console.warn('Failed to resolve restaurant by slug:', error);
+    return FALLBACK_RESTAURANT_ID;
+  }
+}
+</script>
+</body>
+</html>

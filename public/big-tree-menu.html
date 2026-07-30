@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Big Tree Cafe - AR Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="shared-menu.js"></script>
+
+<style>
+:root {
+  --ivory: #F8F5F0;
+  --sand: #E8DFC9;
+  --olive: #6B8E23;
+  --earth: #5A4634;
+  --gold: #FFD580;
+  --terracotta: #C97B63;
+  --ink: #2F2A25;
+  --muted: #75675b;
+  --line: rgba(90, 70, 52, 0.16);
+  --line-soft: rgba(90, 70, 52, 0.09);
+  --card-bg: rgba(255, 252, 246, 0.88);
+  --glow: 0 0 0 rgba(255, 213, 128, 0);
+}
+
+* , *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  min-height: 100dvh;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(107,142,35,0.16) 0, transparent 24%),
+    radial-gradient(circle at 86% 88%, rgba(201,123,99,0.11) 0, transparent 26%),
+    var(--ivory);
+  color: var(--ink);
+  font-family: 'Manrope', sans-serif;
+  overflow-x: hidden;
+  transition: background 0.9s ease, color 0.9s ease;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.22;
+  background-image:
+    radial-gradient(circle at 6% 20%, rgba(90,70,52,0.16) 0 2px, transparent 2px),
+    radial-gradient(circle at 35% 70%, rgba(90,70,52,0.12) 0 2px, transparent 2px),
+    radial-gradient(circle at 78% 30%, rgba(90,70,52,0.14) 0 2px, transparent 2px),
+    radial-gradient(circle at 92% 80%, rgba(90,70,52,0.16) 0 2px, transparent 2px);
+}
+
+.menu-page,
+.qr-page,
+.mv-overlay {
+  position: relative;
+  z-index: 1;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  border-bottom: 1px solid var(--line-soft);
+  backdrop-filter: blur(8px);
+  background: color-mix(in oklab, var(--ivory) 84%, transparent);
+}
+
+.header-top {
+  height: 5px;
+  background: linear-gradient(90deg, var(--olive), var(--gold), var(--terracotta), var(--olive));
+  background-size: 210% 100%;
+  animation: stripShift 7s linear infinite;
+}
+
+@keyframes stripShift {
+  to { background-position: 210% 0; }
+}
+
+.header-inner {
+  padding: 18px 18px 14px;
+  text-align: center;
+}
+
+.brand-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 33px;
+  font-weight: 600;
+  color: var(--earth);
+  letter-spacing: 0.03em;
+}
+
+.brand-sub {
+  margin-top: 5px;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.brand-badge {
+  margin-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 999px;
+  padding: 6px 13px;
+  border: 1px solid var(--line);
+  background: color-mix(in oklab, var(--card-bg) 86%, transparent);
+  color: var(--earth);
+  font-size: 10px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.hero {
+  margin: 14px 14px 0;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background:
+    linear-gradient(135deg, color-mix(in oklab, var(--sand) 78%, white), color-mix(in oklab, var(--sand) 88%, var(--terracotta) 12%));
+  padding: 18px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: auto -40px -70px auto;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,213,128,0.42), transparent 70%);
+  pointer-events: none;
+}
+
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  line-height: 1.28;
+  color: var(--ink);
+}
+
+.hero-sub {
+  margin-top: 7px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.experience-grid {
+  margin: 14px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.experience-card {
+  border-radius: 16px;
+  border: 1px solid var(--line-soft);
+  background: var(--card-bg);
+  box-shadow: 0 10px 24px rgba(47,42,37,0.08);
+  padding: 13px;
+  position: relative;
+  overflow: hidden;
+}
+
+.experience-card::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0.6;
+}
+
+.experience-card h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  color: var(--earth);
+}
+
+.experience-card p {
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  padding: 12px 14px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tabs::-webkit-scrollbar { display: none; }
+
+.tab {
+  flex-shrink: 0;
+  border-radius: 999px;
+  border: 1.3px solid var(--line);
+  background: color-mix(in oklab, var(--card-bg) 92%, transparent);
+  color: var(--muted);
+  padding: 8px 15px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.tab.active {
+  background: linear-gradient(135deg, color-mix(in oklab, var(--olive) 80%, #6a7f3f), color-mix(in oklab, var(--olive) 60%, #95b45f));
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 8px 18px rgba(107,142,35,0.35);
+}
+
+.section-label {
+  padding: 24px 16px 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  color: var(--earth);
+}
+
+.section-label-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--line), transparent);
+}
+
+.menu-list {
+  padding: 0 14px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.item-card {
+  display: none;
+  border-radius: 18px;
+  border: 1px solid var(--line-soft);
+  background: var(--card-bg);
+  box-shadow: 0 12px 26px rgba(47,42,37,0.1);
+  overflow: hidden;
+  animation: fadeLift 0.42s ease both;
+}
+
+.item-card:nth-child(odd) {
+  transform: translateX(-2px);
+}
+
+.item-card:nth-child(even) {
+  transform: translateX(2px);
+}
+
+@keyframes fadeLift {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.item-card.visible { display: block; }
+
+.item-card-top {
+  display: flex;
+  gap: 12px;
+  padding: 14px 14px 0;
+}
+
+.item-thumb-box {
+  width: 86px;
+  height: 86px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1.5px solid color-mix(in oklab, var(--gold) 60%, var(--line));
+  background: color-mix(in oklab, var(--sand) 72%, white);
+  display: grid;
+  place-items: center;
+  font-size: 34px;
+  flex-shrink: 0;
+}
+
+.item-thumb-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.item-info { flex: 1; min-width: 0; }
+
+.item-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  color: var(--ink);
+  line-height: 1.24;
+}
+
+.item-desc {
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+.item-footer {
+  margin-top: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.item-price {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  color: var(--earth);
+}
+
+.item-size-tag {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  border-radius: 10px;
+  padding: 4px 8px;
+  border: 1px solid;
+}
+
+.size-regular {
+  color: color-mix(in oklab, var(--olive) 90%, #2b3f19);
+  background: rgba(107,142,35,0.14);
+  border-color: rgba(107,142,35,0.3);
+}
+
+.size-large {
+  color: color-mix(in oklab, var(--terracotta) 82%, #6d3d2f);
+  background: rgba(201,123,99,0.14);
+  border-color: rgba(201,123,99,0.34);
+}
+
+.ar-btn {
+  margin-top: 12px;
+  width: 100%;
+  border: none;
+  border-radius: 0 0 16px 16px;
+  cursor: pointer;
+  padding: 11px 14px;
+  color: #fff;
+  background: linear-gradient(135deg, color-mix(in oklab, var(--olive) 78%, #3e5520), color-mix(in oklab, var(--terracotta) 56%, #9f604d));
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.ar-btn.disabled {
+  background: #8e837a;
+  cursor: not-allowed;
+}
+
+.ar-btn.loading {
+  opacity: 0.82;
+  pointer-events: none;
+}
+
+.ar-btn.loading::after {
+  content: '';
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.4);
+  border-top-color: #fff;
+  animation: spin 0.62s linear infinite;
+}
+
+.loading-state {
+  text-align: center;
+  padding: 68px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.loader {
+  width: 34px;
+  height: 34px;
+  border: 3px solid var(--line-soft);
+  border-top-color: var(--olive);
+  border-bottom-color: var(--terracotta);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+.loading-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  color: var(--muted);
+}
+
+.error-card {
+  margin: 18px;
+  border-radius: 14px;
+  border: 1px solid color-mix(in oklab, var(--terracotta) 50%, var(--line));
+  background: color-mix(in oklab, var(--sand) 76%, white);
+  color: var(--earth);
+  font-size: 13px;
+  line-height: 1.7;
+  padding: 14px 16px;
+}
+
+.menu-end { height: 34px; }
+
+.mv-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(30, 24, 21, 0.76);
+  backdrop-filter: blur(4px);
+}
+
+.mv-overlay.open { display: flex; }
+
+.mv-sheet {
+  width: 100%;
+  max-height: 92dvh;
+  overflow-y: auto;
+  border-radius: 28px 28px 0 0;
+  background: color-mix(in oklab, var(--sand) 72%, var(--ivory));
+  display: flex;
+  flex-direction: column;
+  animation: sheetUp 0.36s cubic-bezier(.22,1,.36,1) both;
+}
+
+@keyframes sheetUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.mv-strip {
+  height: 4px;
+  background: linear-gradient(90deg, var(--olive), var(--gold), var(--terracotta), var(--olive));
+}
+
+.mv-handle {
+  width: 42px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--line);
+  margin: 10px auto 0;
+}
+
+.mv-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 12px 18px 0;
+}
+
+.mv-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.mv-price {
+  margin-top: 3px;
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  color: var(--earth);
+}
+
+.mv-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--line-soft);
+  background: color-mix(in oklab, var(--card-bg) 90%, transparent);
+  color: var(--ink);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+model-viewer {
+  width: 100%;
+  height: 320px;
+  background: linear-gradient(145deg, color-mix(in oklab, var(--sand) 70%, white), color-mix(in oklab, var(--sand) 88%, var(--olive) 12%));
+  --poster-color: color-mix(in oklab, var(--sand) 80%, white);
+}
+
+.mv-hint {
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding-top: 7px;
+}
+
+.mv-actions {
+  display: flex;
+  gap: 10px;
+  padding: 12px 14px 0;
+}
+
+.mv-ar-btn,
+.mv-add-btn {
+  border-radius: 12px;
+  padding: 13px 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.mv-ar-btn {
+  flex: 1;
+  border: none;
+  color: #fff;
+  background: linear-gradient(135deg, color-mix(in oklab, var(--olive) 80%, #4b6429), color-mix(in oklab, var(--terracotta) 58%, #a86853));
+  box-shadow: var(--glow);
+}
+
+.mv-ar-btn.ar-unavailable { background: #8c8278; }
+
+.mv-add-btn {
+  border: 1px solid var(--line);
+  color: var(--earth);
+  background: color-mix(in oklab, var(--card-bg) 86%, transparent);
+}
+
+.combo-section {
+  padding: 14px 14px 20px;
+}
+
+.combo-title {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.combo-title::before {
+  content: '';
+  width: 16px;
+  height: 1px;
+  background: var(--line);
+}
+
+.combo-chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.combo-chips::-webkit-scrollbar { display: none; }
+
+.combo-chip {
+  min-width: 136px;
+  border-radius: 13px;
+  border: 1px solid var(--line-soft);
+  background: color-mix(in oklab, var(--card-bg) 94%, transparent);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.combo-chip-emoji {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: color-mix(in oklab, var(--sand) 75%, white);
+  font-size: 15px;
+}
+
+.combo-chip-info { min-width: 0; }
+
+.combo-chip-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 11px;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.combo-chip-price {
+  font-size: 11px;
+  color: var(--earth);
+}
+
+.combo-chip-add {
+  margin-left: auto;
+  color: color-mix(in oklab, var(--olive) 76%, #3c5420);
+  font-size: 16px;
+}
+
+.mv-error-msg {
+  display: none;
+  text-align: center;
+  padding: 34px 20px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.mv-error-msg.visible { display: block; }
+
+.menu-page { display: block; }
+.qr-page { display: none; }
+
+@media (min-width: 700px) {
+  .menu-page { display: none; }
+  .qr-page {
+    display: flex;
+    min-height: 100dvh;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 56px 30px;
+  }
+}
+
+.qr-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 42px;
+  color: var(--earth);
+}
+
+.qr-sub {
+  margin-top: 4px;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.qr-box {
+  margin-top: 28px;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  background: color-mix(in oklab, var(--card-bg) 92%, transparent);
+  box-shadow: 0 14px 26px rgba(47,42,37,0.12), var(--glow);
+  padding: 25px;
+}
+
+#qrcode canvas,
+#qrcode img {
+  border-radius: 8px;
+}
+
+.qr-help {
+  margin-top: 18px;
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  color: var(--ink);
+}
+
+.qr-note {
+  margin-top: 6px;
+  max-width: 360px;
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+.qr-pill {
+  margin-top: 20px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: color-mix(in oklab, var(--card-bg) 84%, transparent);
+  color: var(--earth);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  font-weight: 600;
+  padding: 10px 18px;
+}
+</style>
+</head>
+<body>
+<div class="menu-page">
+  <header class="header">
+    <div class="header-top"></div>
+    <div class="header-inner">
+      <h1 class="brand-title">Big Tree Cafe</h1>
+      <p class="brand-sub" id="restaurantTagline">Where garden brunch becomes fairy-lit evenings</p>
+      <div class="brand-badge">Nature, romance, and outdoor luxury</div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h2 class="hero-title">A dreamy open-air escape wrapped around one iconic tree.</h2>
+    <p class="hero-sub">From sunlit brunches to golden evening dates, explore every signature dish in 3D before it reaches your table.</p>
+  </section>
+
+  <section class="experience-grid" aria-label="Experience highlights">
+    <article class="experience-card">
+      <h4>Live Evenings</h4>
+      <p>Acoustic sets, warm lights, and soft garden air from twilight onward.</p>
+    </article>
+    <article class="experience-card">
+      <h4>Book a Cabana</h4>
+      <p>Private cozy corners for date nights, birthdays, and intimate celebrations.</p>
+    </article>
+    <article class="experience-card">
+      <h4>Pet Friendly Garden</h4>
+      <p>Bring your furry companions and settle into the outdoor lounge.</p>
+    </article>
+  </section>
+
+  <div class="tabs" id="tabsContainer"></div>
+  <div id="menuContainer"></div>
+
+  <div id="loadingState" class="loading-state">
+    <div class="loader"></div>
+    <p class="loading-text">Preparing your garden menu...</p>
+  </div>
+
+  <div class="menu-end"></div>
+</div>
+
+<div class="qr-page">
+  <h1 class="qr-brand">Big Tree Cafe</h1>
+  <p class="qr-sub">AR Garden Menu</p>
+  <div class="qr-box"><div id="qrcode"></div></div>
+  <p class="qr-help">Scan to open on your phone</p>
+  <p class="qr-note">Experience the menu in 3D and AR, right from your table under the fairy lights.</p>
+  <div class="qr-pill">No app needed - iOS Safari and Android Chrome</div>
+</div>
+
+<div class="mv-overlay" id="mvOverlay">
+  <div class="mv-sheet" id="mvSheet">
+    <div class="mv-strip"></div>
+    <div class="mv-handle"></div>
+
+    <div class="mv-header">
+      <div>
+        <div class="mv-title" id="mvTitle">-</div>
+        <div class="mv-price" id="mvPrice">-</div>
+      </div>
+      <button class="mv-close" onclick="closeModel()" aria-label="Close">X</button>
+    </div>
+
+    <model-viewer
+      id="mvViewer"
+      src=""
+      alt="3D dish model"
+      ar
+      ar-modes="webxr scene-viewer quick-look"
+      ar-scale="fixed"
+      xr-environment
+      camera-controls
+      touch-action="pan-y"
+      auto-rotate
+      auto-rotate-delay="600"
+      rotation-per-second="22deg"
+      shadow-intensity="1"
+      shadow-softness="0.85"
+      exposure="1.1"
+      environment-image="neutral"
+      tone-mapping="commerce"
+      interpolation-decay="200"
+      loading="lazy"
+      reveal="auto"
+    ></model-viewer>
+
+    <div class="mv-error-msg" id="mvErrorMsg">This model could not be loaded right now. Please try again.</div>
+
+    <div class="mv-hint">drag to rotate - pinch to zoom</div>
+
+    <div class="mv-actions">
+      <button class="mv-ar-btn" id="mvArBtn" onclick="launchAR()">Place on table - AR</button>
+      <button class="mv-add-btn" id="mvAddBtn">Add</button>
+    </div>
+
+    <div class="combo-section" id="comboSection" style="display:none">
+      <div class="combo-title">Pairs well with</div>
+      <div class="combo-chips" id="comboChips"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const API_URL = window.location.origin;
+const RESTAURANT_SLUG = 'big-tree-cafe';
+const FALLBACK_RESTAURANT_ID = 1;
+
+const COMBO_MAP = {
+  'smoked olive bruschetta': ['Canopy Truffle Pasta', 'Rose Citrus Cooler'],
+  'garden mezze platter': ['Woodfired Herb Flatbread', 'Lavender Lemon Fizz'],
+  'canopy truffle pasta': ['Rose Citrus Cooler', 'Caramel Cloud Cheesecake'],
+  'woodfired herb flatbread': ['Garden Mezze Platter', 'Lavender Lemon Fizz'],
+  'sunset sizzler bowl': ['Ember Chocolate Torte', 'Rose Citrus Cooler'],
+  'candlelight fondue plate': ['Ember Chocolate Torte', 'Lavender Lemon Fizz'],
+  'caramel cloud cheesecake': ['Rose Citrus Cooler', 'Smoked Olive Bruschetta'],
+  'ember chocolate torte': ['Lavender Lemon Fizz', 'Canopy Truffle Pasta'],
+  'rose citrus cooler': ['Smoked Olive Bruschetta', 'Caramel Cloud Cheesecake'],
+  'lavender lemon fizz': ['Woodfired Herb Flatbread', 'Ember Chocolate Torte']
+};
+
+let menuData = [];
+let flatDishes = [];
+let currentDishId = null;
+
+window.addEventListener('load', () => {
+  generateQRCode();
+  fetchMenu();
+});
+
+window.addEventListener('resize', generateQRCode);
+
+async function fetchMenu() {
+  try {
+    const restaurantId = await resolveRestaurantId();
+    const response = await fetch(`${API_URL}/api/menu/${restaurantId}`);
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+    const data = await response.json();
+
+    if (Array.isArray(data)) {
+      menuData = data;
+    } else {
+      menuData = Array.isArray(data.menu) ? data.menu : [];
+      if (data.restaurant && data.restaurant.name) {
+        document.title = `${data.restaurant.name} - AR Menu`;
+      }
+      if (data.restaurant && data.restaurant.description) {
+        const tagline = document.getElementById('restaurantTagline');
+        if (tagline) tagline.textContent = data.restaurant.description;
+      }
+    }
+
+    flatDishes = menuData.flatMap(category =>
+      (category.dishes || []).map(dish => ({ ...dish, categoryId: category.id }))
+    );
+
+    document.getElementById('loadingState').style.display = 'none';
+    buildTabs();
+    buildMenu();
+  } catch (error) {
+    console.error('Menu fetch failed:', error);
+    document.getElementById('loadingState').innerHTML =
+      '<div class="error-card">Could not load the menu right now. Please refresh or check your connection.</div>';
+    generateQRCode();
+  }
+}
+
+function buildTabs() {
+  const bar = document.getElementById('tabsContainer');
+  bar.innerHTML = '<button class="tab active" onclick="filterMenu(\'all\', this)">All</button>';
+
+  menuData.forEach(category => {
+    const btn = document.createElement('button');
+    btn.className = 'tab';
+    btn.textContent = `${category.emoji || ''} ${category.name}`.trim();
+    btn.onclick = function () { filterMenu(category.id, this); };
+    bar.appendChild(btn);
+  });
+}
+
+function buildMenu() {
+  const container = document.getElementById('menuContainer');
+  container.innerHTML = '';
+
+  menuData.forEach((category, catIdx) => {
+    const label = document.createElement('div');
+    label.className = 'section-label';
+    label.id = `label-${category.id}`;
+    label.innerHTML = `${category.emoji || ''} ${category.name}<div class="section-label-line"></div>`;
+    container.appendChild(label);
+
+    const list = document.createElement('div');
+    list.className = 'menu-list';
+
+    (category.dishes || []).forEach((dish, dishIdx) => {
+      const card = createDishCard(dish, category.id, catIdx * 100 + dishIdx);
+      list.appendChild(card);
+      card.addEventListener('touchstart', () => preloadModel(dish), { passive: true });
+      card.addEventListener('mouseenter', () => preloadModel(dish));
+    });
+
+    container.appendChild(list);
+  });
+}
+
+function createDishCard(dish, categoryId, idx) {
+  const card = document.createElement('div');
+  card.className = 'item-card visible';
+  card.dataset.category = categoryId;
+  card.dataset.dishId = dish.id;
+  card.style.animationDelay = `${idx * 0.035}s`;
+
+  const sizeTag = dish.size_variant
+    ? `<span class="item-size-tag ${dish.size_variant.toLowerCase() === 'regular' ? 'size-regular' : 'size-large'}">${dish.size_variant}</span>`
+    : '';
+
+  const thumb = dish.image_url
+    ? `<img src="${dish.image_url}" alt="${dish.name}" loading="lazy" onerror="this.replaceWith(document.createTextNode('${dish.emoji || '[]'}'))">`
+    : (dish.emoji || '[]');
+
+  const hasModel = !!dish.model_url;
+
+  card.innerHTML = `
+    <div class="item-card-top">
+      <div class="item-thumb-box">${thumb}</div>
+      <div class="item-info">
+        <div class="item-name">${dish.name}</div>
+        <div class="item-desc">${dish.description || 'A signature garden favorite.'}</div>
+        <div class="item-footer">
+          <div class="item-price">INR ${dish.price}</div>
+          ${sizeTag}
+        </div>
+      </div>
+    </div>
+    <button class="ar-btn ${hasModel ? '' : 'disabled'}" onclick="${hasModel ? `openModel(${JSON.stringify(dish.id)}, this)` : 'void(0)'}">
+      <span>*</span> ${hasModel ? 'View in 3D and AR' : '3D Coming Soon'}
+    </button>
+  `;
+
+  return card;
+}
+
+function filterMenu(categoryId, btn) {
+  document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+  btn.classList.add('active');
+
+  document.querySelectorAll('.item-card').forEach(card => {
+    const visible = categoryId === 'all' || card.dataset.category == categoryId;
+    card.classList.toggle('visible', visible);
+  });
+
+  menuData.forEach(category => {
+    const label = document.getElementById(`label-${category.id}`);
+    if (label) label.style.display = (categoryId === 'all' || categoryId == category.id) ? '' : 'none';
+  });
+}
+
+function preloadModel(dish) {
+  if (!dish.model_url) return;
+  const viewer = document.getElementById('mvViewer');
+  const overlay = document.getElementById('mvOverlay');
+  if (overlay.classList.contains('open')) return;
+
+  const url = resolveUrl(dish.model_url);
+  if (viewer.getAttribute('src') !== url) {
+    viewer.setAttribute('src', url);
+    if (dish.usdz_url) viewer.setAttribute('ios-src', resolveUrl(dish.usdz_url));
+  }
+}
+
+function openModel(dishId, triggerBtn) {
+  const dish = flatDishes.find(item => item.id == dishId);
+  if (!dish || !dish.model_url) return;
+
+  currentDishId = dishId;
+  if (triggerBtn) triggerBtn.classList.add('loading');
+
+  const viewer = document.getElementById('mvViewer');
+  const arBtn = document.getElementById('mvArBtn');
+  const errorMsg = document.getElementById('mvErrorMsg');
+
+  errorMsg.classList.remove('visible');
+  viewer.style.display = '';
+  arBtn.classList.remove('ar-unavailable');
+  arBtn.textContent = 'Place on table - AR';
+
+  document.getElementById('mvTitle').textContent = dish.name + (dish.size_variant ? ` - ${dish.size_variant}` : '');
+  document.getElementById('mvPrice').textContent = `INR ${dish.price}`;
+
+  const glbUrl = resolveUrl(dish.model_url);
+  const usdzUrl = dish.usdz_url ? resolveUrl(dish.usdz_url) : null;
+
+  if (usdzUrl) viewer.setAttribute('ios-src', usdzUrl);
+  else viewer.removeAttribute('ios-src');
+
+  if (viewer.getAttribute('src') !== glbUrl) {
+    viewer.setAttribute('src', glbUrl);
+  }
+
+  viewer.addEventListener('progress', () => {
+    if (triggerBtn) triggerBtn.classList.remove('loading');
+  }, { once: true });
+
+  setTimeout(() => {
+    if (triggerBtn) triggerBtn.classList.remove('loading');
+  }, 550);
+
+  viewer.addEventListener('load', () => {
+    if (!viewer.canActivateAR) {
+      arBtn.classList.add('ar-unavailable');
+      arBtn.textContent = 'AR not available on this device';
+    }
+  }, { once: true });
+
+  viewer.addEventListener('error', () => {
+    viewer.style.display = 'none';
+    errorMsg.classList.add('visible');
+    if (triggerBtn) triggerBtn.classList.remove('loading');
+  }, { once: true });
+
+  document.getElementById('mvOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+
+  renderCombos(dish);
+}
+
+function closeModel() {
+  document.getElementById('mvOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+  currentDishId = null;
+  setTimeout(() => {
+    document.getElementById('mvViewer').setAttribute('src', '');
+  }, 360);
+}
+
+document.getElementById('mvOverlay').addEventListener('click', function (e) {
+  if (e.target === this) closeModel();
+});
+
+function launchAR() {
+  const viewer = document.getElementById('mvViewer');
+  if (viewer.canActivateAR) {
+    viewer.activateAR();
+    return;
+  }
+
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const isAndroid = /android/i.test(navigator.userAgent);
+
+  if (isIOS) {
+    alert('Open this page in Safari to use AR Quick Look.');
+  } else if (isAndroid) {
+    alert('Open this page in Chrome on Android to use ARCore.');
+  } else {
+    alert('AR works on supported mobile devices. Scan the QR code to continue on your phone.');
+  }
+}
+
+function renderCombos(dish) {
+  const section = document.getElementById('comboSection');
+  const chips = document.getElementById('comboChips');
+
+  const comboNames = COMBO_MAP[(dish.name || '').toLowerCase()] || [];
+  const comboItems = comboNames
+    .map(name => flatDishes.find(item => (item.name || '').toLowerCase() === name.toLowerCase()))
+    .filter(Boolean);
+
+  if (comboItems.length === 0) {
+    section.style.display = 'none';
+    return;
+  }
+
+  chips.innerHTML = comboItems.map(item => `
+    <div class="combo-chip" onclick="switchToCombo(${item.id})">
+      <span class="combo-chip-emoji">${item.emoji || '*'}</span>
+      <div class="combo-chip-info">
+        <div class="combo-chip-name">${item.name}</div>
+        <div class="combo-chip-price">INR ${item.price}</div>
+      </div>
+      <span class="combo-chip-add">+</span>
+    </div>
+  `).join('');
+
+  section.style.display = 'block';
+}
+
+function switchToCombo(dishId) {
+  const dish = flatDishes.find(item => item.id == dishId);
+  if (!dish || !dish.model_url) return;
+
+  currentDishId = dishId;
+
+  document.getElementById('mvTitle').textContent = dish.name + (dish.size_variant ? ` - ${dish.size_variant}` : '');
+  document.getElementById('mvPrice').textContent = `INR ${dish.price}`;
+
+  const viewer = document.getElementById('mvViewer');
+  if (dish.usdz_url) viewer.setAttribute('ios-src', resolveUrl(dish.usdz_url));
+  else viewer.removeAttribute('ios-src');
+  viewer.setAttribute('src', resolveUrl(dish.model_url));
+
+  renderCombos(dish);
+  document.getElementById('mvSheet').scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+let touchStartY = 0;
+const mvSheet = document.getElementById('mvSheet');
+
+mvSheet.addEventListener('touchstart', e => {
+  touchStartY = e.touches[0].clientY;
+}, { passive: true });
+
+mvSheet.addEventListener('touchend', e => {
+  if (e.changedTouches[0].clientY - touchStartY > 90) closeModel();
+}, { passive: true });
+
+function generateQRCode() {
+  const target = document.getElementById('qrcode');
+  if (!target || window.innerWidth < 700) return;
+
+  target.innerHTML = '';
+  if (typeof QRCode !== 'function') return;
+
+  new QRCode(target, {
+    text: window.location.href,
+    width: 220,
+    height: 220,
+    colorDark: '#2F2A25',
+    colorLight: '#ffffff',
+    correctLevel: QRCode.CorrectLevel.H
+  });
+}
+
+function resolveUrl(path) {
+  if (!path) return '';
+  return path.startsWith('http') ? path : `${API_URL}${path}`;
+}
+
+async function resolveRestaurantId() {
+  try {
+    const response = await fetch(`${API_URL}/api/restaurants`);
+    if (!response.ok) return FALLBACK_RESTAURANT_ID;
+
+    const restaurants = await response.json();
+    if (!Array.isArray(restaurants)) return FALLBACK_RESTAURANT_ID;
+
+    const bigTree = restaurants.find(r => r.slug === RESTAURANT_SLUG);
+    return bigTree && bigTree.id ? bigTree.id : FALLBACK_RESTAURANT_ID;
+  } catch (error) {
+    console.warn('Failed to resolve restaurant by slug:', error);
+    return FALLBACK_RESTAURANT_ID;
+  }
+}
+</script>
+</body>
+</html>
