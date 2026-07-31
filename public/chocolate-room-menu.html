@@ -1203,7 +1203,7 @@ function closeModal() {
 }
 
 function setupSpy() {
-  const headerH = () => document.getElementById('siteHeader').offsetHeight + 12;
+  const headerH = () => document.getElementById('siteHeader').offsetHeight + 20;
   const sections = CATEGORIES.filter(c => c.id !== 'picks').map((c) => document.getElementById(`sec-${c.id}`)).filter(Boolean);
 
   const observer = new IntersectionObserver((entries) => {
@@ -1215,8 +1215,8 @@ function setupSpy() {
     const id = visible[0].target.id.replace('sec-', '');
     if (id !== activeCat) setActiveChip(id);
   }, {
-    rootMargin: `-${headerH()}px 0px -55% 0px`,
-    threshold: [0.15, 0.35, 0.55]
+    rootMargin: `-${headerH()}px 0px -60% 0px`,
+    threshold: [0.1, 0.3, 0.5]
   });
 
   sections.forEach((s) => observer.observe(s));
