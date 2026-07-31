@@ -864,6 +864,14 @@ body.modal-open { overflow: hidden; }
     <div class="intro-rule" aria-hidden="true"></div>
   </section>
 
+  <section class="recos-section" id="sec-picks" aria-label="Chef's recommendations">
+    <div class="recos-head">
+      <h2 class="recos-title">House Favourites</h2>
+      <span class="recos-sub">Raipur picks</span>
+    </div>
+    <div class="recos-rail" id="recosRail"></div>
+  </section>
+
   <main id="menuRoot"></main>
 
   <footer class="footer-note">
@@ -1008,7 +1016,7 @@ const byId = Object.fromEntries(MENU.map((d) => [d.id, d]));
 
 let vegOnly = false;
 let bestOnly = false;
-let activeCat = CATEGORIES[0].id;
+let activeCat = CATEGORIES[1].id;
 let spyEnabled = true;
 
 const catNav = document.getElementById('catNav');
@@ -1052,31 +1060,7 @@ function buildRecos() {
 }
 
 function buildMenu() {
-  menuRoot.innerHTML = CATEGORIES.map((cat, i) => {
-    if (cat.id === 'picks') {
-      const featured = MENU.filter(d => d.bestseller || d.chef).slice(0, 8);
-      const cards = featured.map(d => `
-        <article class="reco-card" data-id="${d.id}" role="button" tabindex="0" aria-label="${d.name}, ${formatPrice(d.price)}">
-          <div class="reco-thumb">
-            <img src="${d.image}" alt="${d.name}" loading="lazy" width="140" height="105">
-          </div>
-          <div class="reco-body">
-            <h3 class="reco-name">${d.name}</h3>
-            <div class="reco-meta">
-              <span class="reco-price">${formatPrice(d.price)}</span>
-              <span class="reco-badge">${d.bestseller ? '★ Top' : 'Chef'}</span>
-            </div>
-          </div>
-        </article>`).join('');
-      return `
-        <section class="menu-section" id="sec-${cat.id}" data-cat="${cat.id}">
-          <div class="section-head">
-            <h2 class="section-title">${cat.label}</h2>
-            <span class="section-count" data-count-for="${cat.id}">${featured.length} items</span>
-          </div>
-          <div class="recos-rail">${cards}</div>
-        </section>`;
-    }
+  menuRoot.innerHTML = CATEGORIES.filter(c => c.id !== 'picks').map((cat, i) => {
     const items = MENU.filter((d) => d.cat === cat.id);
     const cards = items.map((d, idx) => {
       const badges = [
@@ -1114,13 +1098,9 @@ function buildMenu() {
 }
 
 function applyFilters() {
-  CATEGORIES.forEach((cat) => {
+  CATEGORIES.filter(c => c.id !== 'picks').forEach((cat) => {
     const section = document.getElementById(`sec-${cat.id}`);
     if (!section) return;
-    if (cat.id === 'picks') {
-      section.classList.toggle('all-filtered', false);
-      return;
-    }
     const cards = [...section.querySelectorAll('.dish-card')];
     let visible = 0;
     cards.forEach((card) => {
@@ -1146,6 +1126,17 @@ function setActiveChip(catId) {
 }
 
 function scrollToCategory(catId) {
+  if (catId === 'picks') {
+    const section = document.getElementById('sec-picks');
+    if (!section) return;
+    spyEnabled = false;
+    setActiveChip(catId);
+    const headerH = document.getElementById('siteHeader').offsetHeight;
+    const top = section.getBoundingClientRect().top + window.scrollY - headerH - 8;
+    window.scrollTo({ top, behavior: 'smooth' });
+    setTimeout(() => { spyEnabled = true; }, 700);
+    return;
+  }
   const section = document.getElementById(`sec-${catId}`);
   if (!section) return;
   spyEnabled = false;
@@ -1223,8 +1214,8 @@ function closeModal() {
 }
 
 function setupSpy() {
-  const headerH = () => document.getElementById('siteHeader').offsetHeight + 20;
-  const sections = CATEGORIES.map((c) => document.getElementById(`sec-${c.id}`)).filter(Boolean);
+  const headerH = () => document.getElementById('siteHeader').offsetHeight + 12;
+  const sections = CATEGORIES.filter(c => c.id !== 'picks').map((c) => document.getElementById(`sec-${c.id}`)).filter(Boolean);
 
   const observer = new IntersectionObserver((entries) => {
     if (!spyEnabled) return;
@@ -1235,8 +1226,8 @@ function setupSpy() {
     const id = visible[0].target.id.replace('sec-', '');
     if (id !== activeCat) setActiveChip(id);
   }, {
-    rootMargin: `-${headerH()}px 0px -60% 0px`,
-    threshold: [0.1, 0.3, 0.5]
+    rootMargin: `-${headerH()}px 0px -55% 0px`,
+    threshold: [0.15, 0.35, 0.55]
   });
 
   sections.forEach((s) => observer.observe(s));
