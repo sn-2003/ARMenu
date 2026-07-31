@@ -387,7 +387,7 @@ body::before {
 
 .menu-section {
   padding: 28px 16px 8px;
-  scroll-margin-top: 148px;
+  scroll-margin-top: 140px;
 }
 
 .section-head {
@@ -1016,7 +1016,7 @@ const byId = Object.fromEntries(MENU.map((d) => [d.id, d]));
 
 let vegOnly = false;
 let bestOnly = false;
-let activeCat = CATEGORIES[1].id;
+let activeCat = CATEGORIES[0].id;
 let spyEnabled = true;
 
 const catNav = document.getElementById('catNav');
@@ -1216,6 +1216,8 @@ function closeModal() {
 function setupSpy() {
   const headerH = () => document.getElementById('siteHeader').offsetHeight + 12;
   const sections = CATEGORIES.filter(c => c.id !== 'picks').map((c) => document.getElementById(`sec-${c.id}`)).filter(Boolean);
+
+  if (sections.length === 0) return;
 
   const observer = new IntersectionObserver((entries) => {
     if (!spyEnabled) return;
