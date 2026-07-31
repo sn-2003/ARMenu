@@ -89,39 +89,39 @@ body::before {
 }
 
 .brand-mark {
-  width: 48px;
-  height: 48px;
-  margin: 0 auto 12px;
+  width: 42px;
+  height: 42px;
+  margin: 0 auto 10px;
   border-radius: 50%;
   background: linear-gradient(135deg, var(--choc-rich), var(--choc-dark));
   display: grid;
   place-items: center;
-  box-shadow: 0 6px 20px rgba(44, 24, 16, 0.25);
+  box-shadow: 0 4px 14px rgba(44, 24, 16, 0.22);
   border: 3px solid var(--gold);
 }
 
 .brand-mark svg {
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   fill: var(--gold);
 }
 
 .brand-eyebrow {
-  font-size: 11px;
-  letter-spacing: 0.2em;
+  font-size: 10px;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--accent);
-  font-weight: 600;
-  margin-bottom: 6px;
+  font-weight: 500;
+  margin-bottom: 4px;
 }
 
 .brand-title {
   font-family: 'Playfair Display', serif;
-  font-size: clamp(32px, 8vw, 44px);
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-size: clamp(30px, 7.5vw, 40px);
+  font-weight: 600;
+  letter-spacing: 0.01em;
   color: var(--choc-dark);
-  line-height: 1.1;
+  line-height: 1.05;
 }
 
 .brand-title em {
@@ -131,20 +131,19 @@ body::before {
 }
 
 .brand-sub {
-  margin-top: 8px;
+  margin-top: 6px;
   font-size: 12px;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--choc-warm);
-  font-weight: 500;
+  font-weight: 400;
 }
 
 .brand-loc {
-  margin-top: 10px;
-  font-size: 13px;
+  margin-top: 8px;
+  font-size: 12px;
   color: var(--choc-milk);
-  opacity: 0.9;
-  font-weight: 500;
+  opacity: 0.85;
 }
 
 .filters {
@@ -159,15 +158,15 @@ body::before {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 42px;
-  padding: 10px 18px;
+  min-height: 40px;
+  padding: 8px 16px;
   border-radius: 999px;
   border: 1.5px solid var(--line-strong);
   background: rgba(255, 248, 240, 0.85);
   color: var(--choc-dark);
   font-family: inherit;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -216,15 +215,15 @@ body::before {
 
 .cat-chip {
   flex: 0 0 auto;
-  min-height: 40px;
-  padding: 10px 18px;
+  min-height: 38px;
+  padding: 8px 16px;
   border-radius: 999px;
   border: 1.5px solid var(--line);
   background: rgba(255, 248, 240, 0.7);
   color: var(--choc-milk);
   font-family: inherit;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
   white-space: nowrap;
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -250,28 +249,28 @@ body::before {
 
 .intro h2 {
   font-family: 'Playfair Display', serif;
-  font-size: clamp(28px, 6.5vw, 36px);
-  font-weight: 700;
+  font-size: clamp(26px, 6vw, 32px);
+  font-weight: 500;
   font-style: italic;
   color: var(--choc-dark);
-  line-height: 1.2;
+  line-height: 1.25;
 }
 
 .intro p {
-  margin-top: 12px;
-  font-size: 15px;
-  line-height: 1.7;
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.6;
   color: var(--choc-warm);
-  max-width: 38ch;
+  max-width: 34ch;
   margin-inline: auto;
 }
 
 .intro-rule {
-  width: 60px;
-  height: 3px;
-  margin: 20px auto 0;
-  border-radius: 3px;
-  background: linear-gradient(90deg, transparent, var(--accent), var(--gold), transparent);
+  width: 40px;
+  height: 1px;
+  margin: 18px auto 0;
+  border-radius: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
 }
 
 .recos-section { padding: 20px 16px 24px; }
@@ -287,8 +286,8 @@ body::before {
 
 .recos-title {
   font-family: 'Playfair Display', serif;
-  font-size: 26px;
-  font-weight: 700;
+  font-size: 24px;
+  font-weight: 600;
   color: var(--choc-dark);
   font-style: italic;
 }
@@ -351,7 +350,7 @@ body::before {
 
 .reco-name {
   font-family: 'Playfair Display', serif;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--choc-dark);
   line-height: 1.2;
@@ -370,17 +369,17 @@ body::before {
 }
 
 .reco-price {
-  font-size: 15px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 600;
   color: var(--choc-rich);
 }
 
 .reco-badge {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  padding: 4px 10px;
+  padding: 3px 8px;
   border-radius: 999px;
   background: rgba(199, 125, 99, 0.2);
   color: var(--choc-rich);
@@ -402,40 +401,40 @@ body::before {
 
 .section-title {
   font-family: 'Playfair Display', serif;
-  font-size: 30px;
-  font-weight: 700;
+  font-size: 28px;
+  font-weight: 600;
   color: var(--choc-dark);
 }
 
 .section-count {
-  font-size: 12px;
-  letter-spacing: 0.15em;
+  font-size: 11px;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--choc-warm);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .cards { display: grid; gap: 14px; }
 
 .dish-card {
   display: grid;
-  grid-template-columns: 1fr 120px;
-  gap: 16px;
+  grid-template-columns: 1fr 112px;
+  gap: 14px;
   align-items: stretch;
-  padding: 16px;
+  padding: 14px;
   border-radius: var(--radius);
   background: var(--cream);
-  border: 1.5px solid var(--line);
+  border: 1px solid var(--line);
   box-shadow: var(--shadow);
   cursor: pointer;
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, opacity 0.35s ease, border-color 0.3s ease;
-  animation: cardIn 0.5s ease both;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, opacity 0.35s ease, border-color 0.25s ease;
+  animation: cardIn 0.45s ease both;
 }
 
 .dish-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-float);
-  border-color: rgba(199, 125, 99, 0.4);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lift);
+  border-color: rgba(196, 162, 101, 0.35);
 }
 
 .dish-card:active { transform: translateY(-1px) scale(0.995); }
@@ -474,15 +473,15 @@ body::before {
 
 .dish-name {
   font-family: 'Playfair Display', serif;
-  font-size: 22px;
-  font-weight: 700;
+  font-size: 20px;
+  font-weight: 600;
   color: var(--choc-dark);
-  line-height: 1.15;
+  line-height: 1.2;
 }
 
 .dish-desc {
-  font-size: 14px;
-  line-height: 1.5;
+  font-size: 13px;
+  line-height: 1.45;
   color: var(--choc-warm);
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -499,8 +498,8 @@ body::before {
 }
 
 .price {
-  font-size: 16px;
-  font-weight: 700;
+  font-size: 15px;
+  font-weight: 600;
   color: var(--choc-rich);
   letter-spacing: 0.02em;
 }
@@ -527,12 +526,12 @@ body::before {
 .diet.nonveg { border-color: #B71C1C; }
 .diet.nonveg::after { background: #B71C1C; }
 
-.spice { font-size: 12px; color: var(--accent); }
+.spice { font-size: 11px; color: var(--brick); }
 
 .dish-media {
   position: relative;
-  width: 120px;
-  height: 120px;
+  width: 112px;
+  height: 112px;
   border-radius: var(--radius-sm);
   overflow: hidden;
   background: var(--vanilla);
@@ -552,10 +551,10 @@ body::before {
   text-align: center;
   padding: 28px 12px;
   color: var(--choc-warm);
-  font-size: 15px;
-  border: 1.5px dashed var(--line-strong);
+  font-size: 14px;
+  border: 1px dashed var(--line-strong);
   border-radius: var(--radius);
-  background: rgba(255, 248, 240, 0.6);
+  background: rgba(255, 248, 240, 0.5);
 }
 
 .menu-section.all-filtered .section-empty { display: block; }
@@ -565,9 +564,9 @@ body::before {
   position: fixed;
   inset: 0;
   z-index: 200;
-  background: rgba(44, 24, 16, 0.55);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(42, 24, 16, 0.52);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.3s ease, visibility 0.3s ease;
@@ -595,11 +594,11 @@ body::before {
 .modal.open { transform: translate(-50%, 0); }
 
 .modal-handle {
-  width: 44px;
+  width: 40px;
   height: 4px;
   border-radius: 999px;
-  background: rgba(44, 24, 16, 0.15);
-  margin: 12px auto 0;
+  background: rgba(61, 35, 20, 0.18);
+  margin: 10px auto 0;
   flex-shrink: 0;
 }
 
@@ -614,7 +613,7 @@ body::before {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 11;
-  background: var(--vanilla);
+  background: var(--parchment);
   overflow: hidden;
 }
 
@@ -624,13 +623,13 @@ body::before {
   position: absolute;
   top: 14px;
   right: 14px;
-  width: 42px;
-  height: 42px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   border: none;
-  background: rgba(255, 248, 240, 0.95);
+  background: rgba(255, 248, 240, 0.92);
   color: var(--choc-dark);
-  font-size: 24px;
+  font-size: 22px;
   line-height: 1;
   cursor: pointer;
   box-shadow: var(--shadow);
@@ -647,10 +646,10 @@ body::before {
 
 .modal-title {
   font-family: 'Playfair Display', serif;
-  font-size: 34px;
-  font-weight: 700;
+  font-size: 32px;
+  font-weight: 600;
   color: var(--choc-dark);
-  line-height: 1.1;
+  line-height: 1.15;
 }
 
 .modal-price-row {
@@ -661,15 +660,15 @@ body::before {
 }
 
 .modal-price {
-  font-size: 22px;
-  font-weight: 700;
+  font-size: 20px;
+  font-weight: 600;
   color: var(--choc-rich);
 }
 
 .modal-desc {
-  margin-top: 16px;
-  font-size: 16px;
-  line-height: 1.7;
+  margin-top: 14px;
+  font-size: 15px;
+  line-height: 1.65;
   color: var(--choc-warm);
 }
 
@@ -680,18 +679,18 @@ body::before {
 }
 
 .modal-block h4 {
-  font-size: 12px;
-  letter-spacing: 0.18em;
+  font-size: 11px;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--choc-milk);
-  font-weight: 600;
-  margin-bottom: 10px;
+  font-weight: 500;
+  margin-bottom: 8px;
 }
 
 .modal-block p,
 .modal-block ul {
-  font-size: 15px;
-  line-height: 1.6;
+  font-size: 14px;
+  line-height: 1.55;
   color: var(--choc-dark);
 }
 
@@ -703,25 +702,25 @@ body::before {
 }
 
 .modal-block li {
-  padding: 8px 14px;
+  padding: 6px 12px;
   border-radius: 999px;
   background: var(--vanilla);
-  border: 1.5px solid var(--line);
-  font-size: 14px;
-  font-weight: 500;
+  border: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 400;
   color: var(--choc-rich);
 }
 
 .spice-meter { display: flex; align-items: center; gap: 6px; }
 
 .spice-pip {
-  width: 12px;
-  height: 12px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
-  background: rgba(199, 125, 99, 0.3);
+  background: rgba(196, 162, 101, 0.25);
 }
 
-.spice-pip.on { background: var(--accent); }
+.spice-pip.on { background: var(--brick); }
 
 .related-grid {
   display: grid;
@@ -730,14 +729,14 @@ body::before {
 }
 
 .related-card {
-  border: 1.5px solid var(--line);
-  border-radius: 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
   overflow: hidden;
-  background: var(--vanilla);
+  background: var(--cream);
   cursor: pointer;
   text-align: left;
   font-family: inherit;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .related-card:hover {
@@ -757,7 +756,7 @@ body::before {
   display: block;
   padding: 10px 12px 8px;
   font-family: 'Playfair Display', serif;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--choc-dark);
   line-height: 1.2;
@@ -767,9 +766,9 @@ body::before {
   display: block;
   padding: 0 12px 12px;
   font-family: 'Poppins', sans-serif;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--choc-rich);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--choc-warm);
   margin-top: -6px;
 }
 
@@ -779,20 +778,20 @@ body.modal-open { overflow: hidden; }
   text-align: center;
   padding: 40px 24px 20px;
   color: var(--choc-warm);
-  font-size: 13px;
-  letter-spacing: 0.1em;
-  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  font-weight: 400;
 }
 
 .footer-note em {
   font-family: 'Playfair Display', serif;
   font-style: italic;
-  font-size: 20px;
+  font-size: 18px;
   display: block;
   color: var(--choc-dark);
   letter-spacing: 0;
-  margin-bottom: 10px;
-  font-weight: 500;
+  margin-bottom: 8px;
+  font-weight: 400;
 }
 
 @media (min-width: 760px) {
