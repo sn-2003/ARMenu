@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>The Chocolate Room — Raipur</title>
+<meta name="description" content="Digital menu of The Chocolate Room, Civil Lines, Raipur — chocolate culture, coffee, and curated plates.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --choc-dark: #2C1810;
+  --choc-rich: #4A2C1A;
+  --choc-milk: #7B5A3C;
+  --choc-warm: #A67B5B;
+  --caramel: #D4A574;
+  --gold: #E8B86D;
+  --cream: #FFF8F0;
+  --vanilla: #FFFBF5;
+  --accent: #C77D63;
+  --accent-soft: #E8B8A8;
+  --line: rgba(44, 24, 16, 0.08);
+  --line-strong: rgba(44, 24, 16, 0.12);
+  --shadow: 0 12px 32px rgba(44, 24, 16, 0.10);
+  --shadow-float: 0 20px 48px rgba(44, 24, 16, 0.16);
+  --radius: 20px;
+  --radius-lg: 28px;
+  --radius-sm: 14px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  min-height: 100dvh;
+  color: var(--choc-dark);
+  font-family: 'Poppins', sans-serif;
+  font-weight: 400;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(232, 184, 109, 0.18), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 100% 20%, rgba(199, 125, 99, 0.12), transparent 55%),
+    radial-gradient(ellipse 50% 35% at 0% 85%, rgba(166, 123, 91, 0.10), transparent 50%),
+    linear-gradient(180deg, var(--vanilla) 0%, var(--cream) 50%, #F5EDE4 100%);
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.15;
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+
+.page {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+  margin: 0 auto;
+  padding-bottom: calc(40px + var(--safe-b));
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 80;
+  background: rgba(255, 248, 240, 0.92);
+  backdrop-filter: blur(20px) saturate(1.2);
+  -webkit-backdrop-filter: blur(20px) saturate(1.2);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 4px 20px rgba(44, 24, 16, 0.04);
+}
+
+.brand-block {
+  padding: 18px 20px 12px;
+  text-align: center;
+}
+
+.brand-mark {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--choc-rich), var(--choc-dark));
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 20px rgba(44, 24, 16, 0.25);
+  border: 3px solid var(--gold);
+}
+
+.brand-mark svg {
+  width: 24px;
+  height: 24px;
+  fill: var(--gold);
+}
+
+.brand-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.brand-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 8vw, 44px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--choc-dark);
+  line-height: 1.1;
+}
+
+.brand-title em {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--choc-rich);
+}
+
+.brand-sub {
+  margin-top: 8px;
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--choc-warm);
+  font-weight: 500;
+}
+
+.brand-loc {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--choc-milk);
+  opacity: 0.9;
+  font-weight: 500;
+}
+
+.filters {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  padding: 0 16px 12px;
+  flex-wrap: wrap;
+}
+
+.filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line-strong);
+  background: rgba(255, 248, 240, 0.85);
+  color: var(--choc-dark);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.filter-pill:active { transform: scale(0.97); }
+
+.filter-pill.active {
+  background: var(--choc-dark);
+  border-color: var(--choc-dark);
+  color: var(--cream);
+  box-shadow: 0 4px 16px rgba(44, 24, 16, 0.2);
+}
+
+.filter-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2E7D32;
+  box-shadow: 0 0 0 2px rgba(46, 125, 50, 0.2);
+}
+
+.filter-pill.active .filter-dot {
+  background: #90EE90;
+  box-shadow: 0 0 0 2px rgba(144, 238, 144, 0.3);
+}
+
+.filter-star { color: var(--gold); font-size: 13px; }
+.filter-pill.active .filter-star { color: var(--gold); }
+
+.cat-nav-wrap {
+  border-top: 1px solid var(--line);
+  background: rgba(255, 248, 240, 0.6);
+  box-shadow: 0 2px 12px rgba(44, 24, 16, 0.03);
+}
+
+.cat-nav {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 10px 16px 12px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.cat-nav::-webkit-scrollbar { display: none; }
+
+.cat-chip {
+  flex: 0 0 auto;
+  min-height: 40px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: rgba(255, 248, 240, 0.7);
+  color: var(--choc-milk);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cat-chip:hover {
+  color: var(--choc-dark);
+  background: rgba(232, 184, 109, 0.15);
+  border-color: var(--caramel);
+}
+
+.cat-chip.active {
+  background: linear-gradient(135deg, var(--choc-rich), var(--choc-dark));
+  color: var(--cream);
+  border-color: transparent;
+  box-shadow: 0 6px 18px rgba(44, 24, 16, 0.25);
+}
+
+.intro {
+  padding: 28px 22px 8px;
+  text-align: center;
+}
+
+.intro h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 6.5vw, 36px);
+  font-weight: 700;
+  font-style: italic;
+  color: var(--choc-dark);
+  line-height: 1.2;
+}
+
+.intro p {
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--choc-warm);
+  max-width: 38ch;
+  margin-inline: auto;
+}
+
+.intro-rule {
+  width: 60px;
+  height: 3px;
+  margin: 20px auto 0;
+  border-radius: 3px;
+  background: linear-gradient(90deg, transparent, var(--accent), var(--gold), transparent);
+}
+
+.recos-section { padding: 20px 16px 24px; }
+
+.recos-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 0 4px;
+}
+
+.recos-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--choc-dark);
+  font-style: italic;
+}
+
+.recos-sub {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--caramel);
+  font-weight: 500;
+}
+
+.recos-rail {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 4px 4px 12px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.recos-rail::-webkit-scrollbar { display: none; }
+
+.reco-card {
+  flex: 0 0 auto;
+  width: 140px;
+  border-radius: var(--radius-sm);
+  background: var(--cream);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.reco-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lift);
+}
+
+.reco-card:active { transform: translateY(-2px) scale(0.98); }
+
+.reco-thumb {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: var(--vanilla);
+  overflow: hidden;
+}
+
+.reco-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.reco-card:hover .reco-thumb img { transform: scale(1.08); }
+
+.reco-body { padding: 10px 10px 12px; }
+
+.reco-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--choc-dark);
+  line-height: 1.2;
+  margin-bottom: 6px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.reco-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.reco-price {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--choc-rich);
+}
+
+.reco-badge {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(199, 125, 99, 0.2);
+  color: var(--choc-rich);
+}
+
+.menu-section {
+  padding: 28px 16px 8px;
+  scroll-margin-top: 148px;
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 0 4px;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--choc-dark);
+}
+
+.section-count {
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--choc-warm);
+  font-weight: 600;
+}
+
+.cards { display: grid; gap: 14px; }
+
+.dish-card {
+  display: grid;
+  grid-template-columns: 1fr 120px;
+  gap: 16px;
+  align-items: stretch;
+  padding: 16px;
+  border-radius: var(--radius);
+  background: var(--cream);
+  border: 1.5px solid var(--line);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, opacity 0.35s ease, border-color 0.3s ease;
+  animation: cardIn 0.5s ease both;
+}
+
+.dish-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-float);
+  border-color: rgba(199, 125, 99, 0.4);
+}
+
+.dish-card:active { transform: translateY(-1px) scale(0.995); }
+.dish-card.is-hidden { display: none; }
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.dish-body { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 2px 0; }
+
+.dish-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 2px; }
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.badge-best {
+  background: linear-gradient(135deg, rgba(232, 184, 109, 0.25), rgba(199, 125, 99, 0.2));
+  color: var(--choc-rich);
+}
+
+.badge-chef {
+  background: rgba(44, 24, 16, 0.08);
+  color: var(--choc-dark);
+}
+
+.dish-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--choc-dark);
+  line-height: 1.15;
+}
+
+.dish-desc {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--choc-warm);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.dish-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.price {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--choc-rich);
+  letter-spacing: 0.02em;
+}
+
+.diet {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  border: 1.5px solid;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.diet::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.diet.veg { border-color: #2E7D32; }
+.diet.veg::after { background: #2E7D32; }
+.diet.nonveg { border-color: #B71C1C; }
+.diet.nonveg::after { background: #B71C1C; }
+
+.spice { font-size: 12px; color: var(--accent); }
+
+.dish-media {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--vanilla);
+}
+
+.dish-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dish-card:hover .dish-media img { transform: scale(1.06); }
+
+.section-empty {
+  display: none;
+  text-align: center;
+  padding: 28px 12px;
+  color: var(--choc-warm);
+  font-size: 15px;
+  border: 1.5px dashed var(--line-strong);
+  border-radius: var(--radius);
+  background: rgba(255, 248, 240, 0.6);
+}
+
+.menu-section.all-filtered .section-empty { display: block; }
+.menu-section.all-filtered .cards { display: none; }
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(44, 24, 16, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.modal-backdrop.open { opacity: 1; visibility: visible; }
+
+.modal {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  z-index: 210;
+  width: min(100%, 560px);
+  max-height: min(92dvh, 820px);
+  transform: translate(-50%, 110%);
+  background: var(--cream);
+  border-radius: 28px 28px 0 0;
+  box-shadow: 0 -20px 60px rgba(42, 24, 16, 0.28);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+}
+
+.modal.open { transform: translate(-50%, 0); }
+
+.modal-handle {
+  width: 44px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(44, 24, 16, 0.15);
+  margin: 12px auto 0;
+  flex-shrink: 0;
+}
+
+.modal-scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-bottom: calc(24px + var(--safe-b));
+  -webkit-overflow-scrolling: touch;
+}
+
+.modal-hero {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 11;
+  background: var(--vanilla);
+  overflow: hidden;
+}
+
+.modal-hero img { width: 100%; height: 100%; object-fit: cover; }
+
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 248, 240, 0.95);
+  color: var(--choc-dark);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  display: grid;
+  place-items: center;
+  transition: transform 0.2s ease;
+}
+
+.modal-close:active { transform: scale(0.94); }
+
+.modal-content { padding: 20px 22px 0; }
+
+.modal-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+
+.modal-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 34px;
+  font-weight: 700;
+  color: var(--choc-dark);
+  line-height: 1.1;
+}
+
+.modal-price-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.modal-price {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--choc-rich);
+}
+
+.modal-desc {
+  margin-top: 16px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--choc-warm);
+}
+
+.modal-block {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.modal-block h4 {
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--choc-milk);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.modal-block p,
+.modal-block ul {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--choc-dark);
+}
+
+.modal-block ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.modal-block li {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--vanilla);
+  border: 1.5px solid var(--line);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--choc-rich);
+}
+
+.spice-meter { display: flex; align-items: center; gap: 6px; }
+
+.spice-pip {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(199, 125, 99, 0.3);
+}
+
+.spice-pip.on { background: var(--accent); }
+
+.related-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.related-card {
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--vanilla);
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.related-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.related-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+  background: var(--parchment);
+}
+
+.related-card span {
+  display: block;
+  padding: 10px 12px 8px;
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--choc-dark);
+  line-height: 1.2;
+}
+
+.related-card small {
+  display: block;
+  padding: 0 12px 12px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--choc-rich);
+  margin-top: -6px;
+}
+
+body.modal-open { overflow: hidden; }
+
+.footer-note {
+  text-align: center;
+  padding: 40px 24px 20px;
+  color: var(--choc-warm);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  font-weight: 500;
+}
+
+.footer-note em {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 20px;
+  display: block;
+  color: var(--choc-dark);
+  letter-spacing: 0;
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+@media (min-width: 760px) {
+  .page { padding-bottom: 64px; }
+
+  .modal {
+    bottom: auto;
+    top: 50%;
+    border-radius: 24px;
+    max-height: min(88vh, 760px);
+    transform: translate(-50%, -46%) scale(0.96);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+  }
+
+  .modal.open {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .modal-handle { display: none; }
+
+  .dish-card { grid-template-columns: 1fr 140px; }
+  .dish-media { width: 140px; height: 140px; }
+
+  .recos-section { padding: 24px 24px 28px; }
+  .reco-card { width: 160px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .dish-card, .modal, .modal-backdrop, .dish-media img, .reco-card, .reco-thumb img { transition: none; animation: none; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="site-header" id="siteHeader">
+    <div class="brand-block">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C8.5 2 6 4.2 6 7c0 2.2 1.2 4.1 3 5.2V20a1 1 0 001 1h4a1 1 0 001-1v-7.8c1.8-1.1 3-3 3-5.2 0-2.8-2.5-5-6-5zm0 2c2.2 0 4 1.5 4 3.5S14.2 11 12 11 8 9.5 8 7.5 9.8 4 12 4z"/></svg>
+      </div>
+      <div class="brand-eyebrow">Civil Lines · Raipur</div>
+      <h1 class="brand-title">The <em>Chocolate</em> Room</h1>
+      <p class="brand-sub">Chocolate culture · Live kitchen</p>
+      <p class="brand-loc">Katora Talab · Open 11 AM – 11 PM</p>
+    </div>
+
+    <div class="filters" role="group" aria-label="Menu filters">
+      <button type="button" class="filter-pill" id="vegFilter" aria-pressed="false">
+        <span class="filter-dot" aria-hidden="true"></span>
+        Veg only
+      </button>
+      <button type="button" class="filter-pill" id="bestFilter" aria-pressed="false">
+        <span class="filter-star" aria-hidden="true">★</span>
+        Bestsellers
+      </button>
+    </div>
+
+    <div class="cat-nav-wrap">
+      <nav class="cat-nav" id="catNav" aria-label="Menu categories"></nav>
+    </div>
+  </header>
+
+  <section class="intro">
+    <h2>Where every indulgence is crafted with passion.</h2>
+    <p>Warm ivory walls, rich cocoa tones, and the aroma of export-quality chocolate — a cozy lounge made for lingering.</p>
+    <div class="intro-rule" aria-hidden="true"></div>
+  </section>
+
+  <section class="recos-section" id="sec-picks" aria-label="Chef's recommendations">
+    <div class="recos-head">
+      <h2 class="recos-title">House Favourites</h2>
+      <span class="recos-sub">Raipur picks</span>
+    </div>
+    <div class="recos-rail" id="recosRail"></div>
+  </section>
+
+  <main id="menuRoot"></main>
+
+  <footer class="footer-note">
+    <em>Be part of the chocolate culture.</em>
+    Street No. 4, Katora Talab, Civil Lines · Raipur 492001
+  </footer>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop" hidden></div>
+<div class="modal" id="itemModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+  <div class="modal-handle" aria-hidden="true"></div>
+  <div class="modal-scroll" id="modalScroll">
+    <div class="modal-hero">
+      <img id="modalImg" alt="" width="800" height="550">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Close">×</button>
+    </div>
+    <div class="modal-content">
+      <div class="modal-badges" id="modalBadges"></div>
+      <h3 class="modal-title" id="modalTitle"></h3>
+      <div class="modal-price-row">
+        <span class="diet" id="modalDiet" aria-hidden="true"></span>
+        <span class="modal-price" id="modalPrice"></span>
+      </div>
+      <p class="modal-desc" id="modalDesc"></p>
+      <div class="modal-block">
+        <h4>Ingredients</h4>
+        <ul id="modalIngredients"></ul>
+      </div>
+      <div class="modal-block" id="allergenBlock">
+        <h4>Allergens</h4>
+        <p id="modalAllergens"></p>
+      </div>
+      <div class="modal-block" id="spiceBlock">
+        <h4>Spice level</h4>
+        <div class="spice-meter" id="modalSpice" aria-label="Spice level"></div>
+      </div>
+      <div class="modal-block">
+        <h4>You might also like</h4>
+        <div class="related-grid" id="modalRelated"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const CATEGORIES = [
+  { id: 'picks', label: 'Favourites' },
+  { id: 'coffee', label: 'Coffee' },
+  { id: 'tea', label: 'Tea' },
+  { id: 'mocktails', label: 'Mocktails' },
+  { id: 'pizza', label: 'Pizza' },
+  { id: 'burger', label: 'Burger' },
+  { id: 'pasta', label: 'Pasta' },
+  { id: 'chinese', label: 'Chinese' },
+  { id: 'sandwiches', label: 'Sandwiches' },
+  { id: 'fries', label: 'Fries' },
+  { id: 'desserts', label: 'Desserts' },
+  { id: 'shakes', label: 'Shakes' },
+  { id: 'beverages', label: 'Beverages' }
+];
+
+const MENU = [
+  // Coffee
+  { id: 'c1', cat: 'coffee', name: 'Signature Espresso', desc: 'A concentrated shot from our house blend — bold, aromatic, and unhurried.', price: 129, veg: true, spice: 0, bestseller: false, chef: false, ingredients: ['Arabica blend', 'Espresso roast', 'Hot water'], allergens: 'None', image: 'https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?w=800&q=80', related: ['c2', 'c3'] },
+  { id: 'c2', cat: 'coffee', name: 'Flat White', desc: 'Silky microfoam over a double ristretto — the lounge favourite.', price: 169, veg: true, spice: 0, bestseller: true, chef: false, ingredients: ['Espresso', 'Steamed milk', 'Microfoam'], allergens: 'Milk', image: 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=800&q=80', related: ['c1', 'c4'] },
+  { id: 'c3', cat: 'coffee', name: 'Café Mocha', desc: 'Espresso folded into rich chocolate sauce and steamed milk — liquid dessert.', price: 199, veg: true, spice: 0, bestseller: true, chef: true, ingredients: ['Espresso', 'Chocolate sauce', 'Steamed milk', 'Cocoa dust'], allergens: 'Milk', image: 'https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?w=800&q=80', related: ['c4', 'b1'] },
+  { id: 'c4', cat: 'coffee', name: 'Hazelnut Latte', desc: 'One shot hazelnut, one shot vanilla, and our signature espresso with steamed milk.', price: 219, veg: true, spice: 0, bestseller: false, chef: false, ingredients: ['Espresso', 'Hazelnut syrup', 'Vanilla', 'Steamed milk'], allergens: 'Milk, Tree nuts', image: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=800&q=80', related: ['c3', 'sh3'] },
+  { id: 'c5', cat: 'coffee', name: 'Cookie Crumble Cappuccino', desc: 'Cappuccino crowned with crunchy chocolate chip cookies — a TCR classic.', price: 189, veg: true, spice: 0, bestseller: false, chef: true, ingredients: ['Espresso', 'Steamed milk', 'Foam', 'Chocolate cookies'], allergens: 'Milk, Gluten', image: 'https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?w=800&q=80', related: ['c2', 'd3'] },
+
+  // Tea
+  { id: 't1', cat: 'tea', name: 'Kadak Masala Chai', desc: 'Authentic Indian kadak chai — ginger, cardamom, and warmth in every sip.', price: 99, veg: true, spice: 1, bestseller: true, chef: false, ingredients: ['Assam tea', 'Ginger', 'Cardamom', 'Cinnamon', 'Milk'], allergens: 'Milk', image: 'https://images.unsplash.com/photo-1571934811356-5cc061b6821f?w=800&q=80', related: ['t2', 'c1'] },
+  { id: 't2', cat: 'tea', name: 'Earl Grey', desc: 'Bergamot-scented black tea — refined and quietly aromatic.', price: 129, veg: true, spice: 0, bestseller: false, chef: false, ingredients: ['Earl Grey leaves', 'Hot water'], allergens: 'None', image: 'https://images.unsplash.com/photo-1597318181409-cf64d0b5d8a2?w=800&q=80', related: ['t1', 't3'] },
+  { id: 't3', cat: 'tea', name: 'Ginger Lemongrass Detox', desc: 'Bright lemongrass and fresh ginger — a gentle reset between courses.', price: 139, veg: true, spice: 1, bestseller: false, chef: true, ingredients: ['Lemongrass', 'Ginger', 'Green tea', 'Honey'], allergens: 'None', image: 'https://images.unsplash.com/photo-1597318181409-cf64d0b5d8a2?w=800&q=80', related: ['t2', 'm3'] },
+  { id: 't4', cat: 'tea', name: 'English Breakfast', desc: 'Full-bodied morning tea — robust, malty, and comforting.', price: 119, veg: true, spice: 0, bestseller: false, chef: false, ingredients: ['English Breakfast blend', 'Hot water', 'Milk optional'], allergens: 'May contain milk', image: 'https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=800&q=80', related: ['t1', 's1'] },
+
+  // Mocktails
+  { id: 'm1', cat: 'mocktails', name: 'Virgin Mojito', desc: 'Fresh mint, lime, and soda over crushed ice — crisp and endlessly refreshing.', price: 179, veg: true, spice: 0, bestseller: true, chef: false, ingredients: ['Mint', 'Lime', 'Sugar', 'Soda', 'Ice'], allergens: 'None', image: 'https://images.unsplash.com/photo-1536935338788-846bb9981813?w=800&q=80', related: ['m2', 'm3'] },
+  { id: 'm2', cat: 'mocktails', name: 'Peach Mint Cooler', desc: 'Ripe peach purée with fresh mint — summer in a glass.', price: 189, veg: true, spice: 0, bestseller: false, chef: true, ingredients: ['Peach purée', 'Mint', 'Lime', 'Soda'], allergens: 'None', image: 'https://images.unsplash.com/photo-1544145945-f90425340c7e?w=800&q=80', related: ['m1', 'm4'] },
+  { id: 'm3', cat: 'mocktails', name: 'Cucumber Mint Fizz', desc: 'Cool cucumber ribbons, basil, and lime — light as the lounge air.', price: 179, veg: true, spice: 0, bestseller: false, chef: false, ingredients: ['Cucumber', 'Mint', 'Basil', 'Lime', 'Soda'], allergens: 'None', image: 'https://images.unsplash.com/photo-1513558161296-12295b960349?w=800&q=80', related: ['m1', 'b3'] },
+  { id: 'm4', cat: 'mocktails', name: 'Strawberry Granita', desc: 'Frozen strawberry crush — sweet, icy, and vividly red.', price: 169, veg: true, spice: 0, bestseller: false, chef: false, ingredients: ['Strawberry', 'Sugar', 'Ice', 'Lime'], allergens: 'None', image: 'https://images.unsplash.com/photo-1551024506-0bccd828d307?w=800&q=80', related: ['m2', 'sh1'] },
+
+  // Pizza
+  { id: 'p1', cat: 'pizza', name: 'Margherita', desc: 'San Marzano-style sauce, buffalo mozzarella, basil, and olive oil on thin crust.', price: 299, veg: true, spice: 0, bestseller: true, chef: true, ingredients: ['Pizza dough', 'Tomato sauce', 'Mozzarella', 'Basil', 'Olive oil'], allergens: 'Gluten, Milk', image: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=800&q=80', related: ['p2', 'pa1'] },
+  { id: 'p2', cat: 'pizza', name: 'Diavolo', desc: 'Sundried tomatoes, chillies, onions, and feta on a fiery tomato base.', price: 349, veg: true, spice: 2, bestseller: false, chef: false, ingredients: ['Pizza dough', 'Tomato sauce', 'Mozzarella', 'Chillies', 'Sundried tomato', 'Feta'], allergens: 'Gluten, Milk', image: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800&q=80', related: ['p1', 'p3'] },
+  { id: 'p3', cat: 'pizza', name: 'Florentine', desc: 'Caramelized onions, spinach, jalapeños, and mozzarella — sweet and savoury.', price: 329, veg: true, spice: 1, bestseller: false, chef: false, ingredients: ['Pizza dough', 'Mozzarella', 'Spinach', 'Onion', 'Jalapeño'], allergens: 'Gluten, Milk', image: 'https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?w=800&q=80', related: ['p1', 'p4'] },
+  { id: 'p4', cat: 'pizza', name: 'Roasted Veggies', desc: 'Bell peppers, roasted garlic, fresh basil, and mozzarella on a blistered crust.', price: 319, veg: true, spice: 0, bestseller: false, chef: false, ingredients: ['Pizza dough', 'Roasted peppers', 'Garlic', 'Mozzarella', 'Basil'], allergens: 'Gluten, Milk', image: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800&q=80', related: ['p3', 's2'] },
+  { id: 'p5', cat: 'pizza', name: 'Peri Peri Chicken', desc: 'Charred peri peri chicken, onion petals, and mozzarella on a spicy base.', price: 379, veg: false, spice: 3, bestseller: false, chef: true, ingredients: ['Pizza dough', 'Peri peri chicken', 'Mozzarella', 'Onion', 'Chilli oil'], allergens: 'Gluten, Milk', image: 'https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?w=800&q=80', related: ['p2', 'bu4'] },
+
+  // Burger
+  { id: 'bu1', cat: 'burger', name: 'Classic Cheese Burger', desc: 'Authentic veg patty, sliced cheese, crisp lettuce, and secret sauce — served with fries.', price: 249, veg: true, spice: 0, bestseller: true, chef: false, ingredients: ['Bun', 'Veg patty', 'Cheese', 'Lettuce', 'Tomato', 'Sauce'], allergens: 'Gluten, Milk', image: 'https://images.unsplash.com/photo-1550547660-d9450f859349?w=800&q=80', related: ['bu2', 'f1'] },
+  { id: 'bu2', cat: 'burger', name: 'Tex Mex Burger', desc: 'Tex Mex vegetables and potato patty with a smoky chipotle edge.', price: 269, veg: true, spice: 2, bestseller: false, chef: false, ingredients: ['Bun', 'Potato patty', 'Tex Mex veg', 'Cheese', 'Chipotle mayo'], allergens: 'Gluten, Milk, Egg', image: 'https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?w=800&q=80', related: ['bu1', 'f2'] },
+  { id: 'bu3', cat: 'burger', name: 'Porto Bella Mushroom', desc: 'Soft portobello mushrooms, melted cheese, and iceberg on a toasted brioche.', price: 279, veg: true, spice: 0, bestseller: false, chef: true, ingredients: ['Brioche', 'Portobello', 'Mozzarella', 'Iceberg', 'Tomato'], allergens: 'Gluten, Milk', image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&q=80', related: ['bu1', 'pa2'] },
+  { id: 'bu4', cat: 'burger', name: 'Chilli Cottage Cheese Steak', desc: 'Spicy cottage cheese steak with coleslaw and golden fries.', price: 299, veg: true, spice: 2, bestseller: false, chef: false, ingredients: ['Bun', 'Cottage cheese', 'Coleslaw', 'Chilli sauce', 'Fries'], allergens: 'Gluten, Milk', image: 'https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=800&q=80', related: ['bu2', 'ch1'] },
+
+  // Pasta
+  { id: 'pa1', cat: 'pasta', name: 'Alfredo Pasta', desc: 'Penne in a creamy cheese sauce with bell peppers and olives.', price: 289, veg: true, spice: 0, bestseller: true, chef: false, ingredients: ['Penne', 'Cream', 'Mozzarella', 'Bell pepper', 'Olives'], allergens: 'Gluten, Milk', image: 'https://images.unsplash.com/photo-1645112411341-6c4fd023714a?w=800&q=80', related: ['pa2', 'p1'] },
+  { id: 'pa2', cat: 'pasta', name: 'Aglio e Olio', desc: 'Spaghetti with olive oil, garlic, chilli, and parsley — simple perfection.', price: 269, veg: true, spice: 2, bestseller: false, chef: true, ingredients: ['Spaghetti', 'Garlic', 'Olive oil', 'Chilli', 'Parsley'], allergens: 'Gluten', image: 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=800&q=80', related: ['pa1', 'pa3'] },
+  { id: 'pa3', cat: 'pasta', name: 'Mediterranean Pasta', desc: 'Devilishly spicy chilli in tomato herb sauce with olives and bell peppers.', price: 299, veg: true, spice: 3, bestseller: false, chef: false, ingredients: ['Penne', 'Tomato sauce', 'Olives', 'Bell pepper', 'Chilli'], allergens: 'Gluten', image: 'https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=800&q=80', related: ['pa2', 'p2'] },
+  { id: 'pa4', cat: 'pasta', name: 'White Sauce Pasta', desc: 'Silky Alfredo-style sauce with mushrooms — the Civil Lines crowd pleaser.', price: 279, veg: true, spice: 0, bestseller: true, chef: true, ingredients: ['Penne', 'White sauce', 'Mushroom', 'Herbs', 'Parmesan'], allergens: 'Gluten, Milk', image: 'https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=800&q=80', related: ['pa1', 'bu3'] },
+
+  // Chinese
+  { id: 'ch1', cat: 'chinese', name: 'Chilli Paneer Dry', desc: 'Wok-tossed cottage cheese in a glossy chilli-garlic glaze with peppers.', price: 249, veg: true, spice: 3, bestseller: true, chef: false, ingredients: ['Paneer', 'Capsicum', 'Onion', 'Chilli sauce', 'Soy'], allergens: 'Milk, Soy, Gluten', image: 'https://images.unsplash.com/photo-1563379091339-03b21bcd43de?w=800&q=80', related: ['ch2', 'f3'] },
+  { id: 'ch2', cat: 'chinese', name: 'Veg Hakka Noodles', desc: 'Springy noodles, crunchy vegetables, and that classic wok aroma.', price: 219, veg: true, spice: 2, bestseller: false, chef: true, ingredients: ['Hakka noodles', 'Cabbage', 'Carrot', 'Beans', 'Soy sauce'], allergens: 'Gluten, Soy', image: 'https://images.unsplash.com/photo-1612929632978-da1805c5a87c?w=800&q=80', related: ['ch1', 'ch3'] },
+  { id: 'ch3', cat: 'chinese', name: 'Veg Manchurian Gravy', desc: 'Crisp vegetable dumplings in a tangy Indo-Chinese gravy.', price: 229, veg: true, spice: 2, bestseller: false, chef: false, ingredients: ['Vegetable balls', 'Ginger-garlic', 'Soy', 'Spring onion'], allergens: 'Gluten, Soy', image: 'https://images.unsplash.com/photo-1525755662778-989d0524087e?w=800&q=80', related: ['ch2', 'ch4'] },
+  { id: 'ch4', cat: 'chinese', name: 'Chicken Manchurian', desc: 'Crisp chicken dumplings in a bold, tangy Indo-Chinese sauce.', price: 279, veg: false, spice: 2, bestseller: false, chef: false, ingredients: ['Chicken', 'Ginger-garlic', 'Soy', 'Chilli', 'Spring onion'], allergens: 'Gluten, Soy, Egg', image: 'https://images.unsplash.com/photo-1603133872871-684740ba516a?w=800&q=80', related: ['ch3', 'p5'] },
+
+  // Sandwiches
+  { id: 's1', cat: 'sandwiches', name: 'Garden Fresh Sandwich', desc: 'Crisp seasonal vegetables, mayo, and cheese on toasted bread — a Raipur favourite.', price: 219, veg: true, spice: 0, bestseller: true, chef: true, ingredients: ['Bread', 'Seasonal veg', 'Mayo', 'Cheese', 'Lettuce'], allergens: 'Gluten, Milk, Egg', image: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=800&q=80', related: ['s2', 'c2'] },
+  { id: 's2', cat: 'sandwiches', name: 'Caprese Sandwich', desc: 'Tomatoes, fresh mozzarella, and creamy basil sauce on grilled ciabatta.', price: 229, veg: true, spice: 0, bestseller: false, chef: false, ingredients: ['Ciabatta', 'Tomato', 'Mozzarella', 'Basil sauce'], allergens: 'Gluten, Milk', image: 'https://images.unsplash.com/photo-1539252554453-80ab65ce3586?w=800&q=80', related: ['s1', 'p1'] },
+  { id: 's3', cat: 'sandwiches', name: 'Tandoori Paneer Sandwich', desc: 'Grilled tandoori paneer, onions, capsicum, and cheese — bold and smoky.', price: 239, veg: true, spice: 2, bestseller: false, chef: false, ingredients: ['Bread', 'Tandoori paneer', 'Onion', 'Capsicum', 'Cheese'], allergens: 'Gluten, Milk', image: 'https://images.unsplash.com/photo-1553909489-f6905b79641c?w=800&q=80', related: ['s1', 'bu4'] },
+  { id: 's4', cat: 'sandwiches', name: '3 Tier Club Sandwich', desc: 'Three layers of fresh vegetables, mayo, and cheese with tangy spicy sauce.', price: 259, veg: true, spice: 1, bestseller: false, chef: false, ingredients: ['Bread', 'Vegetables', 'Mayo', 'Cheese', 'Spicy sauce'], allergens: 'Gluten, Milk, Egg', image: 'https://images.unsplash.com/photo-1528736235302-52922df5c122?w=800&q=80', related: ['s1', 'f1'] },
+
+  // Fries
+  { id: 'f1', cat: 'fries', name: 'Classic French Fries', desc: 'Deep-fried golden potato chips — crisp, salted, and honest.', price: 149, veg: true, spice: 0, bestseller: true, chef: false, ingredients: ['Potato', 'Salt', 'Oil'], allergens: 'None', image: 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=800&q=80', related: ['f2', 'bu1'] },
+  { id: 'f2', cat: 'fries', name: 'Peri Peri Chips', desc: 'Tossed in peri peri seasoning with a gentle heat and herb finish.', price: 189, veg: true, spice: 2, bestseller: true, chef: true, ingredients: ['Potato', 'Peri peri spice', 'Herbs', 'Oil'], allergens: 'None', image: 'https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?w=800&q=80', related: ['f1', 'f3'] },
+  { id: 'f3', cat: 'fries', name: 'Cheesy Chips', desc: 'Warm nacho cheese poured over crispy fries — indulgent and shareable.', price: 199, veg: true, spice: 0, bestseller: false, chef: false, ingredients: ['Potato', 'Cheese sauce', 'Herbs'], allergens: 'Milk', image: 'https://images.unsplash.com/photo-1585109649139-36680863a2f3?w=800&q=80', related: ['f2', 'ch1'] },
+  { id: 'f4', cat: 'fries', name: 'Masala Potato Wedges', desc: 'Thick-cut wedges with masala dust and a side of dip.', price: 179, veg: true, spice: 2, bestseller: false, chef: false, ingredients: ['Potato wedges', 'Masala', 'Herbs', 'Dip'], allergens: 'May contain milk', image: 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=800&q=80', related: ['f2', 'bu2'] },
+
+  // Desserts
+  { id: 'd1', cat: 'desserts', name: 'Brownie Sundae', desc: 'Warm brownie, chocolate fudge, truffles, and chocolate ice cream — a must try.', price: 279, veg: true, spice: 0, bestseller: true, chef: true, ingredients: ['Brownie', 'Chocolate fudge', 'Ice cream', 'Truffles', 'Sauce'], allergens: 'Gluten, Milk, Egg', image: 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=800&q=80', related: ['d2', 'sh4'] },
+  { id: 'd2', cat: 'desserts', name: 'Chocolate Avalanche', desc: 'Layers of mousse, brownie, fudge, and truffles topped with chocolate ice cream.', price: 349, veg: true, spice: 0, bestseller: true, chef: true, ingredients: ['Chocolate mousse', 'Brownie', 'Fudge', 'Truffles', 'Ice cream'], allergens: 'Gluten, Milk, Egg', image: 'https://images.unsplash.com/photo-1607920591413-4ec007e70023?w=800&q=80', related: ['d1', 'd3'] },
+  { id: 'd3', cat: 'desserts', name: 'Warm Chocolate Lava', desc: 'Molten dark chocolate centre with vanilla gelato — dramatic and indulgent.', price: 249, veg: true, spice: 0, bestseller: false, chef: false, ingredients: ['Dark chocolate', 'Butter', 'Egg', 'Flour', 'Gelato'], allergens: 'Gluten, Milk, Egg', image: 'https://images.unsplash.com/photo-1624353365286-3f8d62daad51?w=800&q=80', related: ['d1', 'b1'] },
+  { id: 'd4', cat: 'desserts', name: 'Belgian Waffle Stack', desc: 'Warm Belgian waffles with melted chocolate and vanilla ice cream.', price: 269, veg: true, spice: 0, bestseller: true, chef: false, ingredients: ['Belgian waffle', 'Chocolate sauce', 'Vanilla ice cream', 'Icing sugar'], allergens: 'Gluten, Milk, Egg', image: 'https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=800&q=80', related: ['d1', 'sh2'] },
+  { id: 'd5', cat: 'desserts', name: 'Death by Chocolate Pancake', desc: 'Double-layered chocolate pancakes with cherry, cream, and chocolate ice cream.', price: 299, veg: true, spice: 0, bestseller: false, chef: true, ingredients: ['Pancake batter', 'Dark chocolate', 'Cherry', 'Cream', 'Ice cream'], allergens: 'Gluten, Milk, Egg', image: 'https://images.unsplash.com/photo-1528207776546-365bb710ee93?w=800&q=80', related: ['d2', 'd4'] },
+
+  // Shakes
+  { id: 'sh1', cat: 'shakes', name: 'Oreo Cookie Shake', desc: 'Vanilla ice cream blended with crushed Oreo cookies and whipped cream.', price: 199, veg: true, spice: 0, bestseller: true, chef: false, ingredients: ['Milk', 'Oreo cookies', 'Vanilla ice cream', 'Whipped cream'], allergens: 'Milk, Gluten, Soy', image: 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=800&q=80', related: ['sh2', 'd1'] },
+  { id: 'sh2', cat: 'shakes', name: 'Ferrero Rocher Shake', desc: 'Crunchy Ferrero chunks blended with ice cream and chocolate sauce.', price: 249, veg: true, spice: 0, bestseller: false, chef: true, ingredients: ['Milk', 'Ferrero Rocher', 'Ice cream', 'Chocolate sauce'], allergens: 'Milk, Tree nuts, Gluten', image: 'https://images.unsplash.com/photo-1579954115545-a955bb488f0d?w=800&q=80', related: ['sh1', 'sh3'] },
+  { id: 'sh3', cat: 'shakes', name: 'Kit Kat Shake', desc: 'The famous crunchy bar blended with chocolate ice cream — nostalgia in a glass.', price: 199, veg: true, spice: 0, bestseller: false, chef: false, ingredients: ['Milk', 'Kit Kat', 'Chocolate ice cream', 'Whipped cream'], allergens: 'Milk, Gluten, Soy', image: 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=800&q=80', related: ['sh1', 'sh4'] },
+  { id: 'sh4', cat: 'shakes', name: 'Brownie Shake', desc: 'Homemade brownie crushed with vanilla ice cream and topped with cream.', price: 209, veg: true, spice: 0, bestseller: true, chef: false, ingredients: ['Milk', 'Brownie', 'Vanilla ice cream', 'Whipped cream'], allergens: 'Milk, Gluten, Egg', image: 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=800&q=80', related: ['d1', 'sh1'] },
+  { id: 'sh5', cat: 'shakes', name: 'Lotus Biscoff Shake', desc: 'Premium imported Biscoff spread and cookies in our secret vanilla blend.', price: 229, veg: true, spice: 0, bestseller: false, chef: true, ingredients: ['Milk', 'Lotus Biscoff', 'Vanilla ice cream', 'Spread'], allergens: 'Milk, Gluten, Soy', image: 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=800&q=80', related: ['sh2', 'c3'] },
+
+  // Beverages
+  { id: 'b1', cat: 'beverages', name: 'Classic Hot Chocolate', desc: 'Rich milk chocolate in the signature Cuddle Cup — warm, fragrant, unforgettable.', price: 179, veg: true, spice: 0, bestseller: true, chef: true, ingredients: ['Export-quality cocoa', 'Milk', 'Sugar', 'Vanilla'], allergens: 'Milk', image: 'https://images.unsplash.com/photo-1542990253-0d0f847f5d8d?w=800&q=80', related: ['b2', 'c3'] },
+  { id: 'b2', cat: 'beverages', name: 'Hazelnut Hot Chocolate', desc: 'French cocoa with roasted hazelnut — depth in every slow sip.', price: 199, veg: true, spice: 0, bestseller: false, chef: false, ingredients: ['Cocoa', 'Hazelnut', 'Milk', 'Cream'], allergens: 'Milk, Tree nuts', image: 'https://images.unsplash.com/photo-1511920170033-f8396924c348?w=800&q=80', related: ['b1', 'b3'] },
+  { id: 'b3', cat: 'beverages', name: 'Chocotail Classic', desc: 'Frozen chocolate frappe topped with nuts — brain-freezing, soul-warming.', price: 219, veg: true, spice: 0, bestseller: false, chef: true, ingredients: ['Chocolate frappe', 'Ice cream', 'Nuts', 'Whipped cream'], allergens: 'Milk, Tree nuts', image: 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=800&q=80', related: ['b1', 'sh1'] },
+  { id: 'b4', cat: 'beverages', name: 'Fresh Lime Soda', desc: 'Sweet, salty, or mixed — the timeless refresher.', price: 89, veg: true, spice: 0, bestseller: false, chef: false, ingredients: ['Lime', 'Soda', 'Salt', 'Sugar'], allergens: 'None', image: 'https://images.unsplash.com/photo-1622597467836-f3285f2131b8?w=800&q=80', related: ['m1', 'm3'] },
+  { id: 'b5', cat: 'beverages', name: 'Fresh Orange Juice', desc: 'Hand-pressed, no concentrate — bright and honest.', price: 129, veg: true, spice: 0, bestseller: false, chef: false, ingredients: ['Fresh oranges'], allergens: 'None', image: 'https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=800&q=80', related: ['b4', 'm2'] }
+];
+
+const byId = Object.fromEntries(MENU.map((d) => [d.id, d]));
+
+let vegOnly = false;
+let bestOnly = false;
+let activeCat = CATEGORIES[1].id;
+let spyEnabled = true;
+
+const catNav = document.getElementById('catNav');
+const menuRoot = document.getElementById('menuRoot');
+const vegFilter = document.getElementById('vegFilter');
+const bestFilter = document.getElementById('bestFilter');
+const modal = document.getElementById('itemModal');
+const backdrop = document.getElementById('modalBackdrop');
+const modalScroll = document.getElementById('modalScroll');
+const recosRail = document.getElementById('recosRail');
+
+function formatPrice(n) { return `₹${n}`; }
+
+function spiceLabel(level) {
+  if (!level) return '';
+  return '🌶'.repeat(level);
+}
+
+function buildNav() {
+  catNav.innerHTML = CATEGORIES.filter(c => c.id !== 'picks').map((c) =>
+    `<button type="button" class="cat-chip${c.id === activeCat ? ' active' : ''}" data-cat="${c.id}">${c.label}</button>`
+  ).join('');
+}
+
+function buildRecos() {
+  const featured = MENU.filter(d => d.bestseller || d.chef).slice(0, 8);
+  recosRail.innerHTML = featured.map(d => `
+    <article class="reco-card" data-id="${d.id}" role="button" tabindex="0" aria-label="${d.name}, ${formatPrice(d.price)}">
+      <div class="reco-thumb">
+        <img src="${d.image}" alt="${d.name}" loading="lazy" width="140" height="105">
+      </div>
+      <div class="reco-body">
+        <h3 class="reco-name">${d.name}</h3>
+        <div class="reco-meta">
+          <span class="reco-price">${formatPrice(d.price)}</span>
+          <span class="reco-badge">${d.bestseller ? '★ Top' : 'Chef'}</span>
+        </div>
+      </div>
+    </article>
+  `).join('');
+}
+
+function buildMenu() {
+  menuRoot.innerHTML = CATEGORIES.filter(c => c.id !== 'picks').map((cat, i) => {
+    const items = MENU.filter((d) => d.cat === cat.id);
+    const cards = items.map((d, idx) => {
+      const badges = [
+        d.bestseller ? '<span class="badge badge-best">★ Bestseller</span>' : '',
+        d.chef ? '<span class="badge badge-chef">Chef\'s pick</span>' : ''
+      ].join('');
+      return `
+        <article class="dish-card" data-id="${d.id}" data-veg="${d.veg}" data-best="${d.bestseller}" style="animation-delay:${Math.min(idx, 8) * 40}ms" role="button" tabindex="0" aria-label="${d.name}, ${formatPrice(d.price)}">
+          <div class="dish-body">
+            <div class="dish-badges">${badges}</div>
+            <h3 class="dish-name">${d.name}</h3>
+            <p class="dish-desc">${d.desc}</p>
+            <div class="dish-meta">
+              <span class="diet ${d.veg ? 'veg' : 'nonveg'}" title="${d.veg ? 'Vegetarian' : 'Non-vegetarian'}"></span>
+              <span class="price">${formatPrice(d.price)}</span>
+              ${d.spice ? `<span class="spice" aria-label="Spice level ${d.spice}">${spiceLabel(d.spice)}</span>` : ''}
+            </div>
+          </div>
+          <div class="dish-media">
+            <img src="${d.image}" alt="${d.name}" loading="lazy" width="140" height="140">
+          </div>
+        </article>`;
+    }).join('');
+
+    return `
+      <section class="menu-section" id="sec-${cat.id}" data-cat="${cat.id}">
+        <div class="section-head">
+          <h2 class="section-title">${cat.label}</h2>
+          <span class="section-count" data-count-for="${cat.id}">${items.length} items</span>
+        </div>
+        <div class="cards">${cards}</div>
+        <div class="section-empty">Nothing matches these filters in ${cat.label}.</div>
+      </section>`;
+  }).join('');
+}
+
+function applyFilters() {
+  CATEGORIES.filter(c => c.id !== 'picks').forEach((cat) => {
+    const section = document.getElementById(`sec-${cat.id}`);
+    if (!section) return;
+    const cards = [...section.querySelectorAll('.dish-card')];
+    let visible = 0;
+    cards.forEach((card) => {
+      const okVeg = !vegOnly || card.dataset.veg === 'true';
+      const okBest = !bestOnly || card.dataset.best === 'true';
+      const show = okVeg && okBest;
+      card.classList.toggle('is-hidden', !show);
+      if (show) visible += 1;
+    });
+    section.classList.toggle('all-filtered', visible === 0);
+    const countEl = section.querySelector(`[data-count-for="${cat.id}"]`);
+    if (countEl) countEl.textContent = `${visible} item${visible === 1 ? '' : 's'}`;
+  });
+}
+
+function setActiveChip(catId) {
+  activeCat = catId;
+  catNav.querySelectorAll('.cat-chip').forEach((chip) => {
+    chip.classList.toggle('active', chip.dataset.cat === catId);
+  });
+  const active = catNav.querySelector('.cat-chip.active');
+  if (active) active.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+}
+
+function scrollToCategory(catId) {
+  const section = document.getElementById(`sec-${catId}`);
+  if (!section) return;
+  spyEnabled = false;
+  setActiveChip(catId);
+  const headerH = document.getElementById('siteHeader').offsetHeight;
+  const top = section.getBoundingClientRect().top + window.scrollY - headerH - 8;
+  window.scrollTo({ top, behavior: 'smooth' });
+  setTimeout(() => { spyEnabled = true; }, 700);
+}
+
+function openModal(id) {
+  const dish = byId[id];
+  if (!dish) return;
+
+  document.getElementById('modalImg').src = dish.image;
+  document.getElementById('modalImg').alt = dish.name;
+  document.getElementById('modalTitle').textContent = dish.name;
+  document.getElementById('modalPrice').textContent = formatPrice(dish.price);
+  document.getElementById('modalDesc').textContent = dish.desc;
+
+  const diet = document.getElementById('modalDiet');
+  diet.className = `diet ${dish.veg ? 'veg' : 'nonveg'}`;
+  diet.title = dish.veg ? 'Vegetarian' : 'Non-vegetarian';
+
+  const badges = [];
+  if (dish.bestseller) badges.push('<span class="badge badge-best">★ Bestseller</span>');
+  if (dish.chef) badges.push('<span class="badge badge-chef">Chef\'s recommendation</span>');
+  document.getElementById('modalBadges').innerHTML = badges.join('');
+
+  document.getElementById('modalIngredients').innerHTML =
+    dish.ingredients.map((ing) => `<li>${ing}</li>`).join('');
+
+  document.getElementById('modalAllergens').textContent =
+    dish.allergens && dish.allergens !== 'None' ? dish.allergens : 'None listed';
+
+  const spiceBlock = document.getElementById('spiceBlock');
+  const spiceEl = document.getElementById('modalSpice');
+  if (dish.spice > 0) {
+    spiceBlock.style.display = 'block';
+    spiceEl.innerHTML = [1, 2, 3].map((n) =>
+      `<span class="spice-pip ${n <= dish.spice ? 'on' : ''}"></span>`
+    ).join('') + `<span style="margin-left:8px;font-size:13px;color:var(--muted)">${dish.spice}/3</span>`;
+  } else {
+    spiceBlock.style.display = 'none';
+  }
+
+  const related = (dish.related || []).map((rid) => byId[rid]).filter(Boolean).slice(0, 4);
+  document.getElementById('modalRelated').innerHTML = related.map((r) => `
+    <button type="button" class="related-card" data-related="${r.id}">
+      <img src="${r.image}" alt="" loading="lazy" width="200" height="150">
+      <span>${r.name}</span>
+      <small>${formatPrice(r.price)}</small>
+    </button>
+  `).join('');
+
+  backdrop.hidden = false;
+  modal.hidden = false;
+  requestAnimationFrame(() => {
+    backdrop.classList.add('open');
+    modal.classList.add('open');
+  });
+  document.body.classList.add('modal-open');
+  modalScroll.scrollTop = 0;
+  document.getElementById('modalClose').focus();
+}
+
+function closeModal() {
+  backdrop.classList.remove('open');
+  modal.classList.remove('open');
+  document.body.classList.remove('modal-open');
+  setTimeout(() => {
+    backdrop.hidden = true;
+    modal.hidden = true;
+  }, 320);
+}
+
+function setupSpy() {
+  const headerH = () => document.getElementById('siteHeader').offsetHeight + 12;
+  const sections = CATEGORIES.filter(c => c.id !== 'picks').map((c) => document.getElementById(`sec-${c.id}`)).filter(Boolean);
+
+  const observer = new IntersectionObserver((entries) => {
+    if (!spyEnabled) return;
+    const visible = entries
+      .filter((e) => e.isIntersecting)
+      .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+    if (!visible.length) return;
+    const id = visible[0].target.id.replace('sec-', '');
+    if (id !== activeCat) setActiveChip(id);
+  }, {
+    rootMargin: `-${headerH()}px 0px -55% 0px`,
+    threshold: [0.15, 0.35, 0.55]
+  });
+
+  sections.forEach((s) => observer.observe(s));
+}
+
+function bind() {
+  catNav.addEventListener('click', (e) => {
+    const chip = e.target.closest('.cat-chip');
+    if (!chip) return;
+    scrollToCategory(chip.dataset.cat);
+  });
+
+  vegFilter.addEventListener('click', () => {
+    vegOnly = !vegOnly;
+    vegFilter.classList.toggle('active', vegOnly);
+    vegFilter.setAttribute('aria-pressed', String(vegOnly));
+    applyFilters();
+  });
+
+  bestFilter.addEventListener('click', () => {
+    bestOnly = !bestOnly;
+    bestFilter.classList.toggle('active', bestOnly);
+    bestFilter.setAttribute('aria-pressed', String(bestOnly));
+    applyFilters();
+  });
+
+  menuRoot.addEventListener('click', (e) => {
+    const card = e.target.closest('.dish-card');
+    if (!card || card.classList.contains('is-hidden')) return;
+    openModal(card.dataset.id);
+  });
+
+  menuRoot.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const card = e.target.closest('.dish-card');
+    if (!card) return;
+    e.preventDefault();
+    openModal(card.dataset.id);
+  });
+
+  recosRail.addEventListener('click', (e) => {
+    const card = e.target.closest('.reco-card');
+    if (!card) return;
+    openModal(card.dataset.id);
+  });
+
+  recosRail.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const card = e.target.closest('.reco-card');
+    if (!card) return;
+    e.preventDefault();
+    openModal(card.dataset.id);
+  });
+
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  backdrop.addEventListener('click', closeModal);
+
+  modal.addEventListener('click', (e) => {
+    const rel = e.target.closest('[data-related]');
+    if (!rel) return;
+    openModal(rel.dataset.related);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+  });
+}
+
+buildNav();
+buildRecos();
+buildMenu();
+applyFilters();
+bind();
+setupSpy();
+</script>
+</body>
+</html>
