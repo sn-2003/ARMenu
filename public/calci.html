@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cafe Revenue & ROI Calculator</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --success: #16a34a;
+            --dark: #1f2937;
+            --light: #f3f4f6;
+            --border: #e5e7eb;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .calculator-card {
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            width: 100%;
+            max-width: 800px;
+            padding: 24px;
+        }
+
+        .header {
+            margin-bottom: 24px;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 16px;
+        }
+
+        .header h1 {
+            font-size: 1.5rem;
+            color: var(--dark);
+            margin-bottom: 4px;
+        }
+
+        .header p {
+            font-size: 0.9rem;
+            color: #6b7280;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        @media (max-width: 640px) {
+            .grid-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .input-group {
+            margin-bottom: 16px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #4b5563;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-prefix {
+            position: absolute;
+            left: 12px;
+            color: #9ca3af;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .input-suffix {
+            position: absolute;
+            right: 12px;
+            color: #9ca3af;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 1rem;
+            color: var(--dark);
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .input-group input.has-prefix {
+            padding-left: 30px;
+        }
+
+        .input-group input.has-suffix {
+            padding-right: 35px;
+        }
+
+        .input-group input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .results-panel {
+            background-color: #fafafa;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        .results-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--dark);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px dashed var(--border);
+            font-size: 0.95rem;
+        }
+
+        .stat-row:last-of-type {
+            border-bottom: none;
+        }
+
+        .stat-label {
+            color: #4b5563;
+        }
+
+        .stat-value {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .highlight-box {
+            background-color: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 6px;
+            padding: 16px;
+            margin-top: 16px;
+            text-align: center;
+        }
+
+        .highlight-box .roi-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #166534;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .highlight-box .roi-value {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--success);
+            margin: 4px 0;
+        }
+
+        .highlight-box .roi-desc {
+            font-size: 0.85rem;
+            color: #15803d;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="calculator-card">
+        <div class="header">
+            <h1>🇮🇳 Cafe ROI Calculator (Indian Market)</h1>
+            <p>Factoring in Operating Leverage & Fixed Cost Dynamics</p>
+        </div>
+
+        <div class="grid-container">
+            <!-- Left Side: Manual Inputs -->
+            <div class="inputs-panel">
+                <div class="input-group">
+                    <label for="dailySales">Average Daily Sales</label>
+                    <div class="input-wrapper">
+                        <span class="input-prefix">₹</span>
+                        <input type="text" id="dailySales" class="has-prefix" value="40,000">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="profitMargin">Current Profit Margin</label>
+                    <div class="input-wrapper">
+                        <input type="text" id="profitMargin" class="has-suffix" value="10">
+                        <span class="input-suffix">%</span>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="salesIncrease">Expected Sales Growth</label>
+                    <div class="input-wrapper">
+                        <input type="text" id="salesIncrease" class="has-suffix" value="10">
+                        <span class="input-suffix">%</span>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="cogsRate">Variable Cost / Food Cost (COGS)</label>
+                    <div class="input-wrapper">
+                        <input type="text" id="cogsRate" class="has-suffix" value="35">
+                        <span class="input-suffix">%</span>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="systemCost">Your Monthly System Cost</label>
+                    <div class="input-wrapper">
+                        <span class="input-prefix">₹</span>
+                        <input type="text" id="systemCost" class="has-prefix" value="2,500">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Real-time Output Metrics -->
+            <div class="results-panel">
+                <div class="results-title">
+                    <span>Monthly Impact</span>
+                    <span style="font-size: 0.85rem; font-weight: normal; color: #6b7280;">(30 Day Base)</span>
+                </div>
+
+                <div class="stat-row">
+                    <span class="stat-label">Current Monthly Profit</span>
+                    <span class="stat-value" id="currentProfit">₹0</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">New Additional Revenue</span>
+                    <span class="stat-value" id="newRevenue" style="color: var(--primary);">₹0</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Additional Variable Costs</span>
+                    <span class="stat-value" id="additionalCogs">₹0</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Gross Monthly Upside</span>
+                    <span class="stat-value" id="grossUpside">₹0</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">New Total Net Profit</span>
+                    <span class="stat-value" id="newTotalProfit">₹0</span>
+                </div>
+
+                <div class="highlight-box">
+                    <div class="roi-label">Net New Monthly Cash Flow</div>
+                    <div class="roi-value" id="netMonthlyGain">₹0</div>
+                    <div class="roi-desc" id="roiPercentage">ROI: 0%</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function parseCleanFloat(val) {
+            const clean = val.replace(/,/g, '').trim();
+            const parsed = parseFloat(clean);
+            return isNaN(parsed) ? 0 : parsed;
+        }
+
+        function formatIndianCurrency(num) {
+            const rounded = Math.round(num);
+            let str = rounded.toString();
+            let lastThree = str.substring(str.length - 3);
+            let otherBits = str.substring(0, str.length - 3);
+            if (otherBits !== '') {
+                lastThree = ',' + lastThree;
+            }
+            return '₹' + otherBits.replace(/\B(?=(\d{2})+(?!\d))/g, ",") + lastThree;
+        }
+
+        function calculateROI() {
+            const dailySales = parseCleanFloat(document.getElementById('dailySales').value);
+            const currentMargin = parseCleanFloat(document.getElementById('profitMargin').value) / 100;
+            const growthRate = parseCleanFloat(document.getElementById('salesIncrease').value) / 100;
+            const cogsRate = parseCleanFloat(document.getElementById('cogsRate').value) / 100;
+            const systemCost = parseCleanFloat(document.getElementById('systemCost').value);
+            const baseMonthlySales = dailySales * 30;
+            const currentMonthlyProfit = baseMonthlySales * currentMargin;
+            const newMonthlyRevenue = baseMonthlySales * growthRate;
+            const additionalCogs = newMonthlyRevenue * cogsRate;
+            const grossUpside = newMonthlyRevenue - additionalCogs;
+            const netMonthlyGain = grossUpside - systemCost;
+            const newTotalProfit = currentMonthlyProfit + netMonthlyGain;
+            const roiPercent = systemCost > 0 ? Math.round((netMonthlyGain / systemCost) * 100) : 0;
+            document.getElementById('currentProfit').innerText = formatIndianCurrency(currentMonthlyProfit);
+            document.getElementById('newRevenue').innerText = '+' + formatIndianCurrency(newMonthlyRevenue);
+            document.getElementById('additionalCogs').innerText = '-' + formatIndianCurrency(additionalCogs);
+            document.getElementById('grossUpside').innerText = formatIndianCurrency(grossUpside);
+            document.getElementById('newTotalProfit').innerText = formatIndianCurrency(newTotalProfit);
+            document.getElementById('netMonthlyGain').innerText = '+' + formatIndianCurrency(netMonthlyGain);
+            document.getElementById('roiPercentage').innerText = `Net Monthly ROI: ${roiPercent.toLocaleString('en-IN')}%`;
+        }
+
+        const textInputs = document.querySelectorAll('.input-group input');
+        textInputs.forEach(input => {
+            input.addEventListener('input', calculateROI);
+            input.addEventListener('blur', (e) => {
+                const val = e.target.value.replace(/,/g, '');
+                if(!isNaN(val) && val.trim() !== "") {
+                    if(e.target.id === 'dailySales' || e.target.id === 'systemCost') {
+                        const num = parseFloat(val);
+                        e.target.value = Math.round(num).toLocaleString('en-IN');
+                    }
+                }
+                calculateROI();
+            });
+            input.addEventListener('focus', (e) => {
+                e.target.value = e.target.value.replace(/,/g, '');
+            });
+        });
+        calculateROI();
+    </script>
